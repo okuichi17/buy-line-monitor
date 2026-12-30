@@ -1,7 +1,7 @@
 {
   "snapshotDate": "2026-12-30",
-  "fetchedAtUtc": "2026-12-30T10:01:31Z",
-  "fetchedAtJst": "2026-12-30 19:01 JST",
+  "fetchedAtUtc": "2026-12-30T11:10:35Z",
+  "fetchedAtJst": "2026-12-30 20:10 JST",
   "source": "Yahoo Finance (確定終値 / v8 spark & chart API)",
   "primaryDates": {
     "us": "2026-12-29",
@@ -160,10 +160,10 @@
       "available": true,
       "symbol": "BZ=F",
       "label": "ICE Brent Crude 期近 (BZ=F / Yahoo Finance)",
-      "close": 85.49,
+      "close": 85.31,
       "date": "2026-12-30",
       "prevClose": 89.37,
-      "changePct": -4.34,
+      "changePct": -4.54,
       "history": [
         {
           "date": "2026-12-16",
@@ -203,13 +203,13 @@
         },
         {
           "date": "2026-12-30",
-          "close": 85.49
+          "close": 85.31
         }
       ]
     },
     "usdjpy": {
       "available": true,
-      "close": 162.457,
+      "close": 162.453,
       "date": "2026-12-29",
       "changePct": -0.08
     }
