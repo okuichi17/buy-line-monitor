@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>買いライン監視＋回復力ランキング統合アプリ（2026-12-30版・全337銘柄）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tab-scroll::-webkit-scrollbar { height: 4px; }
+    .tab-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .row-hover:hover { background: color-mix(in srgb, var(--foreground) 4%, transparent); }
+    .pill-pillar {
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .pill-hit {
+      background: color-mix(in srgb, var(--error) 15%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+    .pill-near {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .pill-ok {
+      background: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+    }
+    .pill-muted {
+      background: color-mix(in srgb, var(--foreground) 7%, transparent);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+    }
+    .hit-pillar-row {
+      background: color-mix(in srgb, var(--primary) 8%, transparent);
+      border-left: 3px solid var(--primary);
+    }
+    .tier-1 {
+      background: color-mix(in srgb, var(--primary) 18%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+    .tier-2 {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 36%, transparent);
+    }
+    .tier-3, .tier-4 {
+      background: color-mix(in srgb, var(--foreground) 7%, transparent);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+    }
+    .tier-5 {
+      background: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .tier-6, .tier-7 {
+      background: color-mix(in srgb, var(--error) 13%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 32%, transparent);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-[var(--background)] border-b border-[var(--border)]">
+      <div class="max-w-7xl mx-auto px-3 sm:px-5 pt-3 pb-2 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 font-bold text-xs"
+                 style="background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);">
+              BL
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">買いライン監視＋回復力</h1>
+                <span class="text-xs px-2 py-0.5 rounded-full pill-pillar mono" id="hdr-version">2026-12-30統合版・337銘柄</span>
+                <span id="hdr-prev-badge" class="text-xs px-2 py-0.5 rounded-full pill-muted">前回不明</span>
+              </div>
+              <p id="hdr-subtitle" class="text-xs text-[var(--muted-foreground)] truncate mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-live-refresh" class="hidden text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:opacity-90 font-medium cursor-pointer">
+              最新終値を再取得
+            </button>
+            <button id="btn-copy-report" class="text-xs px-3 py-1.5 rounded-lg font-medium cursor-pointer transition-opacity hover:opacity-90"
+                    style="background: var(--primary); color: var(--primary-foreground);">
+              統合報告をコピー
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav id="main-tabs" class="flex items-center gap-1 overflow-x-auto tab-scroll pb-0.5 -mx-1 px-1" aria-label="メインナビゲーション"></nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 space-y-4"></main>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-lg shadow-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"></div>
+
+    <!-- Ticker Detail / Edit / Proposal Modal -->
+    <div id="modal-backdrop" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4"
+         style="background: rgba(0,0,0,0.55);">
+      <div id="modal-panel" class="w-full sm:max-w-xl max-h-[90vh] overflow-y-auto bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-xl p-4 sm:p-5 space-y-4 shadow-2xl"></div>
+    </div>
+  </div>
+
+  <!-- Embedded verified 337-ticker master (with resilience & tier) + live Yahoo Finance confirmed-close snapshot -->
+  <script id="embedded-data" type="application/json">/*__EMBEDDED_DATA__*/</script>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // ---------------------------------------------------------
+    // 1. State & Data Hydration
+    // ---------------------------------------------------------
+    const STORAGE_KEY_STATE = 'buyline_monitor_user_state_v2';
+    const STORAGE_KEY_SNAPS = 'buyline_monitor_saved_snapshots_v1';
+
+    let SERVER_MODE = false;
+    let MASTER = null;
+    let SNAPSHOT = null;
+    let PREV_SNAPSHOT = null;
+    let SAVED_SNAPS = {};
+
+    // Concise default 1-line divergence reasons for known quality/resilience gap patterns (editable per ticker)
+    const DEFAULT_DIVERGENCE_REASONS = {
+      '9273': 'ジェネリック原薬商社で収益性・品質点は高いが、規模・利益源の分散や景気・政策変動耐性で回復力は中位',
+      '368A': '生殖医療消耗品のニッチ高収益だが、上場歴・大型危機の通過実績や利益源分散が限定的',
+      'FIX': 'データセンター等設備投資ブームの追い風で品質点は高いが、利益の出どころが建設・設備投資サイクルに集中',
+      'LRCX': '半導体製造装置の技術優位で品質点は高いが、利益が半導体設備投資の単一サイクルに大きく依存',
+      '5803': 'AIデータセンター向け光ケーブル特需で収益性は高いが、利益の出どころが単一投資サイクルに偏重',
+      '6777': '光関連ニッチトップで品質点は高いが、顧客・製品サイクル集中と規模の小ささから危機耐性が低め',
+      '5032': 'IPビジネスで高利益率だが、ファン需要・タレント依存で暴落局面の通過実績や必需性が低い',
+      'PEP': '成熟・資本効率面で品質点は70未満だが、生活必需品ブランドとグローバル分散・危機通過実績で回復力は高い',
+      'AMZN': '大型投資局面の資本効率指標で品質点は70未満だが、AWS・ECの必需性と多角的な堀・財務余力で回復力は高い',
+    };
+
+    const DEFAULT_USER_STATE = () => ({
+      selectedPrevKey: '',
+      manualPrices: {},
+      proposals: [],
+      earningsMemos: [],
+      dividendNotes: {},
+      divergenceReasons: {}, // { ticker: string }
+      marketMemo: {
+        sectorStrength: '',
+        eventsJst: '',
+        headlines: ['', '', ''],
+      },
+      inpexFlags: {
+        oilSurgeStrength: false,
+        brentBelow85Settled: 'auto',
+        usIranPeace: false,
+        guidanceCut: false,
+      },
+      sectorReadings: { d1: '', w1: '', m1: '', y1: '' },
+    });
+
+    let USER_STATE = DEFAULT_USER_STATE();
+
+    const UI = {
+      tab: 'summary', // summary | watchlist | resilience | lenses | rotation | data | report
+      bucketFilter: '監視',
+      search: '',
+      statusFilter: 'all',
+      catFilter: 'all',
+      policyFilter: 'all',
+      tierFilter: 'all', // all | 1..7 | divergent | dilution
+      sortBy: 'dist_asc', // dist_asc | res_desc | score_desc | ticker_asc | id_asc
+      showMobileFilters: false,
+      rotPeriod: 'w1',
+      activeModalTicker: null,
+    };
+
+    function unpackBundle(bundle) {
+      const buckets = bundle.buckets;
+      const cats = bundle.cats;
+      const pols = bundle.pols;
+      const tickers = bundle.tickers.map((r) => ({
+        id: r[0],
+        bucket: buckets[r[1]],
+        name: r[2],
+        ticker: r[3],
+        yfSymbol: r[4],
+        market: r[5],
+        currency: r[6],
+        line: r[7],
+        score: r[8],
+        category: cats[r[9]],
+        policy: pols[r[10]],
+        resilience: r[11],
+        tier: r[12],
+        outsideYardstick: r[1] >= 2,
+        watchOnlyNoLine: r[7] === null,
+      }));
+      const master = { ...bundle.meta, tickers };
+      const snap = unpackSnapshot(bundle.snapshot);
+      const prevSnap = bundle.previousSnapshot ? unpackSnapshot(bundle.previousSnapshot) : null;
+      return { master, snap, prevSnap };
+    }
+
+    function unpackSnapshot(raw) {
+      if (!raw) return null;
+      const prices = {};
+      for (const [k, v] of Object.entries(raw.prices || {})) {
+        if (Array.isArray(v)) {
+          prices[k] = { available: true, close: v[0], date: v[1], prevClose: v[2], changePct: v[3] };
+        } else if (v && typeof v === 'object' && 'available' in v) {
+          prices[k] = v;
+        } else {
+          prices[k] = { available: false, close: null, date: null, prevClose: null, changePct: null };
+        }
+      }
+      const extraPrices = {};
+      for (const [k, v] of Object.entries(raw.extraPrices || {})) {
+        if (Array.isArray(v)) {
+          extraPrices[k] = { available: true, close: v[0], date: v[1], prevClose: v[2], changePct: v[3] };
+        } else if (v && typeof v === 'object' && 'available' in v) {
+          extraPrices[k] = v;
+        } else {
+          extraPrices[k] = { available: false, close: null, date: null, prevClose: null, changePct: null };
+        }
+      }
+      return { ...raw, prices, extraPrices };
+    }
+
+    function loadLocalPersistence() {
+      try {
+        const s = localStorage.getItem(STORAGE_KEY_STATE) || localStorage.getItem('buyline_monitor_user_state_v1');
+        if (s) {
+          const parsed = JSON.parse(s);
+          USER_STATE = {
+            ...DEFAULT_USER_STATE(),
+            ...parsed,
+            marketMemo: { ...DEFAULT_USER_STATE().marketMemo, ...(parsed.marketMemo || {}) },
+            inpexFlags: { ...DEFAULT_USER_STATE().inpexFlags, ...(parsed.inpexFlags || {}) },
+            sectorReadings: { ...DEFAULT_USER_STATE().sectorReadings, ...(parsed.sectorReadings || {}) },
+            divergenceReasons: { ...(parsed.divergenceReasons || {}) },
+          };
+        }
+      } catch (_) {}
+      try {
+        const sn = localStorage.getItem(STORAGE_KEY_SNAPS);
+        if (sn) SAVED_SNAPS = JSON.parse(sn);
+      } catch (_) {}
+    }
+
+    function saveUserState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(USER_STATE));
+      } catch (_) {}
+      if (SERVER_MODE) {
+        fetch('/api/state', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ state: USER_STATE }),
+        }).catch(() => {});
+      }
+    }
+
+    function saveSnapshotsLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SNAPS, JSON.stringify(SAVED_SNAPS));
+      } catch (_) {}
+    }
+
+    function resolvePrevSnapshot() {
+      if (USER_STATE.selectedPrevKey && SAVED_SNAPS[USER_STATE.selectedPrevKey]) {
+        PREV_SNAPSHOT = unpackSnapshot(SAVED_SNAPS[USER_STATE.selectedPrevKey]);
+      } else if (!USER_STATE.selectedPrevKey) {
+        PREV_SNAPSHOT = null;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 2. Pure Calculation Engine (Buy-Line + Resilience Rules)
+    // ---------------------------------------------------------
+    function getEffectivePrice(ticker) {
+      const manual = USER_STATE.manualPrices[ticker];
+      if (manual && manual.close !== null && manual.close !== '' && !Number.isNaN(Number(manual.close))) {
+        const base = (SNAPSHOT?.prices?.[ticker]) || (SNAPSHOT?.extraPrices?.[ticker]) || {};
+        const cl = Number(manual.close);
+        const prev = base.prevClose ?? null;
+        const chgPct = prev ? round2(((cl / prev) - 1) * 100) : base.changePct ?? null;
+        return {
+          available: true,
+          close: cl,
+          date: manual.date || base.date || SNAPSHOT?.snapshotDate || '',
+          prevClose: prev,
+          changePct: chgPct,
+          manual: true,
+          manualNote: manual.note || '手動確定終値入力',
+        };
+      }
+      const p = SNAPSHOT?.prices?.[ticker] || SNAPSHOT?.extraPrices?.[ticker];
+      if (!p || !p.available || p.close === null || p.close === undefined) {
+        return { available: false, close: null, date: null, prevClose: null, changePct: null, manual: false };
+      }
+      return { ...p, manual: false };
+    }
+
+    function round2(n) {
+      return Math.round((n + Number.EPSILON) * 100) / 100;
+    }
+
+    function calcDistPct(close, line) {
+      if (close === null || close === undefined || line === null || line === undefined || line === 0) return null;
+      return round2(((close / line) - 1) * 100);
+    }
+
+    function getHitStatus(item, priceObj, dist) {
+      if (item.watchOnlyNoLine || item.line === null) return 'unset';
+      if (!priceObj.available || dist === null) return 'missing';
+      if (dist <= 0) return 'hit';
+      if (dist <= 5.0) return 'near';
+      return 'above';
+    }
+
+    function getNewOrContinue(item, currentStatus) {
+      if (currentStatus !== 'hit') return null;
+      if (!PREV_SNAPSHOT) return '前回不明';
+      const pp = PREV_SNAPSHOT.prices?.[item.ticker];
+      if (!pp || !pp.available || pp.close === null || item.line === null) return '前回不明';
+      const prevDist = calcDistPct(pp.close, item.line);
+      if (prevDist === null) return '前回不明';
+      return prevDist <= 0 ? '継続' : '新規';
+    }
+
+    // Rule 3: Divergence = (quality >= 80 && resilience <= 5) OR (quality < 70 && resilience >= 8)
+    function computeDivergence(t) {
+      if (t.score === null || t.score === undefined || t.resilience === null || t.resilience === undefined) return null;
+      if (t.score >= 80 && t.resilience <= 5) {
+        const custom = USER_STATE.divergenceReasons[t.ticker]?.trim();
+        const fallback = DEFAULT_DIVERGENCE_REASONS[t.ticker] || '品質点は高いが、利益源の単一サイクル依存・規模・通過実績等の観点で暴落回復力は5点以下';
+        return { type: 'high_q_low_r', label: '乖離', reason: custom || fallback };
+      }
+      if (t.score < 70 && t.resilience >= 8) {
+        const custom = USER_STATE.divergenceReasons[t.ticker]?.trim();
+        const fallback = DEFAULT_DIVERGENCE_REASONS[t.ticker] || '需要の反復性・財務要塞度・通過実績で回復力は高いが、資本効率・成長性等で品質点は70未満';
+        return { type: 'low_q_high_r', label: '乖離', reason: custom || fallback };
+      }
+      return null;
+    }
+
+    // Rule 4: Theme/ARK hits with resilience <= 4 (Tier 6-7) -> dilution risk warning
+    function isDilutionRisk(t) {
+      return (t.bucket === 'テーマ・投機枠' || t.bucket === 'ARK枠') && t.resilience !== null && t.resilience <= 4;
+    }
+
+    function tierBadgeHtml(resilience, tier) {
+      if (resilience === null || resilience === undefined || tier === null || tier === undefined) {
+        return '<span class="px-1.5 py-0.5 rounded pill-muted mono">—</span>';
+      }
+      return `<span class="px-1.5 py-0.5 rounded tier-${tier} mono font-semibold whitespace-nowrap">${resilience}点 / T${tier}</span>`;
+    }
+
+    function computeAllRows() {
+      const tickerMap = {};
+      const rows = MASTER.tickers.map((t) => {
+        const price = getEffectivePrice(t.ticker);
+        const dist = t.line !== null && price.available ? calcDistPct(price.close, t.line) : null;
+        const status = getHitStatus(t, price, dist);
+        const continuity = getNewOrContinue(t, status);
+        const divergence = computeDivergence(t);
+        const dilutionRisk = isDilutionRisk(t);
+        const isPillarTopTier = t.category === '柱' && t.tier !== null && t.tier <= 2;
+        const splitInfo = MASTER.rules.splits.find((s) => s.ticker === t.ticker) || null;
+        const splitCheck = SNAPSHOT?.splitChecks?.find((s) => s.ticker === t.ticker) || null;
+        const proposals = USER_STATE.proposals.filter((p) => p.ticker === t.ticker);
+        const row = {
+          ...t,
+          price,
+          dist,
+          status,
+          continuity,
+          divergence,
+          dilutionRisk,
+          isPillarTopTier,
+          splitInfo,
+          splitCheck,
+          proposals,
+        };
+        tickerMap[t.ticker] = row;
+        return row;
+      });
+      return { rows, tickerMap };
+    }
+
+    // Rule 2: Sort reached monitoring stocks by Resilience DESC, tie-breaker Quality Score DESC, then Distance ASC
+    function sortWatchHits(watchRows) {
+      return watchRows
+        .filter((r) => r.status === 'hit')
+        .sort((a, b) => (b.resilience ?? -1) - (a.resilience ?? -1) || (b.score ?? -1) - (a.score ?? -1) || (a.dist ?? 0) - (b.dist ?? 0));
+    }
+
+    function getTierBreakdown(hitRows) {
+      const t1 = hitRows.filter((r) => r.tier === 1).length;
+      const t2 = hitRows.filter((r) => r.tier === 2).length;
+      const t3plus = hitRows.filter((r) => r.tier >= 3).length;
+      const text = `到達${hitRows.length}件＝ティア1が${t1}件、ティア2が${t2}件、ティア3以下が${t3plus}件`;
+      return { total: hitRows.length, t1, t2, t3plus, text };
+    }
+
+    function fmtMoney(val, currency) {
+      if (val === null || val === undefined || Number.isNaN(val)) return '取得不可';
+      const ccy = currency || '';
+      if (ccy === '¥') {
+        const isInt = Math.abs(val - Math.round(val)) < 1e-4;
+        return '¥' + (isInt ? Math.round(val).toLocaleString('en-US') : val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 }));
+      }
+      if (ccy === 'HK$') {
+        return 'HK$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      const digits = val < 10 ? 2 : (Math.abs(val - Math.round(val)) < 1e-4 ? 0 : 2);
+      return ccy + val.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: 2 });
+    }
+
+    function fmtClose(val, currency) {
+      if (val === null || val === undefined || Number.isNaN(val)) return '取得不可';
+      const ccy = currency || '';
+      if (ccy === '¥') {
+        const isInt = Math.abs(val - Math.round(val)) < 1e-4;
+        return '¥' + (isInt ? Math.round(val).toLocaleString('en-US') : val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 }));
+      }
+      return ccy + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtPct(v, withSign = true) {
+      if (v === null || v === undefined || Number.isNaN(v)) return '取得不可';
+      const sign = withSign && v > 0 ? '+' : '';
+      return `${sign}${v.toFixed(2)}%`;
+    }
+
+    function fmtPts(v) {
+      if (v === null || v === undefined || Number.isNaN(v)) return '取得不可';
+      const sign = v > 0 ? '+' : '';
+      return `${sign}${v.toFixed(2)}pt`;
+    }
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function computeDividendRows(tickerMap) {
+      return MASTER.dividendTriggers.map((d) => {
+        const p = getEffectivePrice(d.ticker);
+        const masterRow = tickerMap?.[d.ticker] || null;
+        const dist = p.available ? calcDistPct(p.close, d.trigger) : null;
+        const currentYield = p.available && p.close > 0 ? round2((d.dividend / p.close) * 100) : null;
+        const triggerYield = round2((d.dividend / d.trigger) * 100);
+        const status = !p.available ? 'missing' : (dist <= 0 ? 'hit' : (dist <= 5.0 ? 'near' : 'above'));
+        const note = USER_STATE.dividendNotes[d.ticker] || '';
+        return {
+          ...d,
+          price: p,
+          dist,
+          currentYield,
+          triggerYield,
+          status,
+          note,
+          resilience: masterRow ? masterRow.resilience : null,
+          tier: masterRow ? masterRow.tier : null,
+        };
+      });
+    }
+
+    function computeGrowthLensRows(tickerMap) {
+      return MASTER.growthMarketLens
+        .map((g) => {
+          const base = tickerMap[g.ticker];
+          return {
+            ...g,
+            name: base?.name || g.ticker,
+            bucket: base?.bucket || '',
+            currency: base?.currency || '$',
+            line: base?.line ?? null,
+            resilience: base?.resilience ?? null,
+            tier: base?.tier ?? null,
+            price: base?.price || { available: false, close: null, date: null },
+            dist: base?.dist ?? null,
+            status: base?.status || 'missing',
+          };
+        })
+        .sort((a, b) => {
+          if (a.dist === null && b.dist === null) return a.profitRank - b.profitRank;
+          if (a.dist === null) return 1;
+          if (b.dist === null) return -1;
+          return a.dist - b.dist;
+        });
+    }
+
+    function computeInpexStatus(tickerMap) {
+      const cfg = MASTER.inpexWatch;
+      const w = SNAPSHOT?.inpexWatch || {};
+      const inpex = w.inpex || { available: false };
+      const brent = w.brent || { available: false };
+      const usdjpy = w.usdjpy || { available: false };
+      const vist = tickerMap[cfg.companion.ticker];
+
+      const inpexDistTo4000 = inpex.available ? calcDistPct(inpex.close, cfg.sellZoneTarget) : null;
+      const brentHist = brent.history || [];
+      let below85Streak = 0;
+      for (let i = brentHist.length - 1; i >= 0; i--) {
+        if (brentHist[i].close < cfg.brentWarningThreshold) below85Streak++;
+        else break;
+      }
+
+      const sellReasons = [];
+      if (inpex.available && inpex.close >= 3850) {
+        sellReasons.push(`INPEX終値 ${fmtClose(inpex.close, '¥')} が¥4,000近辺（${fmtPct(inpexDistTo4000)}）`);
+      }
+      if (USER_STATE.inpexFlags.oilSurgeStrength) {
+        sellReasons.push('油価急騰に伴う株価の強さあり（手動チェック）');
+      }
+
+      const earlyReasons = [];
+      const brentSettled =
+        USER_STATE.inpexFlags.brentBelow85Settled === 'yes' ||
+        (USER_STATE.inpexFlags.brentBelow85Settled === 'auto' && below85Streak >= 3);
+      if (brentSettled) {
+        earlyReasons.push(
+          USER_STATE.inpexFlags.brentBelow85Settled === 'yes'
+            ? `ブレント原油$85割れ定着（手動判定・直近${fmtClose(brent.close, '$')}）`
+            : `ブレント原油が${below85Streak}営業日連続で$85割れ（直近${fmtClose(brent.close, '$')}）`
+        );
+      }
+      if (USER_STATE.inpexFlags.usIranPeace) earlyReasons.push('米イラン和平の正式合意報道（手動チェック）');
+      if (USER_STATE.inpexFlags.guidanceCut) earlyReasons.push('通期業績予想の下方修正（手動チェック）');
+
+      let verdict = 'シグナル変化なし';
+      let verdictType = 'neutral';
+      if (earlyReasons.length > 0 && sellReasons.length > 0) {
+        verdict = '売り場接近 & 早めの売却検討（両方該当）';
+        verdictType = 'warn';
+      } else if (earlyReasons.length > 0) {
+        verdict = '早めの売却検討';
+        verdictType = 'error';
+      } else if (sellReasons.length > 0) {
+        verdict = '売り場接近';
+        verdictType = 'warn';
+      }
+
+      return { cfg, inpex, brent, usdjpy, vist, inpexDistTo4000, brentHist, below85Streak, sellReasons, earlyReasons, verdict, verdictType };
+    }
+
+    function computeDateVerification(rows) {
+      const usMain = SNAPSHOT?.primaryDates?.us;
+      const jpMain = SNAPSHOT?.primaryDates?.jp;
+      const mixed = [];
+      const missing = [];
+      let fetchedCount = 0;
+
+      for (const r of rows) {
+        if (!r.price.available) {
+          missing.push(r);
+          continue;
+        }
+        fetchedCount++;
+        const d = r.price.date;
+        if (r.market === 'US' && usMain && d !== usMain) {
+          mixed.push({ ...r, expectedDate: usMain, reason: `米国基準日(${usMain})と差異` });
+        } else if (r.market === 'JP' && jpMain && d !== jpMain) {
+          mixed.push({ ...r, expectedDate: jpMain, reason: `東京基準日(${jpMain})と差異` });
+        } else if (r.market === 'EU' || r.market === 'HK') {
+          mixed.push({ ...r, expectedDate: `${r.market}市場`, reason: `${r.market}市場確定終値(${d})` });
+        }
+      }
+      return { total: rows.length, fetchedCount, missing, mixed };
+    }
+
+    // ---------------------------------------------------------
+    // 3. Integrated 14-Section Markdown Report Generator
+    // ---------------------------------------------------------
+    function generateDailyReport(rows, tickerMap) {
+      const ver = computeDateVerification(rows);
+      const buyCands = rows.filter((r) => r.bucket === '買い候補');
+      const watchRows = rows.filter((r) => r.bucket === '監視');
+      const watchHits = sortWatchHits(watchRows);
+      const watchNears = watchRows.filter((r) => r.status === 'near').sort((a, b) => a.dist - b.dist);
+      const themeRows = rows.filter((r) => r.bucket === 'テーマ・投機枠');
+      const arkRows = rows.filter((r) => r.bucket === 'ARK枠');
+      const etfRows = rows.filter((r) => r.bucket === 'セクターETF枠');
+
+      const tierBk = getTierBreakdown(watchHits);
+      const pillarTopHits = watchHits.filter((r) => r.isPillarTopTier);
+      const newCount = watchHits.filter((r) => r.continuity === '新規').length;
+      const prevInfoText = PREV_SNAPSHOT
+        ? `前回比較: ${PREV_SNAPSHOT.snapshotDate} 基準`
+        : '前回報告なし（新規／継続の判定不可のため全て「前回不明」扱い）';
+
+      const pillarHighlight = pillarTopHits.length
+        ? `★柱×ティア1〜2到達: ${pillarTopHits.map((r) => `${r.name}(${r.ticker}・回復力${r.resilience}/T${r.tier})`).join('、')}`
+        : '柱×ティア1〜2到達なし';
+
+      const oneLineSummary = PREV_SNAPSHOT
+        ? `監視ライン到達は${watchHits.length}件（新規${newCount}件）、接近中${watchNears.length}件。${pillarHighlight}`
+        : `監視ライン到達は${watchHits.length}件（前回不明）、接近中${watchNears.length}件。${pillarHighlight}`;
+
+      const lines = [];
+      // 1. 冒頭
+      lines.push(`# 日次「買いライン報告＋回復力ランキング」（${SNAPSHOT.snapshotDate}）`);
+      lines.push('');
+      lines.push(`- **一言サマリー**: ${oneLineSummary}`);
+      lines.push(`- **到達銘柄のティア内訳**: ${tierBk.text}`);
+      lines.push(`- **終値日付**: 米国終値 ${SNAPSHOT.primaryDates.us || '取得不可'} ／ 東京終値 ${SNAPSHOT.primaryDates.jp || '取得不可'}`);
+      lines.push(`- **取得件数**: 全${ver.total}行中 ${ver.fetchedCount}行取得、欠落 ${ver.missing.length}行`);
+      lines.push(`- **出典**: ${SNAPSHOT.source}（取得時刻: ${SNAPSHOT.fetchedAtJst}）`);
+      lines.push(`- **新規／継続判定**: ${prevInfoText}`);
+      lines.push(`- **注記**: ライン到達は買い推奨ではなく「確定終値がライン以下になった事実」の報告です。回復力は買いラインの代替ではなく、到達銘柄内の優先順位材料であり、売買判断は本人が行います。`);
+      lines.push('');
+
+      // 2. 【市場概況】
+      lines.push('## 【市場概況】');
+      const idxLine = (SNAPSHOT.marketIndices || [])
+        .map((i) =>
+          i.available
+            ? `${i.name}: ${i.close.toLocaleString('en-US')} (${fmtPct(i.changePct)} / ${i.date}${i.note ? ` ※${i.note}` : ''})`
+            : `${i.name}: 取得不可`
+        )
+        .join(' ／ ');
+      lines.push(`- 主要指数: ${idxLine}`);
+      lines.push(`- 米セクター強弱: ${USER_STATE.marketMemo.sectorStrength || getAutoSectorSummary()}`);
+      lines.push(`- 当日の主要経済イベント（日本時間）: ${USER_STATE.marketMemo.eventsJst || '取得不可（手動メモ未入力）'}`);
+      const hls = (USER_STATE.marketMemo.headlines || []).filter((h) => h.trim());
+      if (hls.length) {
+        hls.forEach((h, i) => lines.push(`- 海外ヘッドライン${i + 1}: ${h.trim()}`));
+      } else {
+        lines.push('- 海外の大きなヘッドライン: 取得不可（手動メモ未入力）');
+      }
+      lines.push('');
+
+      // 3. 【ライン到達】 (Sorted by Resilience DESC, tie-breaker Quality DESC)
+      lines.push('## 【ライン到達】（監視206銘柄・物差し内／回復力の高い順）');
+      if (!watchHits.length) {
+        lines.push('該当なし');
+      } else {
+        lines.push('| 銘柄 | コード | 現在値 | ライン | 距離% | 品質点 | 分類 | 政策タグ | 回復力/ティア | 新規/継続 | 乖離 |');
+        lines.push('|---|---|---:|---:|---:|---:|---|---|---|---|---|');
+        for (const r of watchHits) {
+          const nameDisp = r.isPillarTopTier
+            ? `**★【柱×T${r.tier}】${r.name}**`
+            : r.category === '柱'
+              ? `**【柱】${r.name}**`
+              : r.name;
+          const divCell = r.divergence ? `**乖離**: ${r.divergence.reason}` : '—';
+          lines.push(
+            `| ${nameDisp} | ${r.ticker} | ${fmtClose(r.price.close, r.currency)} | ${fmtMoney(r.line, r.currency)} | ${fmtPct(r.dist)} | ${r.score} | ${r.category} | ${r.policy} | ${r.resilience}点 (T${r.tier}) | ${r.continuity} | ${divCell} |`
+          );
+        }
+      }
+      lines.push('');
+
+      // 4. 【買い候補の状態】
+      lines.push('## 【買い候補の状態】（3銘柄・回復力/ティア併記）');
+      for (const r of buyCands) {
+        const cond = !r.price.available
+          ? '取得不可'
+          : r.status === 'hit'
+            ? `ライン条件達成（${r.continuity}）`
+            : `条件外れ（ライン上 ${fmtPct(r.dist)}）`;
+        lines.push(
+          `- **${r.name} (${r.ticker})**: 現在値 ${fmtClose(r.price.close, r.currency)} ／ ライン ${fmtMoney(r.line, r.currency)} ／ 距離 ${fmtPct(r.dist)} ／ 品質点${r.score}・${r.category}・${r.policy} ／ **回復力${r.resilience}点（ティア${r.tier}）** → **${cond}**`
+        );
+      }
+      lines.push('');
+
+      // 5. 【接近中】
+      lines.push('## 【接近中】（監視銘柄・距離 0〜+5.00%）');
+      if (!watchNears.length) {
+        lines.push('該当なし');
+      } else {
+        lines.push('| 銘柄 | コード | 現在値 | ライン | 距離% | 品質点 | 分類 | 政策タグ | 回復力/ティア | 乖離 |');
+        lines.push('|---|---|---:|---:|---:|---:|---|---|---|---|');
+        for (const r of watchNears) {
+          const nm = r.category === '柱' ? `**【柱】${r.name}**` : r.name;
+          const divCell = r.divergence ? `**乖離**: ${r.divergence.reason}` : '—';
+          lines.push(
+            `| ${nm} | ${r.ticker} | ${fmtClose(r.price.close, r.currency)} | ${fmtMoney(r.line, r.currency)} | ${fmtPct(r.dist)} | ${r.score} | ${r.category} | ${r.policy} | ${r.resilience}点 (T${r.tier}) | ${divCell} |`
+          );
+        }
+      }
+      lines.push('');
+
+      // 6. 【決算メモ】
+      lines.push('## 【決算メモ】（直近24時間・監視＆テーマ枠のみ／ARK枠対象外）');
+      if (!USER_STATE.earningsMemos.length) {
+        lines.push('該当なし');
+      } else {
+        for (const em of USER_STATE.earningsMemos) {
+          lines.push(`- **${em.name} (${em.ticker} / ${em.bucket})** [${em.date}]: ${em.summary}`);
+        }
+      }
+      lines.push('');
+
+      // 7. 【テーマ枠（物差し外）】
+      lines.push('## 【テーマ枠（物差し外）】（10銘柄・検討ライン到達と接近中のみ）');
+      const themeHits = themeRows.filter((r) => r.status === 'hit').sort((a, b) => b.resilience - a.resilience || a.dist - b.dist);
+      const themeNears = themeRows.filter((r) => r.status === 'near').sort((a, b) => a.dist - b.dist);
+      const caba = themeRows.find((r) => r.ticker === 'CABA');
+      if (!themeHits.length && !themeNears.length) {
+        lines.push('- 検討ライン到達・接近中（5%以内）: 該当なし');
+      } else {
+        for (const r of themeHits) {
+          const dil = r.dilutionRisk ? ' ⚠️**希薄化構造に注意**（下がったら買い増す対象ではなく、下がるほど1株の価値が薄まる構造）' : '';
+          lines.push(`- **検討ライン到達**: ${r.name} (${r.ticker}) 現在値 ${fmtClose(r.price.close, r.currency)} ／ 検討ライン ${fmtMoney(r.line, r.currency)} ／ 距離 ${fmtPct(r.dist)} ／ 回復力${r.resilience}点(T${r.tier})（${r.continuity}）※物差し外・昇格なし${dil}`);
+        }
+        for (const r of themeNears) {
+          const dil = r.dilutionRisk ? ' ※回復力4点以下（希薄化構造に注意）' : '';
+          lines.push(`- 接近中: ${r.name} (${r.ticker}) 現在値 ${fmtClose(r.price.close, r.currency)} ／ 検討ライン ${fmtMoney(r.line, r.currency)} ／ 距離 ${fmtPct(r.dist)} ／ 回復力${r.resilience}点(T${r.tier})${dil}`);
+        }
+      }
+      if (caba) {
+        lines.push(`- CABA（Cabaletta Bio・ライン未設定／監視のみ）: 現在値 ${fmtClose(caba.price.close, caba.currency)}（前日比 ${fmtPct(caba.price.changePct)}） ※更新ガイダンス待ち・到達判定なし`);
+      }
+      lines.push('');
+
+      // 8. 【ARK枠（物差し外）】
+      lines.push('## 【ARK枠（物差し外）】（98銘柄・検討ライン到達と接近中のみ）');
+      const arkHits = arkRows.filter((r) => r.status === 'hit').sort((a, b) => b.resilience - a.resilience || a.dist - b.dist);
+      const arkNears = arkRows.filter((r) => r.status === 'near').sort((a, b) => a.dist - b.dist);
+      const arkUnset = arkRows.filter((r) => r.watchOnlyNoLine);
+      if (!arkHits.length && !arkNears.length) {
+        lines.push('到達・接近なし');
+      } else {
+        if (arkHits.length) {
+          const dilCnt = arkHits.filter((r) => r.dilutionRisk).length;
+          lines.push(`**検討ライン到達（物差し外・昇格なし）**${dilCnt ? ` — うち${dilCnt}件は回復力4点以下（ティア6〜7）につき「希薄化構造に注意」（下がったら買い増す対象ではなく、下がるほど1株の価値が薄まる構造）` : ''}:`);
+          for (const r of arkHits) {
+            const dil = r.dilutionRisk ? ' ⚠️**希薄化構造に注意**' : '';
+            lines.push(`- ${r.name} (${r.ticker}): ${fmtClose(r.price.close, r.currency)} ／ 検討ライン ${fmtMoney(r.line, r.currency)} ／ 距離 ${fmtPct(r.dist)} ／ 回復力${r.resilience}点(T${r.tier})（${r.continuity}）${dil}`);
+          }
+        }
+        if (arkNears.length) {
+          lines.push('**接近中（0〜+5.00%）**:');
+          for (const r of arkNears) {
+            const dil = r.dilutionRisk ? '（希薄化構造に注意）' : '';
+            lines.push(`- ${r.name} (${r.ticker}): ${fmtClose(r.price.close, r.currency)} ／ 検討ライン ${fmtMoney(r.line, r.currency)} ／ 距離 ${fmtPct(r.dist)} ／ 回復力${r.resilience}点(T${r.tier})${dil}`);
+          }
+        }
+      }
+      const unsetSummary = arkUnset
+        .map((r) => `${r.ticker} ${fmtClose(r.price.close, r.currency)}`)
+        .join(' ／ ');
+      lines.push(`- ライン未設定11銘柄（価格確認のみ）: ${unsetSummary}`);
+      lines.push('');
+
+      // 9. 【セクターETF枠（物差し外）】
+      lines.push('## 【セクターETF枠（物差し外）】（20銘柄）');
+      lines.push(`※${MASTER.resilienceMeta?.etfNote || 'セクターETFの回復力は新設ファンドで通過実績が未検証のため上限を低めに置いた値であり、個別株のティアと同列に比べない。'}`);
+      const etfHits = etfRows.filter((r) => r.status === 'hit').sort((a, b) => b.resilience - a.resilience || a.dist - b.dist);
+      const etfNears = etfRows.filter((r) => r.status === 'near').sort((a, b) => a.dist - b.dist);
+      if (!etfHits.length && !etfNears.length) {
+        lines.push('到達・接近なし');
+      } else {
+        for (const r of etfHits) {
+          lines.push(`- **検討ライン到達**: ${r.name} (${r.ticker}) ${fmtClose(r.price.close, r.currency)} ／ 検討ライン ${fmtMoney(r.line, r.currency)} ／ 距離 ${fmtPct(r.dist)} ／ 回復力${r.resilience}点(T${r.tier})（${r.continuity}）`);
+        }
+        for (const r of etfNears) {
+          lines.push(`- 接近中: ${r.name} (${r.ticker}) ${fmtClose(r.price.close, r.currency)} ／ 検討ライン ${fmtMoney(r.line, r.currency)} ／ 距離 ${fmtPct(r.dist)} ／ 回復力${r.resilience}点(T${r.tier})`);
+        }
+      }
+      lines.push('');
+
+      // 10. 【配当トリガー（別軸）】 (Omit if neither hit nor near nor note)
+      const divRows = computeDividendRows(tickerMap);
+      const divHits = divRows.filter((d) => d.status === 'hit');
+      const divNears = divRows.filter((d) => d.status === 'near');
+      const divChangedNotes = divRows.filter((d) => d.note.trim());
+      if (divHits.length || divNears.length || divChangedNotes.length) {
+        lines.push('## 【配当トリガー（別軸）】');
+        for (const d of divHits) {
+          const rStr = d.resilience !== null ? `回復力${d.resilience}点(T${d.tier})` : '回復力: 表外';
+          lines.push(`- **トリガー到達**: ${d.name} (${d.ticker}) 終値 ${fmtClose(d.price.close, '¥')} ／ 利回り ${d.currentYield.toFixed(2)}%（配当¥${d.dividend}÷終値） ／ トリガー ${fmtMoney(d.trigger, '¥')}（距離 ${fmtPct(d.dist)}） ／ ${rStr}`);
+        }
+        if (divNears.length) {
+          lines.push(
+            '- 接近中（5%以内）: ' +
+              divNears.map((d) => `${d.name}(${d.ticker}) ${fmtClose(d.price.close, '¥')} [利回り${d.currentYield.toFixed(2)}% / 距離${fmtPct(d.dist)} / ${d.resilience !== null ? `回復力${d.resilience}` : '表外'}]`).join(' ／ ')
+          );
+        }
+        for (const d of divChangedNotes) {
+          lines.push(`- ※配当予想変更メモ（トリガーは変更なし）: ${d.name}(${d.ticker}) — ${d.note.trim()}`);
+        }
+        lines.push('');
+      }
+
+      // 11. 【成長市場レンズ（別軸）】
+      lines.push('## 【成長市場レンズ（別軸）】（16銘柄・距離の近い順／昇格を意味しない）');
+      lines.push('| 銘柄 | 利益捕捉順位 | 市場名（市場順位） | 現在値 | ライン | 距離% | 回復力/ティア | 状態 |');
+      lines.push('|---|---:|---|---:|---:|---:|---|---|');
+      for (const g of computeGrowthLensRows(tickerMap)) {
+        const lineDisp = `${fmtMoney(g.line, g.currency)}${g.isStudyLine ? '（検討）' : ''}`;
+        const stDisp = g.status === 'hit' ? (g.isStudyLine ? '検討ライン到達' : '到達') : g.status === 'near' ? '接近中' : g.status === 'missing' ? '取得不可' : '—';
+        lines.push(`| ${g.ticker} (${g.name}) | ${g.profitRank}位 | ${g.marketName}（${g.marketRank}） | ${fmtClose(g.price.close, g.currency)} | ${lineDisp} | ${fmtPct(g.dist)} | ${g.resilience}点 (T${g.tier}) | ${stDisp} |`);
+      }
+      lines.push('');
+
+      // 12. 【INPEX売却ウォッチ】
+      const iw = computeInpexStatus(tickerMap);
+      lines.push('## 【INPEX売却ウォッチ】');
+      lines.push(
+        `- **INPEX (1605)**: 終値 ${iw.inpex.available ? `${fmtClose(iw.inpex.close, '¥')}（前日比 ${fmtPct(iw.inpex.changePct)} / ${iw.inpex.date}）` : '取得不可'}`
+      );
+      lines.push(
+        `- **ブレント原油**: ${iw.brent.available ? `${fmtClose(iw.brent.close, '$')}（${iw.brent.label} / ${iw.brent.date}・直近$85割れ連続${iw.below85Streak}営業日）` : '取得不可'}`
+      );
+      lines.push(
+        `- **ドル円**: ${iw.usdjpy.available ? `¥${iw.usdjpy.close.toFixed(2)}（前日比 ${fmtPct(iw.usdjpy.changePct)} / ${iw.usdjpy.date}）` : '取得不可'}`
+      );
+      if (iw.verdict === 'シグナル変化なし') {
+        lines.push('- **判定**: シグナル変化なし');
+      } else {
+        lines.push(`- **判定**: **${iw.verdict}**（根拠: ${[...iw.sellReasons, ...iw.earlyReasons].join('／')}）`);
+      }
+      if (iw.vist) {
+        lines.push(`- **Vista Energy (VIST / ライン$40)**: 現在値 ${fmtClose(iw.vist.price.close, '$')} ／ 距離 ${fmtPct(iw.vist.dist)} ／ 回復力${iw.vist.resilience}点(T${iw.vist.tier})`);
+      }
+      lines.push('');
+
+      // 13. 【全銘柄の距離一覧】 (219 rows with 品質点・回復力!)
+      lines.push('## 【全銘柄の距離一覧】（買い候補・監視・テーマ枠 全219銘柄／距離の近い順）');
+      lines.push('| 銘柄 | コード | 現在値 | ライン | 距離% | 品質点 | 回復力 |');
+      lines.push('|---|---|---:|---:|---:|---:|---:|');
+      const list219 = rows
+        .filter((r) => r.bucket === '買い候補' || r.bucket === '監視' || r.bucket === 'テーマ・投機枠')
+        .sort((a, b) => {
+          if (a.ticker === 'CABA') return 1;
+          if (b.ticker === 'CABA') return -1;
+          if (a.dist === null && b.dist === null) return a.id - b.id;
+          if (a.dist === null) return 1;
+          if (b.dist === null) return -1;
+          return a.dist - b.dist;
+        });
+      for (const r of list219) {
+        const label = r.bucket === 'テーマ・投機枠' ? `${r.name}（テーマ枠）` : r.name;
+        const lineStr = r.line === null ? '未設定（監視のみ）' : fmtMoney(r.line, r.currency);
+        const distStr = r.line === null ? '—' : fmtPct(r.dist);
+        lines.push(`| ${label} | ${r.ticker} | ${fmtClose(r.price.close, r.currency)} | ${lineStr} | ${distStr} | ${r.score ?? '—'} | ${r.resilience} (T${r.tier}) |`);
+      }
+      lines.push('');
+
+      // 14. 【検証】
+      lines.push('## 【検証】');
+      lines.push(`- **取得件数**: 全${ver.total}行中 ${ver.fetchedCount}行取得、欠落 ${ver.missing.length}行`);
+      lines.push(`- **欠落銘柄**: ${ver.missing.length ? ver.missing.map((m) => `${m.name}(${m.ticker})`).join('、') : 'なし'}`);
+      lines.push(
+        `- **日付が異なる／他市場の銘柄**: ${ver.mixed.length ? ver.mixed.map((m) => `${m.ticker}[${m.price.date}]`).join('、') : 'なし'}`
+      );
+      lines.push('- **分割銘柄の判定基準（いずれも2026-12-29権利落ち・2027-01-01効力発生、分割後基準で照合）**:');
+      for (const sc of SNAPSHOT.splitChecks || []) {
+        const r = tickerMap[sc.ticker];
+        const adj = sc.hasRecentYfSplitEvent ? 'Yahoo分割イベント適用済（分割後価格）' : '価格水準要確認';
+        lines.push(`  - ${sc.name} (${sc.ticker}, ${sc.ratio}): 確定終値 ${fmtClose(r?.price?.close, '¥')} vs 分割後ライン ${fmtMoney(sc.postSplitLine, '¥')}（距離 ${fmtPct(r?.dist)}）— ${adj}`);
+      }
+      lines.push('');
+
+      // セクターローテーション
+      const sr = SNAPSHOT.sectorRotation;
+      lines.push('## 【セクターローテーション（対SPY相対リターン %ポイント）】');
+      if (!sr || !sr.available) {
+        lines.push('取得不可');
+      } else {
+        const pMeta = [
+          ['d1', '前日(1営業日)'],
+          ['w1', '1週間(5営業日)'],
+          ['m1', '1ヶ月(21営業日)'],
+          ['y1', '1年(252営業日)'],
+        ];
+        const combined = [...sr.sectors, ...sr.subsectors].filter((x) => x.available);
+        for (const [pk, plabel] of pMeta) {
+          const valid = combined.filter((x) => x.rel[pk] !== null).sort((a, b) => b.rel[pk] - a.rel[pk]);
+          const top3 = valid.slice(0, 3).map((x) => `${x.ticker}(${fmtPts(x.rel[pk])})`).join(' / ');
+          const bot3 = valid.slice(-3).reverse().map((x) => `${x.ticker}(${fmtPts(x.rel[pk])})`).join(' / ');
+          const reading = USER_STATE.sectorReadings[pk]?.trim() || `流入トップは${valid[0]?.ticker || '—'}、流出トップは${valid[valid.length - 1]?.ticker || '—'}`;
+          lines.push(`- **${plabel}** [SPY ${fmtPct(sr.spyReturns[pk])}]: 流入上位3 = ${top3} ｜ 流出上位3 = ${bot3} ｜ 読み: ${reading}`);
+        }
+        lines.push('- **主要指数・テーマ代理（対SPY相対リターン）**:');
+        for (const pr of sr.proxies || []) {
+          lines.push(
+            `  - ${pr.name}: 前日 ${fmtPts(pr.rel.d1)} ／ 1週 ${fmtPts(pr.rel.w1)} ／ 1ヶ月 ${fmtPts(pr.rel.m1)} ／ 1年 ${fmtPts(pr.rel.y1)}`
+          );
+        }
+      }
+
+      // 変更提案メモ（別行・根拠付き）
+      if (USER_STATE.proposals.length) {
+        lines.push('');
+        lines.push('## 【変更提案メモ（判定・ライン・回復力は変更なし）】');
+        for (const p of USER_STATE.proposals) {
+          const diffs = [];
+          if (p.proposedLine) diffs.push(`ライン案: ${p.proposedLine}`);
+          if (p.proposedCategory) diffs.push(`分類案: ${p.proposedCategory}`);
+          if (p.proposedScore) diffs.push(`品質点案: ${p.proposedScore}`);
+          if (p.proposedPolicy) diffs.push(`政策タグ案: ${p.proposedPolicy}`);
+          if (p.proposedResilience) diffs.push(`回復力案: ${p.proposedResilience}`);
+          lines.push(`- **${p.name} (${p.ticker})** [${diffs.join(' / ')}] — 根拠: ${p.reason}`);
+        }
+      }
+
+      return lines.join('\n');
+    }
+
+    function getAutoSectorSummary() {
+      const sr = SNAPSHOT?.sectorRotation;
+      if (!sr || !sr.available) return '取得不可';
+      const sec = sr.sectors.filter((s) => s.available && s.rel.d1 !== null).sort((a, b) => b.rel.d1 - a.rel.d1);
+      if (sec.length < 2) return '取得不可';
+      return `前日対SPY 強: ${sec.slice(0, 3).map((s) => `${s.ticker}(${fmtPts(s.rel.d1)})`).join('・')} ／ 弱: ${sec.slice(-3).reverse().map((s) => `${s.ticker}(${fmtPts(s.rel.d1)})`).join('・')}`;
+    }
+
+    // ---------------------------------------------------------
+    // 4. Rendering
+    // ---------------------------------------------------------
+    function render() {
+      const { rows, tickerMap } = computeAllRows();
+      const ver = computeDateVerification(rows);
+      const watchHits = sortWatchHits(rows.filter((r) => r.bucket === '監視'));
+      const watchNears = rows.filter((r) => r.bucket === '監視' && r.status === 'near');
+      const tierBk = getTierBreakdown(watchHits);
+
+      document.getElementById('hdr-version').textContent = `${MASTER.versionDate}統合版・${MASTER.totalRows}銘柄`;
+      const prevBadge = document.getElementById('hdr-prev-badge');
+      if (PREV_SNAPSHOT) {
+        prevBadge.textContent = `前回比較: ${PREV_SNAPSHOT.snapshotDate}`;
+        prevBadge.className = 'text-xs px-2 py-0.5 rounded-full pill-ok mono';
+      } else {
+        prevBadge.textContent = '前回不明（履歴未選択）';
+        prevBadge.className = 'text-xs px-2 py-0.5 rounded-full pill-muted';
+      }
+
+      document.getElementById('hdr-subtitle').textContent =
+        `米国 ${SNAPSHOT.primaryDates.us || '—'} / 東京 ${SNAPSHOT.primaryDates.jp || '—'} ｜ ${ver.fetchedCount}/${ver.total}取得 ｜ 監視到達 ${watchHits.length}件（T1:${tierBk.t1} / T2:${tierBk.t2} / T3以下:${tierBk.t3plus}）・接近 ${watchNears.length}件`;
+
+      const refreshBtn = document.getElementById('btn-live-refresh');
+      if (SERVER_MODE) refreshBtn.classList.remove('hidden');
+      else refreshBtn.classList.add('hidden');
+
+      const tabs = [
+        { id: 'summary', label: '日次サマリー', badge: watchHits.length ? `${watchHits.length}` : null },
+        { id: 'watchlist', label: '全337銘柄', badge: null },
+        { id: 'resilience', label: '回復力マップ', badge: null },
+        { id: 'lenses', label: '別軸（配当・成長・INPEX）', badge: null },
+        { id: 'rotation', label: 'セクターローテーション', badge: null },
+        { id: 'data', label: '終値取込・メモ・検証', badge: USER_STATE.proposals.length ? `${USER_STATE.proposals.length}` : null },
+        { id: 'report', label: '統合報告（14節）', badge: null },
+      ];
+      document.getElementById('main-tabs').innerHTML = tabs
+        .map((t) => {
+          const active = UI.tab === t.id;
+          return `<button data-nav-tab="${t.id}" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors flex items-center gap-1.5 ${
+            active ? 'font-semibold' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }" style="${active ? 'background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary);' : ''}">
+            <span>${t.label}</span>
+            ${t.badge ? `<span class="px-1.5 py-0.2 rounded-full text-xs mono pill-hit">${t.badge}</span>` : ''}
+          </button>`;
+        })
+        .join('');
+
+      const main = document.getElementById('main-content');
+      if (UI.tab === 'summary') main.innerHTML = renderSummaryTab(rows, tickerMap, ver);
+      else if (UI.tab === 'watchlist') main.innerHTML = renderWatchlistTab(rows);
+      else if (UI.tab === 'resilience') main.innerHTML = renderResilienceTab(rows);
+      else if (UI.tab === 'lenses') main.innerHTML = renderLensesTab(rows, tickerMap);
+      else if (UI.tab === 'rotation') main.innerHTML = renderRotationTab();
+      else if (UI.tab === 'data') main.innerHTML = renderDataTab(rows, ver);
+      else if (UI.tab === 'report') main.innerHTML = renderReportTab(rows, tickerMap);
+
+      bindDynamicEvents(rows, tickerMap);
+    }
+
+    // ---------------------------------------------------------
+    // TAB 1: SUMMARY
+    // ---------------------------------------------------------
+    function renderSummaryTab(rows, tickerMap, ver) {
+      const buyCands = rows.filter((r) => r.bucket === '買い候補');
+      const watchRows = rows.filter((r) => r.bucket === '監視');
+      const watchHits = sortWatchHits(watchRows);
+      const watchNears = watchRows.filter((r) => r.status === 'near').sort((a, b) => a.dist - b.dist);
+      const tierBk = getTierBreakdown(watchHits);
+      const pillarTopHits = watchHits.filter((r) => r.isPillarTopTier);
+
+      const outsideBuckets = ['テーマ・投機枠', 'ARK枠', 'セクターETF枠'].map((b) => {
+        const sub = rows.filter((r) => r.bucket === b);
+        const hits = sub.filter((r) => r.status === 'hit');
+        return {
+          bucket: b,
+          total: sub.length,
+          hits: hits.length,
+          dilutionHits: hits.filter((r) => r.dilutionRisk).length,
+          nears: sub.filter((r) => r.status === 'near').length,
+          unset: sub.filter((r) => r.watchOnlyNoLine).length,
+        };
+      });
+
+      return `
+        <!-- Guardrail Notice -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--muted-foreground)]">
+            <span><strong class="text-[var(--foreground)]">役割:</strong> 確定終値×ライン照合＋回復力提示のみ（買い推奨なし）</span>
+            <span><strong class="text-[var(--foreground)]">回復力原則:</strong> 買いラインの代替ではなく到達銘柄内の優先順位材料</span>
+            <span><strong class="text-[var(--foreground)]">欠落:</strong> <span class="mono ${ver.missing.length ? 'text-[var(--error)] font-semibold' : 'text-[var(--success)] font-semibold'}">${ver.missing.length}件</span> / ${ver.total}件</span>
+          </div>
+          <span class="text-xs mono text-[var(--muted-foreground)]">${esc(SNAPSHOT.fetchedAtJst)}</span>
+        </div>
+
+        ${
+          pillarTopHits.length
+            ? `<div class="rounded-xl border p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+                    style="background: color-mix(in srgb, var(--primary) 10%, transparent); border-color: color-mix(in srgb, var(--primary) 35%, transparent);">
+                <div class="space-y-0.5">
+                  <div class="font-bold" style="color: var(--primary);">★ 柱 × ティア1〜2 到達ハイライト（${pillarTopHits.length}件）</div>
+                  <div class="flex flex-wrap items-center gap-2 mt-1">
+                    ${pillarTopHits
+                      .map(
+                        (r) => `<button data-open-ticker="${esc(r.ticker)}" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer hover:opacity-85 flex items-center gap-1.5">
+                          <strong>${esc(r.name)}</strong>
+                          <span class="mono text-[var(--muted-foreground)]">${esc(r.ticker)}</span>
+                          ${tierBadgeHtml(r.resilience, r.tier)}
+                          <span class="mono font-bold" style="color:var(--error);">${fmtPct(r.dist)}</span>
+                        </button>`
+                      )
+                      .join('')}
+                  </div>
+                </div>
+                <span class="mono text-[var(--muted-foreground)]">${esc(tierBk.text)}</span>
+              </div>`
+            : ''
+        }
+
+        <!-- KPI Summary Grid -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">監視ライン到達（物差し内）</div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span class="text-2xl font-bold mono" style="color: ${watchHits.length ? 'var(--error)' : 'var(--foreground)'};">${watchHits.length}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">件 / 206銘柄</span>
+            </div>
+            <div class="mt-1.5 flex flex-wrap gap-1 text-xs mono">
+              <span class="px-1.5 py-0.2 rounded tier-1">T1:${tierBk.t1}</span>
+              <span class="px-1.5 py-0.2 rounded tier-2">T2:${tierBk.t2}</span>
+              <span class="px-1.5 py-0.2 rounded pill-muted">T3以下:${tierBk.t3plus}</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">監視 接近中（0〜+5.00%）</div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span class="text-2xl font-bold mono" style="color: ${watchNears.length ? 'var(--warning)' : 'var(--foreground)'};">${watchNears.length}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">件</span>
+            </div>
+            <div class="mt-1.5 text-xs text-[var(--muted-foreground)] truncate">
+              ${watchNears.length ? `最接近: ${esc(watchNears[0].name)} (${fmtPct(watchNears[0].dist)} / 回復力${watchNears[0].resilience})` : '該当なし'}
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">買い候補 条件達成</div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span class="text-2xl font-bold mono">${buyCands.filter((b) => b.status === 'hit').length}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">/ 3銘柄</span>
+            </div>
+            <div class="mt-1.5 text-xs text-[var(--muted-foreground)] truncate">
+              ${buyCands.map((b) => `${b.ticker}(T${b.tier}):${b.status === 'hit' ? '達成' : '外れ'}`).join(' / ')}
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">物差し外 検討ライン到達</div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span class="text-2xl font-bold mono">${outsideBuckets.reduce((s, x) => s + x.hits, 0)}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">件（昇格なし）</span>
+            </div>
+            <div class="mt-1.5 text-xs text-[var(--muted-foreground)]">
+              うち希薄化注意(≤4点): <strong class="mono" style="color:var(--error);">${outsideBuckets[0].dilutionHits + outsideBuckets[1].dilutionHits}</strong>件
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: 買い候補 3銘柄 -->
+        <section class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">【買い候補の状態】（3銘柄・回復力/ティア併記）</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">クリックで詳細・変更提案</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${buyCands
+              .map((r) => {
+                const isHit = r.status === 'hit';
+                return `
+                  <div data-open-ticker="${esc(r.ticker)}" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 cursor-pointer row-hover transition-colors space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-bold text-sm">${esc(r.name)}</span>
+                          <span class="text-xs mono text-[var(--muted-foreground)]">${esc(r.ticker)}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                          <span class="text-xs px-1.5 py-0.5 rounded ${r.category === '柱' ? 'pill-pillar' : 'pill-muted'}">${esc(r.category)}</span>
+                          <span class="text-xs px-1.5 py-0.5 rounded pill-muted mono">品質${r.score}</span>
+                          ${tierBadgeHtml(r.resilience, r.tier)}
+                        </div>
+                      </div>
+                      <span class="text-xs px-2 py-0.5 rounded-full font-semibold shrink-0 ${isHit ? 'pill-hit' : 'pill-muted'}">
+                        ${isHit ? `条件達成 (${esc(r.continuity)})` : '条件外れ'}
+                      </span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border)] text-xs">
+                      <div>
+                        <div class="text-[var(--muted-foreground)]">確定終値</div>
+                        <div class="font-semibold mono mt-0.5">${fmtClose(r.price.close, r.currency)}</div>
+                      </div>
+                      <div>
+                        <div class="text-[var(--muted-foreground)]">ライン</div>
+                        <div class="font-semibold mono mt-0.5">${fmtMoney(r.line, r.currency)}</div>
+                      </div>
+                      <div class="text-right">
+                        <div class="text-[var(--muted-foreground)]">距離%</div>
+                        <div class="font-bold mono mt-0.5" style="color: ${isHit ? 'var(--error)' : 'var(--foreground)'};">${fmtPct(r.dist)}</div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        </section>
+
+        <!-- Section 3: 監視ライン到達 (Sorted by Resilience DESC, tie-breaker Quality DESC) -->
+        <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">【ライン到達】監視206銘柄（物差し内・回復力の高い順）</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">回復力の高い順（同点は品質点の高い順）。「柱×ティア1〜2」を強調し、品質点と回復力の乖離がある銘柄は理由1行を明示</p>
+            </div>
+            <span class="text-xs mono px-2 py-0.5 rounded-full pill-hit">${watchHits.length}件到達</span>
+          </div>
+          ${
+            watchHits.length
+              ? `<div class="overflow-x-auto">
+                  <table class="w-full text-xs border-collapse">
+                    <thead>
+                      <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                        <th class="py-2 px-3 font-medium">銘柄 / コード</th>
+                        <th class="py-2 px-3 font-medium">回復力 / ティア</th>
+                        <th class="py-2 px-3 font-medium text-right">確定終値</th>
+                        <th class="py-2 px-3 font-medium text-right">ライン</th>
+                        <th class="py-2 px-3 font-medium text-right">距離%</th>
+                        <th class="py-2 px-3 font-medium text-right">品質点</th>
+                        <th class="py-2 px-3 font-medium">分類・政策</th>
+                        <th class="py-2 px-3 font-medium">新規/継続</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${watchHits
+                        .map((r) => `
+                          <tr data-open-ticker="${esc(r.ticker)}" class="border-b border-[var(--border)] cursor-pointer row-hover ${r.isPillarTopTier ? 'hit-pillar-row' : ''}">
+                            <td class="py-2.5 px-3">
+                              <div class="font-semibold flex flex-wrap items-center gap-1.5">
+                                ${r.isPillarTopTier ? `<span class="px-1.5 py-0.2 rounded pill-pillar text-xs font-bold">★柱×T${r.tier}</span>` : r.category === '柱' ? '<span class="px-1.5 py-0.2 rounded pill-pillar text-xs">柱</span>' : ''}
+                                <span>${esc(r.name)}</span>
+                                ${r.divergence ? '<span class="px-1.5 py-0.2 rounded pill-near font-bold">乖離</span>' : ''}
+                              </div>
+                              <div class="text-[var(--muted-foreground)] mono">${esc(r.ticker)} · ${esc(r.price.date || '')}</div>
+                              ${r.divergence ? `<div class="text-xs mt-1" style="color: var(--warning);">↳ 乖離理由: ${esc(r.divergence.reason)}</div>` : ''}
+                            </td>
+                            <td class="py-2.5 px-3 whitespace-nowrap">${tierBadgeHtml(r.resilience, r.tier)}</td>
+                            <td class="py-2.5 px-3 text-right mono font-semibold">${fmtClose(r.price.close, r.currency)}</td>
+                            <td class="py-2.5 px-3 text-right mono">${fmtMoney(r.line, r.currency)}</td>
+                            <td class="py-2.5 px-3 text-right mono font-bold" style="color: var(--error);">${fmtPct(r.dist)}</td>
+                            <td class="py-2.5 px-3 text-right mono font-semibold">${r.score}</td>
+                            <td class="py-2.5 px-3 whitespace-nowrap">
+                              <span class="px-1.5 py-0.5 rounded ${r.category === '柱' ? 'pill-pillar font-semibold' : 'pill-muted'}">${esc(r.category)}</span>
+                              <span class="px-1.5 py-0.5 rounded pill-muted ml-1">${esc(r.policy)}</span>
+                            </td>
+                            <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded ${r.continuity === '新規' ? 'pill-hit font-semibold' : 'pill-muted'}">${esc(r.continuity)}</span></td>
+                          </tr>
+                        `)
+                        .join('')}
+                    </tbody>
+                  </table>
+                </div>`
+              : `<div class="p-6 text-center text-xs text-[var(--muted-foreground)]">該当なし</div>`
+          }
+        </section>
+
+        <!-- Section 5: 監視 接近中 -->
+        <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">【接近中】監視銘柄（距離 0.00% 〜 +5.00%）</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">ラインまであと5%以内の銘柄を距離の近い順に表示（回復力・ティア・乖離を併記）</p>
+            </div>
+            <span class="text-xs mono px-2 py-0.5 rounded-full pill-near">${watchNears.length}件接近中</span>
+          </div>
+          ${
+            watchNears.length
+              ? `<div class="overflow-x-auto">
+                  <table class="w-full text-xs border-collapse">
+                    <thead>
+                      <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                        <th class="py-2 px-3 font-medium">銘柄 / コード</th>
+                        <th class="py-2 px-3 font-medium">回復力 / ティア</th>
+                        <th class="py-2 px-3 font-medium text-right">確定終値</th>
+                        <th class="py-2 px-3 font-medium text-right">ライン</th>
+                        <th class="py-2 px-3 font-medium text-right">距離%</th>
+                        <th class="py-2 px-3 font-medium text-right">品質点</th>
+                        <th class="py-2 px-3 font-medium">分類・政策</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${watchNears
+                        .map((r) => {
+                          const barPct = Math.max(4, Math.min(100, (1 - r.dist / 5) * 100));
+                          return `
+                          <tr data-open-ticker="${esc(r.ticker)}" class="border-b border-[var(--border)] cursor-pointer row-hover">
+                            <td class="py-2.5 px-3">
+                              <div class="font-semibold flex flex-wrap items-center gap-1.5">
+                                ${r.category === '柱' ? '<span class="px-1.5 py-0.2 rounded pill-pillar text-xs font-bold">柱</span>' : ''}
+                                <span>${esc(r.name)}</span>
+                                ${r.divergence ? '<span class="px-1.5 py-0.2 rounded pill-near font-bold">乖離</span>' : ''}
+                              </div>
+                              <div class="text-[var(--muted-foreground)] mono">${esc(r.ticker)}</div>
+                              ${r.divergence ? `<div class="text-xs mt-1" style="color: var(--warning);">↳ 乖離理由: ${esc(r.divergence.reason)}</div>` : ''}
+                            </td>
+                            <td class="py-2.5 px-3 whitespace-nowrap">${tierBadgeHtml(r.resilience, r.tier)}</td>
+                            <td class="py-2.5 px-3 text-right mono font-semibold">${fmtClose(r.price.close, r.currency)}</td>
+                            <td class="py-2.5 px-3 text-right mono">${fmtMoney(r.line, r.currency)}</td>
+                            <td class="py-2.5 px-3 text-right">
+                              <div class="mono font-bold" style="color: var(--warning);">${fmtPct(r.dist)}</div>
+                              <div class="w-20 ml-auto h-1.5 rounded-full overflow-hidden mt-1" style="background: color-mix(in srgb, var(--foreground) 10%, transparent);">
+                                <div class="h-full rounded-full" style="width:${barPct.toFixed(0)}%; background: var(--warning);"></div>
+                              </div>
+                            </td>
+                            <td class="py-2.5 px-3 text-right mono">${r.score}</td>
+                            <td class="py-2.5 px-3 whitespace-nowrap">
+                              <span class="px-1.5 py-0.5 rounded ${r.category === '柱' ? 'pill-pillar' : 'pill-muted'}">${esc(r.category)}</span>
+                              <span class="px-1.5 py-0.5 rounded pill-muted ml-1">${esc(r.policy)}</span>
+                            </td>
+                          </tr>
+                        `;
+                        })
+                        .join('')}
+                    </tbody>
+                  </table>
+                </div>`
+              : `<div class="p-6 text-center text-xs text-[var(--muted-foreground)]">該当なし</div>`
+          }
+        </section>
+
+        <!-- Market Indices & Split Guard Row -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold">【市場概況】主要5指数</h2>
+              <button data-nav-tab="data" class="text-xs underline cursor-pointer text-[var(--link)]">イベント・ヘッドライン編集</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              ${(SNAPSHOT.marketIndices || [])
+                .map((idx) => {
+                  const up = (idx.changePct ?? 0) >= 0;
+                  return `
+                    <div class="rounded-lg border border-[var(--border)] p-2.5">
+                      <div class="text-xs text-[var(--muted-foreground)] flex items-center justify-between gap-1">
+                        <span class="truncate">${esc(idx.name)}</span>
+                        <span class="mono">${esc(idx.date ? idx.date.slice(5) : '—')}</span>
+                      </div>
+                      <div class="font-bold mono text-sm mt-1">${idx.available ? idx.close.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '取得不可'}</div>
+                      <div class="text-xs mono mt-0.5 font-semibold" style="color: ${!idx.available ? 'var(--muted-foreground)' : up ? 'var(--success)' : 'var(--error)'};">
+                        ${idx.available ? fmtPct(idx.changePct) : '—'}
+                      </div>
+                      ${idx.note ? `<div class="text-xs text-[var(--muted-foreground)] mt-1 leading-tight">${esc(idx.note)}</div>` : ''}
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">米セクター強弱:</strong> ${esc(USER_STATE.marketMemo.sectorStrength || getAutoSectorSummary())}
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <div>
+              <h2 class="text-sm font-bold">株式分割ガード（直近3銘柄）</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">2026-12-29権利落ち・2027-01-01効力発生。調整前価格と分割後ラインの混在誤判定を防止</p>
+            </div>
+            <div class="space-y-2">
+              ${(SNAPSHOT.splitChecks || [])
+                .map((sc) => {
+                  const r = tickerMap[sc.ticker];
+                  const ok = sc.hasRecentYfSplitEvent;
+                  return `
+                    <div data-open-ticker="${esc(sc.ticker)}" class="rounded-lg border border-[var(--border)] p-2.5 flex flex-wrap items-center justify-between gap-2 cursor-pointer row-hover text-xs">
+                      <div>
+                        <div class="font-semibold flex flex-wrap items-center gap-1.5">
+                          <span>${esc(sc.name)}</span>
+                          <span class="mono text-[var(--muted-foreground)]">${esc(sc.ticker)}</span>
+                          <span class="px-1.5 py-0.2 rounded pill-muted mono">${esc(sc.ratio)}</span>
+                          ${r ? tierBadgeHtml(r.resilience, r.tier) : ''}
+                        </div>
+                        <div class="text-[var(--muted-foreground)] mt-0.5">分割後ライン ${fmtMoney(sc.postSplitLine, '¥')} vs 確定終値 <span class="mono text-[var(--foreground)] font-semibold">${fmtClose(r?.price?.close, '¥')}</span>（${fmtPct(r?.dist)}）</div>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full font-medium ${ok ? 'pill-ok' : 'pill-near'}">
+                        ${ok ? '分割調整済確認' : '要手動確認'}
+                      </span>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- Outside Yardstick Separation Cards -->
+        <section class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">物差し外（テーマ・ARK・セクターETF）— 監視枠と分離管理</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">到達しても「検討ライン到達」扱い・昇格なし</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${outsideBuckets
+              .map(
+                (ob) => `
+                <button data-jump-bucket="${esc(ob.bucket)}" class="text-left rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 cursor-pointer row-hover transition-colors">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-xs">${esc(ob.bucket)}</span>
+                    <span class="text-xs mono text-[var(--muted-foreground)]">${ob.total}銘柄</span>
+                  </div>
+                  <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                    <span>検討到達: <strong class="mono" style="color:${ob.hits ? 'var(--error)' : 'var(--foreground)'};">${ob.hits}</strong></span>
+                    ${ob.dilutionHits ? `<span class="px-1.5 py-0.2 rounded pill-hit">希薄化注意:${ob.dilutionHits}</span>` : ''}
+                    <span>接近中: <strong class="mono" style="color:${ob.nears ? 'var(--warning)' : 'var(--foreground)'};">${ob.nears}</strong></span>
+                    ${ob.unset ? `<span class="text-[var(--muted-foreground)]">未設定: ${ob.unset}</span>` : ''}
+                  </div>
+                </button>
+              `
+              )
+              .join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // TAB 2: ALL 337 TICKERS (STRICT BUCKET SEPARATION + RESILIENCE)
+    // ---------------------------------------------------------
+    function renderWatchlistTab(rows) {
+      const bucketTabs = [
+        { id: '買い候補', label: '買い候補 (3)' },
+        { id: '監視', label: '監視・物差し内 (206)' },
+        { id: 'ALL219', label: '全219銘柄 距離順一覧' },
+        { id: 'テーマ・投機枠', label: 'テーマ・投機枠 [物差し外] (10)' },
+        { id: 'ARK枠', label: 'ARK枠 [物差し外] (98)' },
+        { id: 'セクターETF枠', label: 'セクターETF枠 [物差し外] (20)' },
+      ];
+
+      let list = rows.filter((r) => {
+        if (UI.bucketFilter === 'ALL219') {
+          return r.bucket === '買い候補' || r.bucket === '監視' || r.bucket === 'テーマ・投機枠';
+        }
+        return r.bucket === UI.bucketFilter;
+      });
+
+      const q = UI.search.trim().toLowerCase();
+      if (q) {
+        list = list.filter((r) => r.name.toLowerCase().includes(q) || r.ticker.toLowerCase().includes(q));
+      }
+      if (UI.statusFilter !== 'all') {
+        list = list.filter((r) => r.status === UI.statusFilter);
+      }
+      if (UI.tierFilter === 'divergent') {
+        list = list.filter((r) => !!r.divergence);
+      } else if (UI.tierFilter === 'dilution') {
+        list = list.filter((r) => r.resilience <= 4);
+      } else if (UI.tierFilter !== 'all') {
+        list = list.filter((r) => String(r.tier) === UI.tierFilter);
+      }
+      if ((UI.bucketFilter === '監視' || UI.bucketFilter === '買い候補' || UI.bucketFilter === 'ALL219') && UI.catFilter !== 'all') {
+        list = list.filter((r) => r.category === UI.catFilter);
+      }
+      if ((UI.bucketFilter === '監視' || UI.bucketFilter === '買い候補' || UI.bucketFilter === 'ALL219') && UI.policyFilter !== 'all') {
+        list = list.filter((r) => r.policy === UI.policyFilter);
+      }
+
+      list = [...list].sort((a, b) => {
+        if (UI.bucketFilter === 'ALL219' && UI.sortBy === 'dist_asc') {
+          if (a.ticker === 'CABA') return 1;
+          if (b.ticker === 'CABA') return -1;
+        }
+        if (UI.sortBy === 'res_desc') {
+          return (b.resilience ?? -1) - (a.resilience ?? -1) || (b.score ?? -1) - (a.score ?? -1) || (a.dist ?? 9999) - (b.dist ?? 9999);
+        }
+        if (UI.sortBy === 'dist_asc') {
+          if (a.dist === null && b.dist === null) return a.id - b.id;
+          if (a.dist === null) return 1;
+          if (b.dist === null) return -1;
+          return a.dist - b.dist;
+        }
+        if (UI.sortBy === 'score_desc') {
+          return (b.score ?? -1) - (a.score ?? -1) || (b.resilience ?? -1) - (a.resilience ?? -1);
+        }
+        if (UI.sortBy === 'ticker_asc') return a.ticker.localeCompare(b.ticker);
+        return a.id - b.id;
+      });
+
+      const isOutside = UI.bucketFilter === 'テーマ・投機枠' || UI.bucketFilter === 'ARK枠' || UI.bucketFilter === 'セクターETF枠';
+      const isThemeOrArk = UI.bucketFilter === 'テーマ・投機枠' || UI.bucketFilter === 'ARK枠';
+      const isEtf = UI.bucketFilter === 'セクターETF枠';
+      const showQualityCols = UI.bucketFilter === '買い候補' || UI.bucketFilter === '監視' || UI.bucketFilter === 'ALL219';
+
+      return `
+        <!-- Bucket Selector -->
+        <div class="flex items-center gap-1.5 overflow-x-auto tab-scroll pb-1">
+          ${bucketTabs
+            .map((b) => {
+              const active = UI.bucketFilter === b.id;
+              return `<button data-bucket="${esc(b.id)}" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition-colors ${
+                active ? 'font-semibold' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+              }" style="${active ? 'background: var(--primary); color: var(--primary-foreground); border-color: var(--primary);' : ''}">
+                ${esc(b.label)}
+              </button>`;
+            })
+            .join('')}
+        </div>
+
+        ${
+          isThemeOrArk
+            ? `<div class="rounded-lg border border-[var(--border)] px-3.5 py-2 text-xs space-y-1" style="background: color-mix(in srgb, var(--warning) 10%, transparent);">
+                <div><strong>物差し外枠（${esc(UI.bucketFilter)}）:</strong> ライン以下は「検討ライン到達」扱い（昇格なし）。ライン未設定銘柄は価格確認のみ。</div>
+                <div style="color: var(--error);"><strong>⚠️ 希薄化構造ルール:</strong> 回復力4点以下（ティア6〜7）の到達銘柄は「下がったら買い増す」対象ではなく、下がるほど1株の価値が薄まる構造であることを毎回明示します。</div>
+              </div>`
+            : ''
+        }
+
+        ${
+          isEtf
+            ? `<div class="rounded-lg border border-[var(--border)] px-3.5 py-2 text-xs" style="background: color-mix(in srgb, var(--primary) 8%, transparent);">
+                <strong>セクターETF枠の回復力注記:</strong> ${esc(MASTER.resilienceMeta?.etfNote || 'セクターETFの回復力は新設ファンドで通過実績が未検証のため上限を低めに置いた値であり、個別株のティアと同列に比べない。')}
+              </div>`
+            : ''
+        }
+
+        <!-- Filters Bar -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="wl-search" type="search" value="${esc(UI.search)}" placeholder="銘柄名・ティッカー検索..."
+                   class="flex-1 min-w-[170px] text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none" />
+
+            <button id="btn-toggle-filters" class="sm:hidden text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              絞込 ${UI.showMobileFilters ? '▲' : '▼'}
+            </button>
+
+            <div class="${UI.showMobileFilters ? 'flex' : 'hidden'} sm:flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <select id="wl-status" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                <option value="all" ${UI.statusFilter === 'all' ? 'selected' : ''}>全状態</option>
+                <option value="hit" ${UI.statusFilter === 'hit' ? 'selected' : ''}>${isOutside ? '検討到達' : 'ライン到達'} (≤0%)</option>
+                <option value="near" ${UI.statusFilter === 'near' ? 'selected' : ''}>接近中 (0〜+5%)</option>
+                <option value="above" ${UI.statusFilter === 'above' ? 'selected' : ''}>ライン上 (>+5%)</option>
+                <option value="unset" ${UI.statusFilter === 'unset' ? 'selected' : ''}>ライン未設定</option>
+                <option value="missing" ${UI.statusFilter === 'missing' ? 'selected' : ''}>取得不可</option>
+              </select>
+
+              <select id="wl-tier" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                <option value="all" ${UI.tierFilter === 'all' ? 'selected' : ''}>全ティア</option>
+                <option value="1" ${UI.tierFilter === '1' ? 'selected' : ''}>ティア1 (9〜10点)</option>
+                <option value="2" ${UI.tierFilter === '2' ? 'selected' : ''}>ティア2 (8点)</option>
+                <option value="3" ${UI.tierFilter === '3' ? 'selected' : ''}>ティア3 (7点)</option>
+                <option value="4" ${UI.tierFilter === '4' ? 'selected' : ''}>ティア4 (6点)</option>
+                <option value="5" ${UI.tierFilter === '5' ? 'selected' : ''}>ティア5 (5点)</option>
+                <option value="6" ${UI.tierFilter === '6' ? 'selected' : ''}>ティア6 (4点)</option>
+                <option value="7" ${UI.tierFilter === '7' ? 'selected' : ''}>ティア7 (0〜3点)</option>
+                <option value="divergent" ${UI.tierFilter === 'divergent' ? 'selected' : ''}>乖離銘柄のみ</option>
+                <option value="dilution" ${UI.tierFilter === 'dilution' ? 'selected' : ''}>回復力4点以下(T6〜7)</option>
+              </select>
+
+              ${
+                showQualityCols
+                  ? `
+                  <select id="wl-cat" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                    <option value="all" ${UI.catFilter === 'all' ? 'selected' : ''}>全分類</option>
+                    <option value="柱" ${UI.catFilter === '柱' ? 'selected' : ''}>柱</option>
+                    <option value="価格待ち" ${UI.catFilter === '価格待ち' ? 'selected' : ''}>価格待ち</option>
+                  </select>
+                  <select id="wl-policy" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                    <option value="all" ${UI.policyFilter === 'all' ? 'selected' : ''}>全政策タグ</option>
+                    <option value="追い風" ${UI.policyFilter === '追い風' ? 'selected' : ''}>追い風</option>
+                    <option value="中国依存" ${UI.policyFilter === '中国依存' ? 'selected' : ''}>中国依存</option>
+                    <option value="補助金依存" ${UI.policyFilter === '補助金依存' ? 'selected' : ''}>補助金依存</option>
+                    <option value="中立" ${UI.policyFilter === '中立' ? 'selected' : ''}>中立</option>
+                  </select>
+                `
+                  : ''
+              }
+
+              <select id="wl-sort" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                <option value="dist_asc" ${UI.sortBy === 'dist_asc' ? 'selected' : ''}>距離の近い順</option>
+                <option value="res_desc" ${UI.sortBy === 'res_desc' ? 'selected' : ''}>回復力 高い順（同点は品質点）</option>
+                <option value="score_desc" ${UI.sortBy === 'score_desc' ? 'selected' : ''}>品質点 高い順</option>
+                <option value="ticker_asc" ${UI.sortBy === 'ticker_asc' ? 'selected' : ''}>コード順</option>
+                <option value="id_asc" ${UI.sortBy === 'id_asc' ? 'selected' : ''}>元の銘柄表順</option>
+              </select>
+            </div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+            <span>表示件数: <strong class="mono text-[var(--foreground)]">${list.length}</strong> 件（行クリックで終値訂正・乖離理由編集・根拠付き変更提案）</span>
+            ${UI.bucketFilter === 'ALL219' ? '<span>※ARK枠・セクターETF枠は除外、CABAは末尾固定</span>' : ''}
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                  <th class="py-2 px-3 font-medium">銘柄 / コード</th>
+                  <th class="py-2 px-3 font-medium text-right">確定終値</th>
+                  <th class="py-2 px-3 font-medium text-right">前日比</th>
+                  <th class="py-2 px-3 font-medium text-right">${isOutside ? '検討ライン' : 'ライン'}</th>
+                  <th class="py-2 px-3 font-medium text-right">距離%</th>
+                  <th class="py-2 px-3 font-medium">回復力 / ティア</th>
+                  <th class="py-2 px-3 font-medium">判定</th>
+                  ${showQualityCols ? '<th class="py-2 px-3 font-medium text-right">品質</th><th class="py-2 px-3 font-medium">分類・政策</th>' : ''}
+                </tr>
+              </thead>
+              <tbody>
+                ${
+                  list.length
+                    ? list
+                        .map((r) => {
+                          const isPillarHit = r.status === 'hit' && r.isPillarTopTier && !r.outsideYardstick;
+                          const nameSuffix = UI.bucketFilter === 'ALL219' && r.bucket === 'テーマ・投機枠' ? '（テーマ枠）' : '';
+                          let badge = '<span class="px-1.5 py-0.5 rounded pill-muted">ライン上</span>';
+                          if (r.status === 'unset') {
+                            badge = `<span class="px-1.5 py-0.5 rounded pill-muted">${r.ticker === 'CABA' ? '未設定(監視のみ)' : '未設定(価格確認)'}</span>`;
+                          } else if (r.status === 'missing') {
+                            badge = '<span class="px-1.5 py-0.5 rounded pill-hit">取得不可</span>';
+                          } else if (r.status === 'hit') {
+                            const lbl = r.outsideYardstick ? '検討到達' : '到達';
+                            badge = `<span class="px-1.5 py-0.5 rounded pill-hit font-semibold">${lbl} (${esc(r.continuity)})</span>`;
+                          } else if (r.status === 'near') {
+                            badge = '<span class="px-1.5 py-0.5 rounded pill-near font-semibold">接近中</span>';
+                          }
+                          const chgColor = r.price.changePct === null ? 'var(--muted-foreground)' : r.price.changePct >= 0 ? 'var(--success)' : 'var(--error)';
+                          const distColor = r.status === 'hit' ? 'var(--error)' : r.status === 'near' ? 'var(--warning)' : 'var(--foreground)';
+                          return `
+                            <tr data-open-ticker="${esc(r.ticker)}" class="border-b border-[var(--border)] cursor-pointer row-hover ${isPillarHit ? 'hit-pillar-row' : ''}">
+                              <td class="py-2 px-3">
+                                <div class="font-medium flex flex-wrap items-center gap-1.5">
+                                  <span>${esc(r.name)}${nameSuffix}</span>
+                                  ${r.divergence ? '<span class="px-1 py-0.2 rounded pill-near font-semibold">乖離</span>' : ''}
+                                  ${r.dilutionRisk && r.status === 'hit' ? '<span class="px-1 py-0.2 rounded pill-hit font-semibold">希薄化注意</span>' : ''}
+                                  ${r.splitInfo ? `<span class="px-1 py-0.2 rounded pill-muted mono">分割${esc(r.splitInfo.ratio)}</span>` : ''}
+                                  ${r.proposals.length ? `<span class="px-1 py-0.2 rounded pill-near">提案${r.proposals.length}</span>` : ''}
+                                  ${r.price.manual ? '<span class="px-1 py-0.2 rounded pill-ok">手動終値</span>' : ''}
+                                </div>
+                                <div class="text-[var(--muted-foreground)] mono">${esc(r.ticker)} · ${esc(r.price.date || '日付なし')}</div>
+                              </td>
+                              <td class="py-2 px-3 text-right mono font-semibold">${fmtClose(r.price.close, r.currency)}</td>
+                              <td class="py-2 px-3 text-right mono" style="color:${chgColor};">${r.price.changePct !== null ? fmtPct(r.price.changePct) : '—'}</td>
+                              <td class="py-2 px-3 text-right mono">${r.line === null ? '未設定' : fmtMoney(r.line, r.currency)}</td>
+                              <td class="py-2 px-3 text-right mono font-semibold" style="color:${distColor};">${r.line === null ? '—' : fmtPct(r.dist)}</td>
+                              <td class="py-2 px-3 whitespace-nowrap">${tierBadgeHtml(r.resilience, r.tier)}</td>
+                              <td class="py-2 px-3 whitespace-nowrap">${badge}</td>
+                              ${
+                                showQualityCols
+                                  ? `
+                                  <td class="py-2 px-3 text-right mono">${r.score ?? '—'}</td>
+                                  <td class="py-2 px-3 whitespace-nowrap">
+                                    ${r.category ? `<span class="px-1.5 py-0.5 rounded ${r.category === '柱' ? 'pill-pillar' : 'pill-muted'}">${esc(r.category)}</span>` : '—'}
+                                    ${r.policy ? `<span class="px-1.5 py-0.5 rounded pill-muted ml-1">${esc(r.policy)}</span>` : ''}
+                                  </td>
+                                `
+                                  : ''
+                              }
+                            </tr>
+                          `;
+                        })
+                        .join('')
+                    : `<tr><td colspan="9" class="py-8 text-center text-[var(--muted-foreground)]">条件に一致する銘柄がありません</td></tr>`
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // TAB 3: RESILIENCE MAP & DIVERGENCE EXPLORER
+    // ---------------------------------------------------------
+    function renderResilienceTab(rows) {
+      const meta = MASTER.resilienceMeta || {};
+      const yardstickRows = rows.filter((r) => !r.outsideYardstick);
+      const divergentRows = yardstickRows
+        .filter((r) => r.divergence)
+        .sort((a, b) => (a.status === 'hit' ? 0 : a.status === 'near' ? 1 : 2) - (b.status === 'hit' ? 0 : b.status === 'near' ? 1 : 2) || (a.dist ?? 999) - (b.dist ?? 999));
+
+      const tierStats = [1, 2, 3, 4, 5, 6, 7].map((t) => {
+        const allT = rows.filter((r) => r.tier === t);
+        const monT = yardstickRows.filter((r) => r.tier === t);
+        const hitMonT = monT.filter((r) => r.status === 'hit');
+        const tInfo = (meta.tiers || []).find((x) => x.tier === t) || { label: `ティア${t}`, range: '' };
+        return { tier: t, label: tInfo.label, range: tInfo.range, allCnt: allT.length, monCnt: monT.length, hitMonCnt: hitMonT.length };
+      });
+
+      const scatterSvg = buildResilienceScatterSvg(yardstickRows);
+
+      return `
+        <!-- Resilience Definition & 5 Axes -->
+        <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold">回復力ランキング（10点満点・ティア1〜7）の定義と5軸</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${esc(meta.definition || '')}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+            ${(meta.axes || [])
+              .map(
+                (ax) => `
+                <div class="rounded-lg border border-[var(--border)] p-2.5">
+                  <div class="font-bold" style="color: var(--primary);">${esc(ax.code)}軸 <span class="mono text-[var(--muted-foreground)] font-normal">(${esc(ax.range)})</span></div>
+                  <div class="mt-0.5 font-medium">${esc(ax.name)}</div>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        </section>
+
+        <!-- Tier Distribution + Quality vs Resilience Scatter -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <div>
+              <h2 class="text-sm font-bold">ティア別 銘柄分布（クリックで監視枠を絞込）</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">物差し内209銘柄（買い候補3＋監視206）と全337銘柄のティア構成</p>
+            </div>
+            <div class="space-y-2 text-xs">
+              ${tierStats
+                .map((ts) => {
+                  const pct = Math.round((ts.monCnt / 209) * 100);
+                  return `
+                    <button data-jump-tier="${ts.tier}" class="w-full text-left rounded-lg border border-[var(--border)] p-2.5 cursor-pointer row-hover flex items-center gap-3">
+                      <span class="w-20 shrink-0 px-2 py-0.5 rounded text-center tier-${ts.tier} font-semibold mono">T${ts.tier} (${esc(ts.range)})</span>
+                      <div class="flex-1 min-w-0">
+                        <div class="h-2 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--foreground) 8%, transparent);">
+                          <div class="h-full rounded-full" style="width:${Math.max(3, pct * 2.2)}%; background: var(--primary);"></div>
+                        </div>
+                      </div>
+                      <div class="shrink-0 mono text-right">
+                        <strong>物差し内 ${ts.monCnt}</strong>
+                        <span class="text-[var(--muted-foreground)]">/ 全${ts.allCnt}</span>
+                        ${ts.hitMonCnt ? `<span class="ml-1.5 px-1.5 py-0.2 rounded pill-hit">到達${ts.hitMonCnt}</span>` : ''}
+                      </div>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
+            <div>
+              <h2 class="text-sm font-bold">品質点 × 回復力 マトリクス（物差し内209銘柄）</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">赤＝到達中、黄＝接近中、青＝待機。点線領域は「乖離」（品質80以上×回復力5以下／品質70未満×回復力8以上）</p>
+            </div>
+            <div class="w-full overflow-x-auto">${scatterSvg}</div>
+          </div>
+        </section>
+
+        <!-- Divergent Stocks Table (Editable 1-line reasons) -->
+        <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)]">
+            <h2 class="text-sm font-bold">品質点と回復力の「乖離」銘柄一覧（全${divergentRows.length}銘柄）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">品質点80点以上かつ回復力5点以下、または品質点70点未満かつ回復力8点以上の銘柄。ここで編集した理由1行が日次報告の到達・接近行に自動反映されます</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                  <th class="py-2 px-3 font-medium">銘柄 / コード</th>
+                  <th class="py-2 px-3 font-medium text-right">品質点</th>
+                  <th class="py-2 px-3 font-medium">回復力 / ティア</th>
+                  <th class="py-2 px-3 font-medium text-right">距離%</th>
+                  <th class="py-2 px-3 font-medium">乖離タイプ</th>
+                  <th class="py-2 px-3 font-medium">理由（1行・報告反映）</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${divergentRows
+                  .map((r) => {
+                    const typeLbl = r.divergence.type === 'high_q_low_r' ? '高品質(≥80)×低回復(≤5)' : '低品質(<70)×高回復(≥8)';
+                    return `
+                      <tr class="border-b border-[var(--border)]">
+                        <td class="py-2 px-3 cursor-pointer hover:underline" data-open-ticker="${esc(r.ticker)}">
+                          <div class="font-semibold">${esc(r.name)}</div>
+                          <div class="mono text-[var(--muted-foreground)]">${esc(r.ticker)} · ${r.status === 'hit' ? '<span style="color:var(--error);">到達中</span>' : r.status === 'near' ? '<span style="color:var(--warning);">接近中</span>' : 'ライン上'}</div>
+                        </td>
+                        <td class="py-2 px-3 text-right mono font-bold">${r.score}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">${tierBadgeHtml(r.resilience, r.tier)}</td>
+                        <td class="py-2 px-3 text-right mono font-semibold" style="color:${r.status === 'hit' ? 'var(--error)' : r.status === 'near' ? 'var(--warning)' : 'var(--foreground)'};">${fmtPct(r.dist)}</td>
+                        <td class="py-2 px-3 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded pill-near">${typeLbl}</span></td>
+                        <td class="py-2 px-3">
+                          <input data-div-reason="${esc(r.ticker)}" type="text" value="${esc(r.divergence.reason)}"
+                                 class="w-full min-w-[240px] text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+                        </td>
+                      </tr>
+                    `;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildResilienceScatterSvg(rows) {
+      const W = 460, H = 250, padL = 44, padR = 16, padT = 16, padB = 34;
+      const minQ = 60, maxQ = 95, minR = 1, maxR = 10.5;
+      const x = (q) => padL + ((q - minQ) / (maxQ - minQ)) * (W - padL - padR);
+      const y = (r) => padT + ((maxR - r) / (maxR - minR)) * (H - padT - padB);
+
+      // Divergence zone rectangles
+      const x80 = x(80), y55 = y(5.5), x70 = x(70), y75 = y(7.5);
+      const dots = rows
+        .filter((r) => r.score !== null && r.resilience !== null)
+        .map((r) => {
+          // Slight deterministic jitter so overlapping points remain distinguishable
+          const jx = (((r.id * 17) % 7) - 3) * 0.9;
+          const jy = (((r.id * 29) % 7) - 3) * 0.9;
+          const cx = x(r.score) + jx;
+          const cy = y(r.resilience) + jy;
+          const col = r.status === 'hit' ? 'var(--error)' : r.status === 'near' ? 'var(--warning)' : 'var(--primary)';
+          const rad = r.status === 'hit' ? 5 : r.status === 'near' ? 4.2 : 2.8;
+          const op = r.status === 'hit' || r.status === 'near' ? '0.95' : '0.45';
+          return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad}" fill="${col}" fill-opacity="${op}" stroke="var(--card)" stroke-width="0.8"><title>${esc(r.name)} (${esc(r.ticker)}): 品質${r.score} / 回復力${r.resilience}(T${r.tier}) / 距離${fmtPct(r.dist)}</title></circle>`;
+        })
+        .join('');
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-w-full">
+          <!-- Divergence zones -->
+          <rect x="${x80.toFixed(1)}" y="${y55.toFixed(1)}" width="${(W - padR - x80).toFixed(1)}" height="${(H - padB - y55).toFixed(1)}"
+                fill="var(--warning)" fill-opacity="0.10" stroke="var(--warning)" stroke-dasharray="3 3" stroke-width="1" />
+          <text x="${(W - padR - 4).toFixed(1)}" y="${(H - padB - 6).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--warning)">乖離(高品質×低回復)</text>
+
+          <rect x="${padL}" y="${padT}" width="${(x70 - padL).toFixed(1)}" height="${(y75 - padT).toFixed(1)}"
+                fill="var(--warning)" fill-opacity="0.10" stroke="var(--warning)" stroke-dasharray="3 3" stroke-width="1" />
+          <text x="${(padL + 4).toFixed(1)}" y="${(padT + 13).toFixed(1)}" text-anchor="start" font-size="12" fill="var(--warning)">乖離(低品質×高回復)</text>
+
+          <!-- Axes -->
+          <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--border)" stroke-width="1" />
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--border)" stroke-width="1" />
+          ${[60, 70, 80, 90].map((q) => `<text x="${x(q).toFixed(1)}" y="${H - padB + 15}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${q}</text>`).join('')}
+          ${[2, 5, 8, 10].map((rv) => `<text x="${padL - 6}" y="${(y(rv) + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${rv}</text>`).join('')}
+          <text x="${((padL + W - padR) / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">品質点 →</text>
+          <text x="12" y="${((padT + H - padB) / 2).toFixed(1)}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" transform="rotate(-90 12 ${((padT + H - padB) / 2).toFixed(1)})">回復力 →</text>
+          ${dots}
+        </svg>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // TAB 4: LENSES (DIVIDEND / GROWTH MARKET / INPEX WATCH)
+    // ---------------------------------------------------------
+    function renderLensesTab(rows, tickerMap) {
+      const divRows = computeDividendRows(tickerMap);
+      const growthRows = computeGrowthLensRows(tickerMap);
+      const iw = computeInpexStatus(tickerMap);
+      const brentSvg = buildBrentChartSvg(iw.brentHist, iw.cfg.brentWarningThreshold);
+
+      return `
+        <!-- Section 12: INPEX売却ウォッチ -->
+        <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+            <div>
+              <h2 class="text-sm font-bold">【12. INPEX売却ウォッチ】（保有銘柄 1605 専用）</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">判定は「売り場接近」「早めの売却検討」「シグナル変化なし」のみ</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full font-bold ${
+              iw.verdictType === 'error' ? 'pill-hit' : iw.verdictType === 'warn' ? 'pill-near' : 'pill-ok'
+            }">${esc(iw.verdict)}</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div class="rounded-lg border border-[var(--border)] p-3">
+              <div class="text-xs text-[var(--muted-foreground)]">INPEX (1605) 終値</div>
+              <div class="text-lg font-bold mono mt-1">${iw.inpex.available ? fmtClose(iw.inpex.close, '¥') : '取得不可'}</div>
+              <div class="text-xs mono mt-0.5 flex items-center justify-between">
+                <span style="color:${(iw.inpex.changePct ?? 0) >= 0 ? 'var(--success)' : 'var(--error)'};">${iw.inpex.available ? fmtPct(iw.inpex.changePct) : '—'}</span>
+                <span class="text-[var(--muted-foreground)]">¥4,000まで ${fmtPct(iw.inpexDistTo4000)}</span>
+              </div>
+            </div>
+
+            <div class="rounded-lg border border-[var(--border)] p-3">
+              <div class="text-xs text-[var(--muted-foreground)]">ブレント原油 (BZ=F)</div>
+              <div class="text-lg font-bold mono mt-1" style="color:${(iw.brent.close ?? 999) < 85 ? 'var(--error)' : 'var(--foreground)'};">${iw.brent.available ? fmtClose(iw.brent.close, '$') : '取得不可'}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">
+                ${esc(iw.brent.date || '—')} · $85割れ連続 <strong class="mono text-[var(--foreground)]">${iw.below85Streak}</strong>日
+              </div>
+            </div>
+
+            <div class="rounded-lg border border-[var(--border)] p-3">
+              <div class="text-xs text-[var(--muted-foreground)]">ドル円 (USD/JPY)</div>
+              <div class="text-lg font-bold mono mt-1">${iw.usdjpy.available ? '¥' + iw.usdjpy.close.toFixed(2) : '取得不可'}</div>
+              <div class="text-xs mono mt-0.5 text-[var(--muted-foreground)]">${iw.usdjpy.available ? `${fmtPct(iw.usdjpy.changePct)} (${iw.usdjpy.date})` : '—'}</div>
+            </div>
+
+            <div class="rounded-lg border border-[var(--border)] p-3 cursor-pointer row-hover" data-open-ticker="VIST">
+              <div class="text-xs text-[var(--muted-foreground)] flex items-center justify-between">
+                <span>Vista Energy (VIST)</span>
+                ${iw.vist ? tierBadgeHtml(iw.vist.resilience, iw.vist.tier) : ''}
+              </div>
+              <div class="text-lg font-bold mono mt-1">${iw.vist ? fmtClose(iw.vist.price.close, '$') : '取得不可'}</div>
+              <div class="text-xs mono mt-0.5 text-[var(--muted-foreground)]">ライン $40 ｜ 距離 <strong class="text-[var(--foreground)]">${iw.vist ? fmtPct(iw.vist.dist) : '—'}</strong></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
+            <div class="rounded-lg border border-[var(--border)] p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">ブレント原油 終値推移（直近10営業日・$85基準線）</span>
+                <span class="text-[var(--muted-foreground)]">ICE期近 / Yahoo Finance</span>
+              </div>
+              <div class="w-full overflow-x-auto">${brentSvg}</div>
+            </div>
+
+            <div class="rounded-lg border border-[var(--border)] p-3 space-y-2.5 text-xs">
+              <div class="font-semibold">定性・ニュース条件チェック（日次報告に即反映）</div>
+              <label class="flex items-center justify-between gap-2">
+                <span>ブレント$85割れ「定着」判定</span>
+                <select id="inpex-brent-settled" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+                  <option value="auto" ${USER_STATE.inpexFlags.brentBelow85Settled === 'auto' ? 'selected' : ''}>自動（3営業日連続割れ）</option>
+                  <option value="no" ${USER_STATE.inpexFlags.brentBelow85Settled === 'no' ? 'selected' : ''}>定着していない</option>
+                  <option value="yes" ${USER_STATE.inpexFlags.brentBelow85Settled === 'yes' ? 'selected' : ''}>定着したと判定（売却検討）</option>
+                </select>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="inpex-oil-surge" type="checkbox" class="accent-[var(--primary)]" ${USER_STATE.inpexFlags.oilSurgeStrength ? 'checked' : ''} />
+                <span>油価急騰でINPEX株価に強さが出た（→ 売り場接近）</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="inpex-peace" type="checkbox" class="accent-[var(--primary)]" ${USER_STATE.inpexFlags.usIranPeace ? 'checked' : ''} />
+                <span>米イラン和平の正式合意が報じられた（→ 早めの売却検討）</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="inpex-cut" type="checkbox" class="accent-[var(--primary)]" ${USER_STATE.inpexFlags.guidanceCut ? 'checked' : ''} />
+                <span>会社が通期業績予想を下方修正した（→ 早めの売却検討）</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 10: 配当トリガー（別軸・9銘柄） -->
+        <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)]">
+            <h2 class="text-sm font-bold">【10. 配当トリガー（別軸）】（9銘柄・回復力併記）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">終値がトリガー以下で到達（利回り＝配当÷終値）。日次報告では到達・接近（5%以内）がない場合この節を自動省略</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                  <th class="py-2 px-3 font-medium">銘柄 / コード</th>
+                  <th class="py-2 px-3 font-medium">回復力</th>
+                  <th class="py-2 px-3 font-medium text-right">予想配当</th>
+                  <th class="py-2 px-3 font-medium text-right">確定終値</th>
+                  <th class="py-2 px-3 font-medium text-right">現在利回り</th>
+                  <th class="py-2 px-3 font-medium text-right">トリガー</th>
+                  <th class="py-2 px-3 font-medium text-right">距離%</th>
+                  <th class="py-2 px-3 font-medium">状態</th>
+                  <th class="py-2 px-3 font-medium">配当予想変更メモ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${divRows
+                  .map((d) => {
+                    const badge =
+                      d.status === 'hit'
+                        ? '<span class="px-1.5 py-0.5 rounded pill-hit font-semibold">トリガー到達</span>'
+                        : d.status === 'near'
+                          ? '<span class="px-1.5 py-0.5 rounded pill-near font-semibold">接近中(5%内)</span>'
+                          : d.status === 'missing'
+                            ? '<span class="px-1.5 py-0.5 rounded pill-hit">取得不可</span>'
+                            : '<span class="px-1.5 py-0.5 rounded pill-muted">待機</span>';
+                    return `
+                      <tr class="border-b border-[var(--border)]">
+                        <td class="py-2 px-3 font-medium">${esc(d.name)} <span class="mono text-[var(--muted-foreground)]">${esc(d.ticker)}</span></td>
+                        <td class="py-2 px-3 whitespace-nowrap">${d.resilience !== null ? tierBadgeHtml(d.resilience, d.tier) : '<span class="px-1.5 py-0.5 rounded pill-muted">表外</span>'}</td>
+                        <td class="py-2 px-3 text-right mono">¥${d.dividend}</td>
+                        <td class="py-2 px-3 text-right mono font-semibold">${fmtClose(d.price.close, '¥')}</td>
+                        <td class="py-2 px-3 text-right mono font-semibold">${d.currentYield !== null ? d.currentYield.toFixed(2) + '%' : '—'}</td>
+                        <td class="py-2 px-3 text-right mono">${fmtMoney(d.trigger, '¥')} <span class="text-[var(--muted-foreground)]">(${d.triggerYield.toFixed(1)}%)</span></td>
+                        <td class="py-2 px-3 text-right mono font-semibold" style="color:${d.status === 'hit' ? 'var(--error)' : d.status === 'near' ? 'var(--warning)' : 'var(--foreground)'};">${fmtPct(d.dist)}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">${badge}</td>
+                        <td class="py-2 px-3">
+                          <input data-div-note="${esc(d.ticker)}" type="text" value="${esc(d.note)}" placeholder="変更あれば記入..."
+                                 class="w-36 text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+                        </td>
+                      </tr>
+                    `;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 11: 成長市場レンズ（別軸・16銘柄・回復力併記） -->
+        <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)]">
+            <h2 class="text-sm font-bold">【11. 成長市場レンズ（別軸）】（16銘柄・距離の近い順・回復力併記）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">到達・接近は明示しますが、買い候補への昇格を意味しません（検討ライン銘柄は明記）</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                  <th class="py-2 px-3 font-medium">銘柄</th>
+                  <th class="py-2 px-3 font-medium text-right">利益捕捉順位</th>
+                  <th class="py-2 px-3 font-medium">市場名（市場順位）</th>
+                  <th class="py-2 px-3 font-medium text-right">確定終値</th>
+                  <th class="py-2 px-3 font-medium text-right">ライン</th>
+                  <th class="py-2 px-3 font-medium text-right">距離%</th>
+                  <th class="py-2 px-3 font-medium">回復力 / ティア</th>
+                  <th class="py-2 px-3 font-medium">状態</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${growthRows
+                  .map((g) => {
+                    const badge =
+                      g.status === 'hit'
+                        ? `<span class="px-1.5 py-0.5 rounded pill-hit font-semibold">${g.isStudyLine ? '検討到達' : '到達'}</span>`
+                        : g.status === 'near'
+                          ? '<span class="px-1.5 py-0.5 rounded pill-near font-semibold">接近中</span>'
+                          : '<span class="px-1.5 py-0.5 rounded pill-muted">ライン上</span>';
+                    return `
+                      <tr data-open-ticker="${esc(g.ticker)}" class="border-b border-[var(--border)] cursor-pointer row-hover">
+                        <td class="py-2 px-3 font-medium">${esc(g.name)} <span class="mono text-[var(--muted-foreground)]">${esc(g.ticker)}</span></td>
+                        <td class="py-2 px-3 text-right mono font-semibold">${g.profitRank}位</td>
+                        <td class="py-2 px-3">${esc(g.marketName)} <span class="text-[var(--muted-foreground)]">(${esc(g.marketRank)})</span></td>
+                        <td class="py-2 px-3 text-right mono font-semibold">${fmtClose(g.price.close, g.currency)}</td>
+                        <td class="py-2 px-3 text-right mono">${fmtMoney(g.line, g.currency)}${g.isStudyLine ? ' <span class="text-[var(--muted-foreground)]">(検討)</span>' : ''}</td>
+                        <td class="py-2 px-3 text-right mono font-bold" style="color:${g.status === 'hit' ? 'var(--error)' : g.status === 'near' ? 'var(--warning)' : 'var(--foreground)'};">${fmtPct(g.dist)}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">${tierBadgeHtml(g.resilience, g.tier)}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">${badge}</td>
+                      </tr>
+                    `;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildBrentChartSvg(hist, threshold) {
+      if (!hist || hist.length < 2) {
+        return '<div class="text-xs text-[var(--muted-foreground)] py-4 text-center">履歴データ取得不可</div>';
+      }
+      const W = 440, H = 130, padL = 42, padR = 16, padT = 14, padB = 26;
+      const vals = hist.map((h) => h.close);
+      const minV = Math.min(...vals, threshold) - 1.5;
+      const maxV = Math.max(...vals, threshold) + 1.5;
+      const x = (i) => padL + (i / (hist.length - 1)) * (W - padL - padR);
+      const y = (v) => padT + ((maxV - v) / (maxV - minV)) * (H - padT - padB);
+      const y85 = y(threshold);
+      const pts = hist.map((h, i) => `${x(i).toFixed(1)},${y(h.close).toFixed(1)}`).join(' ');
+      const circles = hist
+        .map((h, i) => {
+          const col = h.close < threshold ? 'var(--error)' : 'var(--primary)';
+          return `<circle cx="${x(i).toFixed(1)}" cy="${y(h.close).toFixed(1)}" r="3.2" fill="${col}"><title>${h.date}: $${h.close.toFixed(2)}</title></circle>`;
+        })
+        .join('');
+      const labels = [0, Math.floor(hist.length / 2), hist.length - 1]
+        .map((i) => `<text x="${x(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${hist[i].date.slice(5)}</text>`)
+        .join('');
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-w-full">
+          <line x1="${padL}" y1="${y85.toFixed(1)}" x2="${W - padR}" y2="${y85.toFixed(1)}" stroke="var(--error)" stroke-width="1.2" stroke-dasharray="4 3" />
+          <text x="${padL - 4}" y="${(y85 + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--error)">$85</text>
+          <text x="${padL - 4}" y="${padT + 8}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">$${Math.ceil(maxV)}</text>
+          <text x="${padL - 4}" y="${H - padB}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">$${Math.floor(minV)}</text>
+          <polyline fill="none" stroke="var(--primary)" stroke-width="2" points="${pts}" />
+          ${circles}
+          ${labels}
+        </svg>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // TAB 5: SECTOR ROTATION
+    // ---------------------------------------------------------
+    function renderRotationTab() {
+      const sr = SNAPSHOT.sectorRotation;
+      if (!sr || !sr.available) {
+        return `<div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center text-xs text-[var(--muted-foreground)]">セクターローテーションデータ取得不可</div>`;
+      }
+      const periods = [
+        { id: 'd1', label: '前日 (1営業日)' },
+        { id: 'w1', label: '1週間 (5営業日)' },
+        { id: 'm1', label: '1ヶ月 (21営業日)' },
+        { id: 'y1', label: '1年 (252営業日)' },
+      ];
+      const pk = UI.rotPeriod;
+      const allEtfs = [...sr.sectors, ...sr.subsectors].filter((x) => x.available && x.rel[pk] !== null);
+      const sorted = [...allEtfs].sort((a, b) => b.rel[pk] - a.rel[pk]);
+      const top3 = sorted.slice(0, 3);
+      const bot3 = sorted.slice(-3).reverse();
+      const maxAbs = Math.max(1, ...allEtfs.map((x) => Math.abs(x.rel[pk])));
+
+      return `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${periods
+              .map((p) => {
+                const active = pk === p.id;
+                return `<button data-rot-period="${p.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer ${
+                  active ? 'font-semibold' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'
+                }" style="${active ? 'background: var(--primary); color: var(--primary-foreground); border-color: var(--primary);' : ''}">
+                  ${p.label}
+                </button>`;
+              })
+              .join('')}
+          </div>
+          <div class="text-xs mono text-[var(--muted-foreground)]">
+            基準 SPY (${esc(sr.spyDate)}): <strong class="text-[var(--foreground)]">${fmtPct(sr.spyReturns[pk])}</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
+            <div class="text-xs font-bold" style="color: var(--success);">流入上位3（対SPYアウトパフォーム）</div>
+            ${top3
+              .map(
+                (x, i) => `
+                <div class="flex items-center justify-between text-xs py-1 border-b border-[var(--border)] last:border-0">
+                  <div><span class="mono font-bold mr-1.5">#${i + 1}</span><strong>${esc(x.ticker)}</strong> <span class="text-[var(--muted-foreground)]">${esc(x.name)}</span></div>
+                  <span class="mono font-bold" style="color: var(--success);">${fmtPts(x.rel[pk])}</span>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
+            <div class="text-xs font-bold" style="color: var(--error);">流出上位3（対SPYアンダーパフォーム）</div>
+            ${bot3
+              .map(
+                (x, i) => `
+                <div class="flex items-center justify-between text-xs py-1 border-b border-[var(--border)] last:border-0">
+                  <div><span class="mono font-bold mr-1.5">#${i + 1}</span><strong>${esc(x.ticker)}</strong> <span class="text-[var(--muted-foreground)]">${esc(x.name)}</span></div>
+                  <span class="mono font-bold" style="color: var(--error);">${fmtPts(x.rel[pk])}</span>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 flex flex-wrap items-center gap-2 text-xs">
+          <label class="font-semibold shrink-0">この期間の読み（1行・報告に反映）:</label>
+          <input id="rot-reading-input" type="text" value="${esc(USER_STATE.sectorReadings[pk] || '')}"
+                 placeholder="例: 半導体・AI関連へ資金集中、ディフェンシブから流出..."
+                 class="flex-1 min-w-[220px] px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+        </div>
+
+        <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)]">
+            <h2 class="text-sm font-bold">主要指数・テーマ代理（対S&P500 相対リターン %pt）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">FANG+ (316A.T・円建て) はSPYと同一暦期間で揃えて算出（SPYの余分な1日分を差し引かないルール準拠）</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                  <th class="py-2 px-3 font-medium">対象</th>
+                  <th class="py-2 px-3 font-medium text-right">前日 (1D)</th>
+                  <th class="py-2 px-3 font-medium text-right">1週間 (5D)</th>
+                  <th class="py-2 px-3 font-medium text-right">1ヶ月 (21D)</th>
+                  <th class="py-2 px-3 font-medium text-right">1年 (252D)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(sr.proxies || [])
+                  .map((p) => `
+                    <tr class="border-b border-[var(--border)]">
+                      <td class="py-2.5 px-3 font-semibold">${esc(p.name)}</td>
+                      ${['d1', 'w1', 'm1', 'y1']
+                        .map((k) => {
+                          const v = p.rel?.[k];
+                          const col = v === null || v === undefined ? 'var(--muted-foreground)' : v >= 0 ? 'var(--success)' : 'var(--error)';
+                          return `<td class="py-2.5 px-3 text-right mono font-semibold" style="color:${col};">${fmtPts(v)}</td>`;
+                        })
+                        .join('')}
+                    </tr>
+                  `)
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          ${renderRotationTableCard('セクターETF（11本）', sr.sectors, pk, maxAbs)}
+          ${renderRotationTableCard('細分類ETF（12本）', sr.subsectors, pk, maxAbs)}
+        </section>
+      `;
+    }
+
+    function renderRotationTableCard(title, list, pk, maxAbs) {
+      const sorted = [...list].sort((a, b) => (b.rel?.[pk] ?? -999) - (a.rel?.[pk] ?? -999));
+      return `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)] font-bold text-sm">${esc(title)}</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                  <th class="py-2 px-3 font-medium">ETF</th>
+                  <th class="py-2 px-3 font-medium">相対バー</th>
+                  <th class="py-2 px-2 font-medium text-right">1D</th>
+                  <th class="py-2 px-2 font-medium text-right">5D</th>
+                  <th class="py-2 px-2 font-medium text-right">21D</th>
+                  <th class="py-2 px-2 font-medium text-right">252D</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sorted
+                  .map((x) => {
+                    const val = x.rel?.[pk];
+                    const w = val === null || val === undefined ? 0 : Math.min(50, (Math.abs(val) / maxAbs) * 50);
+                    const barHtml =
+                      val === null || val === undefined
+                        ? '<span class="text-[var(--muted-foreground)]">—</span>'
+                        : `<div class="relative w-20 h-2.5 rounded-sm overflow-hidden" style="background: color-mix(in srgb, var(--foreground) 8%, transparent);">
+                            <div class="absolute top-0 bottom-0 left-1/2 w-px" style="background: var(--border);"></div>
+                            <div class="absolute top-0.5 bottom-0.5 rounded-sm" style="background:${val >= 0 ? 'var(--success)' : 'var(--error)'}; left:${val >= 0 ? '50%' : (50 - w).toFixed(1) + '%'}; width:${w.toFixed(1)}%;"></div>
+                          </div>`;
+                    return `
+                      <tr class="border-b border-[var(--border)]">
+                        <td class="py-2 px-3 whitespace-nowrap"><strong>${esc(x.ticker)}</strong> <span class="text-[var(--muted-foreground)]">${esc(x.name)}</span></td>
+                        <td class="py-2 px-3">${barHtml}</td>
+                        ${['d1', 'w1', 'm1', 'y1']
+                          .map((k) => {
+                            const v = x.rel?.[k];
+                            const col = v === null || v === undefined ? 'var(--muted-foreground)' : v >= 0 ? 'var(--success)' : 'var(--error)';
+                            const hl = k === pk ? 'font-bold underline' : '';
+                            return `<td class="py-2 px-2 text-right mono ${hl}" style="color:${col};">${v === null || v === undefined ? '—' : (v > 0 ? '+' : '') + v.toFixed(1)}</td>`;
+                          })
+                          .join('')}
+                      </tr>
+                    `;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // TAB 6: DATA IMPORT / SNAPSHOT HISTORY / MEMOS / VERIFY
+    // ---------------------------------------------------------
+    function renderDataTab(rows, ver) {
+      const savedKeys = Object.keys(SAVED_SNAPS).sort().reverse();
+      const watchAndTheme = rows.filter((r) => r.bucket === '買い候補' || r.bucket === '監視' || r.bucket === 'テーマ・投機枠');
+
+      return `
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <div>
+              <h2 class="text-sm font-bold">前回比較（新規／継続／前回不明の判定）</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">前回スナップショットを選択すると到達銘柄の「新規／継続」を自動判定。未選択時はルール通り全て「前回不明」として扱います</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="sel-prev-snap" class="flex-1 min-w-[180px] text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                <option value="" ${!USER_STATE.selectedPrevKey ? 'selected' : ''}>前回データなし（全て「前回不明」扱い）</option>
+                ${savedKeys
+                  .map((k) => `<option value="${esc(k)}" ${USER_STATE.selectedPrevKey === k ? 'selected' : ''}>保存済みスナップショット: ${esc(k)}</option>`)
+                  .join('')}
+              </select>
+              <button id="btn-save-today-snap" class="text-xs px-3 py-1.5 rounded-lg font-medium cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">
+                今日の終値を履歴保存
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)] text-xs">
+              <label class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:opacity-80">
+                前回比較用JSONを読込
+                <input id="file-prev-snap" type="file" accept=".json" class="hidden" />
+              </label>
+              <button id="btn-export-snap" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:opacity-80">
+                現在のスナップショットJSON保存
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <div>
+              <h2 class="text-sm font-bold">確定終値の一括取込（JSON / CSV・TSV貼り付け）</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5"><code class="mono">fetch_market_data.py</code> の出力JSON読込、または <code class="mono">コード,確定終値,日付</code> 形式の貼り付けに対応</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:opacity-80 font-medium">
+                スナップショットJSONを読込（今日データ更新）
+                <input id="file-today-snap" type="file" accept=".json" class="hidden" />
+              </label>
+              ${
+                Object.keys(USER_STATE.manualPrices).length
+                  ? `<button id="btn-clear-manual" class="text-xs px-2.5 py-1.5 rounded-lg pill-hit cursor-pointer">手動終値上書き(${Object.keys(USER_STATE.manualPrices).length}件)を解除</button>`
+                  : ''
+              }
+            </div>
+            <textarea id="txt-csv-import" rows="3" placeholder="例:&#10;NVDA,188.50,2026-12-30&#10;7269,1995,2026-12-30"
+                      class="w-full text-xs mono p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"></textarea>
+            <button id="btn-apply-csv" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:opacity-80 font-medium cursor-pointer">
+              貼り付けた確定終値を反映
+            </button>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3 text-xs">
+            <h2 class="text-sm font-bold">【2. 市場概況】補足メモ（日次報告に反映）</h2>
+            <div class="space-y-2">
+              <label class="block">
+                <span class="text-[var(--muted-foreground)]">米セクター強弱（空欄時は対SPY自動集計を使用）</span>
+                <input id="mm-sector" type="text" value="${esc(USER_STATE.marketMemo.sectorStrength)}"
+                       class="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+              </label>
+              <label class="block">
+                <span class="text-[var(--muted-foreground)]">当日の主要経済イベント（日本時間）</span>
+                <input id="mm-events" type="text" value="${esc(USER_STATE.marketMemo.eventsJst)}" placeholder="例: 22:30 米新規失業保険申請件数"
+                       class="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+              </label>
+              <div class="space-y-1.5">
+                <span class="text-[var(--muted-foreground)]">海外の大きなヘッドライン（最大3件）</span>
+                ${[0, 1, 2]
+                  .map(
+                    (i) => `<input data-hl-idx="${i}" type="text" value="${esc(USER_STATE.marketMemo.headlines?.[i] || '')}" placeholder="ヘッドライン ${i + 1}"
+                                   class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />`
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3 text-xs">
+            <div>
+              <h2 class="text-sm font-bold">【6. 決算メモ】（直近24時間・監視＆テーマ枠のみ）</h2>
+              <p class="text-[var(--muted-foreground)] mt-0.5">ARK枠は対象外。売上・利益前年比、ガイダンス変化、物差しの前提への影響を2〜3行で記録</p>
+            </div>
+            <div class="space-y-2">
+              <div class="flex flex-wrap gap-2">
+                <select id="em-ticker" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                  ${watchAndTheme.map((r) => `<option value="${esc(r.ticker)}">${esc(r.ticker)} — ${esc(r.name)} (${esc(r.bucket)})</option>`).join('')}
+                </select>
+                <input id="em-date" type="date" value="${esc(SNAPSHOT.snapshotDate)}" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+              </div>
+              <textarea id="em-summary" rows="2" placeholder="売上YoY / 利益YoY / ガイダンス / 物差し前提への影響..."
+                        class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"></textarea>
+              <button id="btn-add-em" class="px-3 py-1.5 rounded-lg font-medium cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">
+                決算メモを追加
+              </button>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+              ${
+                USER_STATE.earningsMemos.length
+                  ? USER_STATE.earningsMemos
+                      .map(
+                        (em) => `
+                        <div class="rounded-lg border border-[var(--border)] p-2 flex items-start justify-between gap-2">
+                          <div>
+                            <div class="font-semibold">${esc(em.name)} (${esc(em.ticker)}) <span class="text-[var(--muted-foreground)] mono">${esc(em.date)}</span></div>
+                            <div class="text-[var(--muted-foreground)] mt-0.5">${esc(em.summary)}</div>
+                          </div>
+                          <button data-del-em="${esc(em.id)}" class="text-xs px-2 py-0.5 rounded pill-hit cursor-pointer shrink-0">削除</button>
+                        </div>
+                      `
+                      )
+                      .join('')
+                  : '<div class="text-[var(--muted-foreground)]">該当なし（登録された決算メモはありません）</div>'
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3 text-xs">
+          <div>
+            <h2 class="text-sm font-bold">変更提案メモ（判定・ライン・回復力は変更なし）</h2>
+            <p class="text-[var(--muted-foreground)] mt-0.5">銘柄表のライン・品質点・分類・政策タグ・回復力・ティアは自動変更・再採点しません。変更提案は根拠付きでここに蓄積され、日次報告の別行に出力されます</p>
+          </div>
+          ${
+            USER_STATE.proposals.length
+              ? `<div class="space-y-2">
+                  ${USER_STATE.proposals
+                    .map(
+                      (p) => `
+                      <div class="rounded-lg border border-[var(--border)] p-2.5 flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                          <div class="font-semibold">${esc(p.name)} (${esc(p.ticker)})
+                            ${p.proposedLine ? `<span class="ml-1 px-1.5 py-0.2 rounded pill-near mono">ライン案: ${esc(p.proposedLine)}</span>` : ''}
+                            ${p.proposedResilience ? `<span class="ml-1 px-1.5 py-0.2 rounded pill-pillar mono">回復力案: ${esc(p.proposedResilience)}</span>` : ''}
+                            ${p.proposedCategory ? `<span class="ml-1 px-1.5 py-0.2 rounded pill-muted">分類案: ${esc(p.proposedCategory)}</span>` : ''}
+                            ${p.proposedScore ? `<span class="ml-1 px-1.5 py-0.2 rounded pill-muted mono">品質点案: ${esc(p.proposedScore)}</span>` : ''}
+                            ${p.proposedPolicy ? `<span class="ml-1 px-1.5 py-0.2 rounded pill-muted">政策案: ${esc(p.proposedPolicy)}</span>` : ''}
+                          </div>
+                          <div class="text-[var(--muted-foreground)] mt-1">根拠: ${esc(p.reason)}</div>
+                        </div>
+                        <button data-del-prop="${esc(p.id)}" class="px-2 py-0.5 rounded pill-hit cursor-pointer">削除</button>
+                      </div>
+                    `
+                    )
+                    .join('')}
+                </div>`
+              : '<div class="text-[var(--muted-foreground)]">変更提案はまだありません（銘柄行をクリックして記録できます）</div>'
+          }
+        </section>
+
+        <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5 text-xs">
+          <h2 class="text-sm font-bold">【14. 検証】取得件数・欠落・日付混在・分割チェック</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="rounded-lg border border-[var(--border)] p-2.5">
+              <div class="text-[var(--muted-foreground)]">取得件数</div>
+              <div class="font-bold mono text-sm mt-0.5">${ver.fetchedCount} / ${ver.total} 行（欠落 ${ver.missing.length}行）</div>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] p-2.5">
+              <div class="text-[var(--muted-foreground)]">主要終値基準日</div>
+              <div class="font-bold mono text-sm mt-0.5">米国 ${esc(SNAPSHOT.primaryDates.us || '—')} ／ 東京 ${esc(SNAPSHOT.primaryDates.jp || '—')}</div>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] p-2.5">
+              <div class="text-[var(--muted-foreground)]">取引時間中フィルタ</div>
+              <div class="font-bold mono text-sm mt-0.5">EU=${SNAPSHOT.marketSessionFilter?.EU ? '開場中(前営業日終値使用)' : '閉場済'}</div>
+            </div>
+          </div>
+          <div>
+            <strong>欠落銘柄:</strong> ${ver.missing.length ? ver.missing.map((m) => `${esc(m.name)}(${esc(m.ticker)})`).join('、') : 'なし（全337銘柄取得済）'}
+          </div>
+          <div>
+            <strong>日付が異なる／他市場（欧州・香港等）の銘柄:</strong>
+            ${ver.mixed.length ? ver.mixed.map((m) => `<span class="inline-block mr-2 mono">${esc(m.ticker)}(${esc(m.price.date)} / ${esc(m.market)})</span>`).join('') : 'なし'}
+          </div>
+        </section>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // TAB 7: INTEGRATED DAILY 14-SECTION REPORT
+    // ---------------------------------------------------------
+    function renderReportTab(rows, tickerMap) {
+      const md = generateDailyReport(rows, tickerMap);
+      return `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">統合版「買いライン報告＋回復力ランキング」Markdown（全14節＋セクターローテーション）</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">統合PDF仕様の1〜14の厳密な順序・回復力順ソート・ティア内訳・乖離理由・希薄化注意・ETF上限注記に完全準拠</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-copy-md" class="text-xs px-3 py-1.5 rounded-lg font-medium cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">
+                全文コピー
+              </button>
+              <button id="btn-download-md" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium cursor-pointer">
+                .md ダウンロード
+              </button>
+            </div>
+          </div>
+          <textarea id="report-markdown-box" readonly rows="28"
+                    class="w-full text-xs mono p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] leading-relaxed">${esc(md)}</textarea>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // TICKER DETAIL MODAL
+    // ---------------------------------------------------------
+    function openModal(ticker, tickerMap) {
+      const r = tickerMap[ticker];
+      if (!r) return;
+      UI.activeModalTicker = ticker;
+      const manual = USER_STATE.manualPrices[ticker] || {};
+      const backdrop = document.getElementById('modal-backdrop');
+      const panel = document.getElementById('modal-panel');
+
+      panel.innerHTML = `
+        <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-base font-bold">${esc(r.name)}</h3>
+              <span class="text-xs mono px-2 py-0.5 rounded pill-muted">${esc(r.ticker)}</span>
+              <span class="text-xs px-2 py-0.5 rounded ${r.outsideYardstick ? 'pill-near' : 'pill-pillar'}">${esc(r.bucket)}</span>
+              ${tierBadgeHtml(r.resilience, r.tier)}
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 mono">Yahoo: ${esc(r.yfSymbol)} ｜ 市場: ${esc(r.market)} ｜ 終値日: ${esc(r.price.date || '取得不可')}</p>
+          </div>
+          <button id="btn-close-modal" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer">閉じる</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div class="rounded-lg border border-[var(--border)] p-2.5">
+            <div class="text-[var(--muted-foreground)]">確定終値</div>
+            <div class="text-sm font-bold mono mt-0.5">${fmtClose(r.price.close, r.currency)}</div>
+            <div class="mono text-[var(--muted-foreground)]">${r.price.changePct !== null ? fmtPct(r.price.changePct) : '—'}</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-2.5">
+            <div class="text-[var(--muted-foreground)]">${r.outsideYardstick ? '検討ライン' : '買いライン'}</div>
+            <div class="text-sm font-bold mono mt-0.5">${r.line === null ? '未設定' : fmtMoney(r.line, r.currency)}</div>
+            <div class="text-[var(--muted-foreground)]">${r.score !== null ? `品質${r.score} · ${esc(r.category)}` : '物差し外'}</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-2.5">
+            <div class="text-[var(--muted-foreground)]">距離%</div>
+            <div class="text-sm font-bold mono mt-0.5" style="color:${r.status === 'hit' ? 'var(--error)' : r.status === 'near' ? 'var(--warning)' : 'var(--foreground)'};">${r.line === null ? '判定なし' : fmtPct(r.dist)}</div>
+            <div class="text-[var(--muted-foreground)]">${r.continuity || (r.status === 'near' ? '接近中' : '—')}</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-2.5">
+            <div class="text-[var(--muted-foreground)]">回復力 / ティア</div>
+            <div class="text-sm font-bold mono mt-0.5">${r.resilience}点 / T${r.tier}</div>
+            <div class="text-[var(--muted-foreground)]">${r.bucket === 'セクターETF枠' ? '新設上限低め' : '5軸10点満点'}</div>
+          </div>
+        </div>
+
+        ${
+          r.dilutionRisk
+            ? `<div class="rounded-lg border px-3 py-2 text-xs" style="background: color-mix(in srgb, var(--error) 10%, transparent); border-color: color-mix(in srgb, var(--error) 35%, transparent); color: var(--error);">
+                <strong>⚠️ 希薄化構造に注意（回復力${r.resilience}点・ティア${r.tier}）:</strong> テーマ・ARK枠で回復力4点以下の銘柄は「下がったら買い増す」対象ではなく、下がるほど1株の価値が薄まる構造です。
+              </div>`
+            : ''
+        }
+
+        ${
+          r.divergence
+            ? `<div class="rounded-lg border p-3 space-y-1.5 text-xs" style="background: color-mix(in srgb, var(--warning) 10%, transparent); border-color: color-mix(in srgb, var(--warning) 35%, transparent);">
+                <div class="font-bold" style="color: var(--warning);">品質点と回復力の「乖離」検知（品質${r.score}点 × 回復力${r.resilience}点）</div>
+                <div class="text-[var(--muted-foreground)]">到達・接近時に日次報告へ添える1行理由を編集できます:</div>
+                <div class="flex gap-2">
+                  <input id="mod-div-reason" type="text" value="${esc(r.divergence.reason)}"
+                         class="flex-1 px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+                  <button id="btn-save-div-reason" class="px-2.5 py-1 rounded font-medium cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">保存</button>
+                </div>
+              </div>`
+            : ''
+        }
+
+        ${
+          r.line !== null && r.price.available
+            ? `<div class="rounded-lg border border-[var(--border)] px-3 py-2 text-xs mono text-[var(--muted-foreground)]">
+                計算式: (${r.price.close} ÷ ${r.line} − 1) × 100 = <strong class="text-[var(--foreground)]">${fmtPct(r.dist)}</strong>
+              </div>`
+            : ''
+        }
+
+        ${
+          r.splitInfo
+            ? `<div class="rounded-lg border border-[var(--border)] px-3 py-2 text-xs" style="background: color-mix(in srgb, var(--primary) 8%, transparent);">
+                <strong>株式分割情報 (${esc(r.splitInfo.ratio)}):</strong> ${esc(r.splitInfo.note)}
+              </div>`
+            : ''
+        }
+
+        <!-- Manual Confirmed Close Override -->
+        <div class="rounded-lg border border-[var(--border)] p-3 space-y-2 text-xs">
+          <div class="font-semibold">確定終値の手動補完・訂正</div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="mod-close" type="number" step="any" value="${manual.close ?? ''}" placeholder="確定終値 (${esc(r.currency)})"
+                   class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] mono" />
+            <input id="mod-date" type="date" value="${esc(manual.date || r.price.date || SNAPSHOT.snapshotDate)}"
+                   class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-save-manual-close" class="px-3 py-1.5 rounded-lg font-medium cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">確定終値を反映</button>
+            ${manual.close !== undefined ? '<button id="btn-reset-manual-close" class="px-3 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">Yahoo値に戻す</button>' : ''}
+          </div>
+        </div>
+
+        <!-- Master-Safe Change Proposal Form (includes Resilience proposal!) -->
+        <div class="rounded-lg border border-[var(--border)] p-3 space-y-2 text-xs">
+          <div>
+            <div class="font-semibold">変更提案メモを記録（本表のライン・回復力・判定は変更しません）</div>
+            <div class="text-[var(--muted-foreground)]">前提が変わった際、根拠付き提案を日次報告の別行に出力できます</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="prop-line" type="text" placeholder="ライン案（例: $240）" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+            <input id="prop-res" type="text" placeholder="回復力/ティア案（例: 7点/T3）" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+            <input id="prop-score" type="text" placeholder="品質点案（例: 86）" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+            <select id="prop-cat" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="">分類案（変更なし）</option>
+              <option value="柱">柱</option>
+              <option value="価格待ち">価格待ち</option>
+            </select>
+            <select id="prop-pol" class="col-span-2 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="">政策タグ案（変更なし）</option>
+              <option value="追い風">追い風</option>
+              <option value="補助金依存">補助金依存</option>
+              <option value="中国依存">中国依存</option>
+              <option value="中立">中立</option>
+            </select>
+          </div>
+          <textarea id="prop-reason" rows="2" placeholder="変更提案の根拠（決算数値・前提変化など必須）..."
+                    class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"></textarea>
+          <button id="btn-add-prop" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium cursor-pointer hover:opacity-80">
+            根拠付き変更提案を追加
+          </button>
+        </div>
+      `;
+
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+
+      document.getElementById('btn-close-modal').onclick = closeModal;
+      const btnDiv = document.getElementById('btn-save-div-reason');
+      if (btnDiv) {
+        btnDiv.onclick = () => {
+          USER_STATE.divergenceReasons[ticker] = document.getElementById('mod-div-reason').value.trim();
+          saveUserState();
+          render();
+          showToast(`${ticker} の乖離理由を保存しました`);
+        };
+      }
+      document.getElementById('btn-save-manual-close').onclick = () => {
+        const val = document.getElementById('mod-close').value.trim();
+        const dt = document.getElementById('mod-date').value;
+        if (!val || Number.isNaN(Number(val))) {
+          showToast('有効な数値を入力してください');
+          return;
+        }
+        USER_STATE.manualPrices[ticker] = { close: Number(val), date: dt, note: '手動入力' };
+        saveUserState();
+        closeModal();
+        render();
+        showToast(`${ticker} の確定終値を反映しました`);
+      };
+      const resetBtn = document.getElementById('btn-reset-manual-close');
+      if (resetBtn) {
+        resetBtn.onclick = () => {
+          delete USER_STATE.manualPrices[ticker];
+          saveUserState();
+          closeModal();
+          render();
+          showToast(`${ticker} をYahoo終値に戻しました`);
+        };
+      }
+      document.getElementById('btn-add-prop').onclick = () => {
+        const reason = document.getElementById('prop-reason').value.trim();
+        if (!reason) {
+          showToast('根拠を入力してください');
+          return;
+        }
+        USER_STATE.proposals.unshift({
+          id: 'p_' + Date.now(),
+          ticker: r.ticker,
+          name: r.name,
+          currentLine: r.line,
+          proposedLine: document.getElementById('prop-line').value.trim(),
+          proposedResilience: document.getElementById('prop-res').value.trim(),
+          proposedScore: document.getElementById('prop-score').value.trim(),
+          proposedCategory: document.getElementById('prop-cat').value,
+          proposedPolicy: document.getElementById('prop-pol').value,
+          reason,
+          createdAt: new Date().toISOString(),
+        });
+        saveUserState();
+        closeModal();
+        render();
+        showToast('根拠付き変更提案を記録しました（マスタ・回復力は未変更）');
+      };
+    }
+
+    function closeModal() {
+      UI.activeModalTicker = null;
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    // ---------------------------------------------------------
+    // 5. Event Binding
+    // ---------------------------------------------------------
+    function bindDynamicEvents(rows, tickerMap) {
+      document.querySelectorAll('[data-nav-tab]').forEach((btn) => {
+        btn.onclick = () => {
+          UI.tab = btn.getAttribute('data-nav-tab');
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+      });
+
+      document.querySelectorAll('[data-jump-bucket]').forEach((btn) => {
+        btn.onclick = () => {
+          UI.bucketFilter = btn.getAttribute('data-jump-bucket');
+          UI.tab = 'watchlist';
+          UI.statusFilter = 'all';
+          UI.tierFilter = 'all';
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-jump-tier]').forEach((btn) => {
+        btn.onclick = () => {
+          UI.bucketFilter = '監視';
+          UI.tierFilter = btn.getAttribute('data-jump-tier');
+          UI.statusFilter = 'all';
+          UI.tab = 'watchlist';
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-open-ticker]').forEach((el) => {
+        el.onclick = () => openModal(el.getAttribute('data-open-ticker'), tickerMap);
+      });
+
+      document.getElementById('btn-copy-report').onclick = () => {
+        copyText(generateDailyReport(rows, tickerMap), '統合日次報告（全14節）をクリップボードにコピーしました');
+      };
+
+      // Watchlist controls
+      document.querySelectorAll('[data-bucket]').forEach((btn) => {
+        btn.onclick = () => {
+          UI.bucketFilter = btn.getAttribute('data-bucket');
+          render();
+        };
+      });
+      const wlSearch = document.getElementById('wl-search');
+      if (wlSearch) {
+        wlSearch.oninput = (e) => {
+          UI.search = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const el = document.getElementById('wl-search');
+          if (el) {
+            el.focus();
+            el.setSelectionRange(pos, pos);
+          }
+        };
+      }
+      const toggleFilters = document.getElementById('btn-toggle-filters');
+      if (toggleFilters) toggleFilters.onclick = () => { UI.showMobileFilters = !UI.showMobileFilters; render(); };
+      const bindSel = (id, key) => {
+        const el = document.getElementById(id);
+        if (el) el.onchange = (e) => { UI[key] = e.target.value; render(); };
+      };
+      bindSel('wl-status', 'statusFilter');
+      bindSel('wl-tier', 'tierFilter');
+      bindSel('wl-cat', 'catFilter');
+      bindSel('wl-policy', 'policyFilter');
+      bindSel('wl-sort', 'sortBy');
+
+      // Divergence inline reason editors
+      document.querySelectorAll('[data-div-reason]').forEach((inp) => {
+        inp.onchange = (e) => {
+          const tk = inp.getAttribute('data-div-reason');
+          USER_STATE.divergenceReasons[tk] = e.target.value.trim();
+          saveUserState();
+          showToast(`${tk} の乖離理由を保存しました`);
+        };
+      });
+
+      // Lenses controls
+      const inpexSel = document.getElementById('inpex-brent-settled');
+      if (inpexSel) inpexSel.onchange = (e) => { USER_STATE.inpexFlags.brentBelow85Settled = e.target.value; saveUserState(); render(); };
+      const bindChk = (id, field) => {
+        const el = document.getElementById(id);
+        if (el) el.onchange = (e) => { USER_STATE.inpexFlags[field] = e.target.checked; saveUserState(); render(); };
+      };
+      bindChk('inpex-oil-surge', 'oilSurgeStrength');
+      bindChk('inpex-peace', 'usIranPeace');
+      bindChk('inpex-cut', 'guidanceCut');
+
+      document.querySelectorAll('[data-div-note]').forEach((inp) => {
+        inp.onchange = (e) => {
+          USER_STATE.dividendNotes[inp.getAttribute('data-div-note')] = e.target.value;
+          saveUserState();
+        };
+      });
+
+      // Sector rotation controls
+      document.querySelectorAll('[data-rot-period]').forEach((btn) => {
+        btn.onclick = () => { UI.rotPeriod = btn.getAttribute('data-rot-period'); render(); };
+      });
+      const rotInput = document.getElementById('rot-reading-input');
+      if (rotInput) {
+        rotInput.onchange = (e) => {
+          USER_STATE.sectorReadings[UI.rotPeriod] = e.target.value;
+          saveUserState();
+          showToast('読みメモを保存しました');
+        };
+      }
+
+      // Data tab controls
+      const selPrev = document.getElementById('sel-prev-snap');
+      if (selPrev) {
+        selPrev.onchange = (e) => {
+          USER_STATE.selectedPrevKey = e.target.value;
+          resolvePrevSnapshot();
+          saveUserState();
+          render();
+        };
+      }
+      const btnSaveToday = document.getElementById('btn-save-today-snap');
+      if (btnSaveToday) {
+        btnSaveToday.onclick = () => {
+          const key = SNAPSHOT.snapshotDate;
+          SAVED_SNAPS[key] = SNAPSHOT;
+          saveSnapshotsLocal();
+          render();
+          showToast(`スナップショット (${key}) を履歴保存しました`);
+        };
+      }
+      const btnExportSnap = document.getElementById('btn-export-snap');
+      if (btnExportSnap) {
+        btnExportSnap.onclick = () => {
+          downloadFile(`buyline-snapshot-${SNAPSHOT.snapshotDate}.json`, JSON.stringify(SNAPSHOT, null, 2), 'application/json');
+        };
+      }
+      const fileToday = document.getElementById('file-today-snap');
+      if (fileToday) fileToday.onchange = (e) => handleSnapshotUpload(e.target.files[0], false);
+      const filePrev = document.getElementById('file-prev-snap');
+      if (filePrev) filePrev.onchange = (e) => handleSnapshotUpload(e.target.files[0], true);
+      const btnClearManual = document.getElementById('btn-clear-manual');
+      if (btnClearManual) {
+        btnClearManual.onclick = () => {
+          USER_STATE.manualPrices = {};
+          saveUserState();
+          render();
+          showToast('手動終値上書きをすべて解除しました');
+        };
+      }
+      const btnApplyCsv = document.getElementById('btn-apply-csv');
+      if (btnApplyCsv) {
+        btnApplyCsv.onclick = () => {
+          const txt = document.getElementById('txt-csv-import').value.trim();
+          if (!txt) return;
+          let applied = 0;
+          for (const line of txt.split(/\r?\n/)) {
+            const parts = line.split(/[,\t]/).map((s) => s.trim());
+            if (parts.length < 2) continue;
+            const tk = parts[0].toUpperCase();
+            const val = Number(parts[1].replace(/[¥$€,]/g, ''));
+            if (!Number.isNaN(val) && val > 0) {
+              USER_STATE.manualPrices[tk] = { close: val, date: parts[2] || SNAPSHOT.snapshotDate, note: 'CSV一括取込' };
+              applied++;
+            }
+          }
+          saveUserState();
+          render();
+          showToast(`${applied}件の確定終値を反映しました`);
+        };
+      }
+
+      const mmSector = document.getElementById('mm-sector');
+      if (mmSector) mmSector.onchange = (e) => { USER_STATE.marketMemo.sectorStrength = e.target.value; saveUserState(); };
+      const mmEvents = document.getElementById('mm-events');
+      if (mmEvents) mmEvents.onchange = (e) => { USER_STATE.marketMemo.eventsJst = e.target.value; saveUserState(); };
+      document.querySelectorAll('[data-hl-idx]').forEach((inp) => {
+        inp.onchange = (e) => {
+          const i = Number(inp.getAttribute('data-hl-idx'));
+          if (!Array.isArray(USER_STATE.marketMemo.headlines)) USER_STATE.marketMemo.headlines = ['', '', ''];
+          USER_STATE.marketMemo.headlines[i] = e.target.value;
+          saveUserState();
+        };
+      });
+
+      const btnAddEm = document.getElementById('btn-add-em');
+      if (btnAddEm) {
+        btnAddEm.onclick = () => {
+          const tk = document.getElementById('em-ticker').value;
+          const dt = document.getElementById('em-date').value;
+          const sum = document.getElementById('em-summary').value.trim();
+          if (!sum) { showToast('決算の要点を入力してください'); return; }
+          const r = tickerMap[tk];
+          USER_STATE.earningsMemos.unshift({ id: 'em_' + Date.now(), ticker: tk, name: r?.name || tk, bucket: r?.bucket || '', date: dt, summary: sum });
+          saveUserState();
+          render();
+          showToast('決算メモを追加しました');
+        };
+      }
+      document.querySelectorAll('[data-del-em]').forEach((btn) => {
+        btn.onclick = () => {
+          USER_STATE.earningsMemos = USER_STATE.earningsMemos.filter((x) => x.id !== btn.getAttribute('data-del-em'));
+          saveUserState();
+          render();
+        };
+      });
+      document.querySelectorAll('[data-del-prop]').forEach((btn) => {
+        btn.onclick = () => {
+          USER_STATE.proposals = USER_STATE.proposals.filter((x) => x.id !== btn.getAttribute('data-del-prop'));
+          saveUserState();
+          render();
+        };
+      });
+
+      const btnCopyMd = document.getElementById('btn-copy-md');
+      if (btnCopyMd) btnCopyMd.onclick = () => copyText(document.getElementById('report-markdown-box').value, '統合日次報告Markdownをコピーしました');
+      const btnDlMd = document.getElementById('btn-download-md');
+      if (btnDlMd) {
+        btnDlMd.onclick = () => {
+          downloadFile(`買いライン報告+回復力-${SNAPSHOT.snapshotDate}.md`, document.getElementById('report-markdown-box').value, 'text/markdown;charset=utf-8');
+        };
+      }
+    }
+
+    function handleSnapshotUpload(file, isPrev) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const unpacked = unpackSnapshot(parsed);
+          if (!unpacked || !unpacked.prices) throw new Error('Invalid snapshot format');
+          if (isPrev) {
+            const key = unpacked.snapshotDate || file.name.replace(/\.json$/, '');
+            SAVED_SNAPS[key] = unpacked;
+            USER_STATE.selectedPrevKey = key;
+            PREV_SNAPSHOT = unpacked;
+            saveSnapshotsLocal();
+            saveUserState();
+            showToast(`前回比較データ (${key}) を読み込みました`);
+          } else {
+            if (SNAPSHOT && SNAPSHOT.snapshotDate && SNAPSHOT.snapshotDate !== unpacked.snapshotDate) {
+              SAVED_SNAPS[SNAPSHOT.snapshotDate] = SNAPSHOT;
+              USER_STATE.selectedPrevKey = SNAPSHOT.snapshotDate;
+              PREV_SNAPSHOT = SNAPSHOT;
+              saveSnapshotsLocal();
+              saveUserState();
+            }
+            SNAPSHOT = unpacked;
+            showToast(`最新スナップショット (${unpacked.snapshotDate}) を読み込みました`);
+          }
+          render();
+        } catch (err) {
+          showToast('JSONの形式が正しくありません: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(successMsg);
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // ---------------------------------------------------------
+    // 6. Boot
+    // ---------------------------------------------------------
+    async function boot() {
+      loadLocalPersistence();
+
+      document.getElementById('modal-backdrop').onclick = (e) => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      };
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && UI.activeModalTicker) closeModal();
+      });
+
+      try {
+        const rawText = document.getElementById('embedded-data').textContent.trim();
+        if (rawText && rawText.startsWith('{')) {
+          const { master, snap, prevSnap } = unpackBundle(JSON.parse(rawText));
+          MASTER = master;
+          SNAPSHOT = snap;
+          if (prevSnap && prevSnap.snapshotDate) {
+            SAVED_SNAPS[prevSnap.snapshotDate] = prevSnap;
+            if (!USER_STATE.selectedPrevKey) {
+              USER_STATE.selectedPrevKey = prevSnap.snapshotDate;
+              PREV_SNAPSHOT = prevSnap;
+            }
+          }
+        }
+      } catch (e) {
+        console.error('Failed to parse embedded bundle', e);
+      }
+
+      if (location.protocol.startsWith('http') && !location.href.includes('antigravity') && !location.hostname.endsWith('github.io')) {
+        try {
+          const res = await fetch('/api/bootstrap', { signal: AbortSignal.timeout(2000) });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.mode === 'server' && data.master) {
+              SERVER_MODE = true;
+              MASTER = data.master;
+              if (data.latestSnapshot) SNAPSHOT = unpackSnapshot(data.latestSnapshot);
+              if (data.previousSnapshot) {
+                PREV_SNAPSHOT = unpackSnapshot(data.previousSnapshot);
+                SAVED_SNAPS[PREV_SNAPSHOT.snapshotDate] = PREV_SNAPSHOT;
+                USER_STATE.selectedPrevKey = PREV_SNAPSHOT.snapshotDate;
+              }
+              if (data.userState && Object.keys(data.userState).length) {
+                USER_STATE = { ...USER_STATE, ...data.userState };
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      const refreshBtn = document.getElementById('btn-live-refresh');
+      refreshBtn.onclick = async () => {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = '取得中...';
+        try {
+          const r = await fetch('/api/refresh', { method: 'POST' });
+          const d = await r.json();
+          if (d.latestSnapshot) SNAPSHOT = unpackSnapshot(d.latestSnapshot);
+          if (d.previousSnapshot) {
+            PREV_SNAPSHOT = unpackSnapshot(d.previousSnapshot);
+            SAVED_SNAPS[PREV_SNAPSHOT.snapshotDate] = PREV_SNAPSHOT;
+            USER_STATE.selectedPrevKey = PREV_SNAPSHOT.snapshotDate;
+          }
+          render();
+          showToast('Yahoo Financeから最新確定終値を更新しました');
+        } catch (err) {
+          showToast('取得に失敗しました: ' + err.message);
+        } finally {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = '最新終値を再取得';
+        }
+      };
+
+      resolvePrevSnapshot();
+      render();
+    }
+
+    boot();
+  })();
+  </script>
+</body>
+</html>

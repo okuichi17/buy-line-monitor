@@ -1,0 +1,41 @@
+name: Daily Buy-Line Monitor Auto Update
+
+on:
+  schedule:
+    # 月〜土 17:30 JST (= 08:30 UTC) に毎日自動実行
+    - cron: '30 8 * * 1-6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-buy-line-update
+  cancel-in-progress: false
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch confirmed closes and rebuild app
+        run: python3 daily_update.py
+
+      - name: Commit and push updated snapshot & GitHub Pages site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html static/index.html data/latest_snapshot.json data/latest_summary.json data/embedded_bundle.json data/snapshots/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: daily market snapshot update ($(TZ=Asia/Tokyo date +%Y-%m-%d))"
+            git push
+          fi

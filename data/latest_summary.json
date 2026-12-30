@@ -1,0 +1,354 @@
+{
+  "snapshotDate": "2026-12-30",
+  "fetchedAtJst": "2026-12-30 19:01 JST",
+  "primaryDates": {
+    "us": "2026-12-29",
+    "jp": "2026-12-30"
+  },
+  "previousDate": null,
+  "summary": {
+    "totalRows": 337,
+    "fetchedRows": 337,
+    "missingRows": 0
+  },
+  "tierBreakdown": {
+    "total": 6,
+    "t1": 1,
+    "t2": 1,
+    "t3plus": 4
+  },
+  "pillarTopHits": [
+    {
+      "ticker": "INTU",
+      "name": "Intuit",
+      "close": 277.85,
+      "line": 310.0,
+      "currency": "$",
+      "dist": -10.37,
+      "score": 87,
+      "category": "柱",
+      "policy": "中立",
+      "resilience": 9,
+      "tier": 1,
+      "continuity": "前回不明",
+      "divergent": false,
+      "pillarTopTier": true
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "close": 140.11,
+      "line": 190.0,
+      "currency": "$",
+      "dist": -26.26,
+      "score": 92,
+      "category": "柱",
+      "policy": "追い風",
+      "resilience": 8,
+      "tier": 2,
+      "continuity": "前回不明",
+      "divergent": false,
+      "pillarTopTier": true
+    }
+  ],
+  "watchHits": [
+    {
+      "ticker": "INTU",
+      "name": "Intuit",
+      "close": 277.85,
+      "line": 310.0,
+      "currency": "$",
+      "dist": -10.37,
+      "score": 87,
+      "category": "柱",
+      "policy": "中立",
+      "resilience": 9,
+      "tier": 1,
+      "continuity": "前回不明",
+      "divergent": false,
+      "pillarTopTier": true
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "close": 140.11,
+      "line": 190.0,
+      "currency": "$",
+      "dist": -26.26,
+      "score": 92,
+      "category": "柱",
+      "policy": "追い風",
+      "resilience": 8,
+      "tier": 2,
+      "continuity": "前回不明",
+      "divergent": false,
+      "pillarTopTier": true
+    },
+    {
+      "ticker": "NFLX",
+      "name": "Netflix",
+      "close": 63.03,
+      "line": 73.0,
+      "currency": "$",
+      "dist": -13.66,
+      "score": 83,
+      "category": "価格待ち",
+      "policy": "中立",
+      "resilience": 7,
+      "tier": 3,
+      "continuity": "前回不明",
+      "divergent": false,
+      "pillarTopTier": false
+    },
+    {
+      "ticker": "PLAB",
+      "name": "Photronics",
+      "close": 19.72,
+      "line": 20.0,
+      "currency": "$",
+      "dist": -1.4,
+      "score": 77,
+      "category": "価格待ち",
+      "policy": "中国依存",
+      "resilience": 7,
+      "tier": 3,
+      "continuity": "前回不明",
+      "divergent": false,
+      "pillarTopTier": false
+    },
+    {
+      "ticker": "2307",
+      "name": "クロスキャット",
+      "close": 1056.0,
+      "line": 1060.0,
+      "currency": "¥",
+      "dist": -0.38,
+      "score": 78,
+      "category": "価格待ち",
+      "policy": "中立",
+      "resilience": 6,
+      "tier": 4,
+      "continuity": "前回不明",
+      "divergent": false,
+      "pillarTopTier": false
+    },
+    {
+      "ticker": "9273",
+      "name": "コーア商事ホールディングス",
+      "close": 823.0,
+      "line": 850.0,
+      "currency": "¥",
+      "dist": -3.18,
+      "score": 80,
+      "category": "価格待ち",
+      "policy": "追い風",
+      "resilience": 5,
+      "tier": 5,
+      "continuity": "前回不明",
+      "divergent": true,
+      "pillarTopTier": false
+    }
+  ],
+  "watchNears": [
+    {
+      "ticker": "3836",
+      "name": "アバントグループ",
+      "close": 1241.0,
+      "line": 1240.0,
+      "currency": "¥",
+      "dist": 0.08,
+      "score": 82,
+      "category": "価格待ち",
+      "resilience": 7,
+      "tier": 3,
+      "divergent": false
+    },
+    {
+      "ticker": "368A",
+      "name": "北里",
+      "close": 1362.0,
+      "line": 1350.0,
+      "currency": "¥",
+      "dist": 0.89,
+      "score": 81,
+      "category": "価格待ち",
+      "resilience": 5,
+      "tier": 5,
+      "divergent": true
+    },
+    {
+      "ticker": "3983",
+      "name": "オロ",
+      "close": 1763.0,
+      "line": 1740.0,
+      "currency": "¥",
+      "dist": 1.32,
+      "score": 84,
+      "category": "柱",
+      "resilience": 6,
+      "tier": 4,
+      "divergent": false
+    },
+    {
+      "ticker": "ACN",
+      "name": "Accenture",
+      "close": 230.71,
+      "line": 225.0,
+      "currency": "$",
+      "dist": 2.54,
+      "score": 80,
+      "category": "価格待ち",
+      "resilience": 7,
+      "tier": 3,
+      "divergent": false
+    },
+    {
+      "ticker": "AMAT",
+      "name": "Applied Materials",
+      "close": 298.04,
+      "line": 290.0,
+      "currency": "$",
+      "dist": 2.77,
+      "score": 85,
+      "category": "柱",
+      "resilience": 6,
+      "tier": 4,
+      "divergent": false
+    },
+    {
+      "ticker": "BAC",
+      "name": "Bank of America",
+      "close": 47.19,
+      "line": 45.0,
+      "currency": "$",
+      "dist": 4.87,
+      "score": 78,
+      "category": "価格待ち",
+      "resilience": 5,
+      "tier": 5,
+      "divergent": false
+    }
+  ],
+  "buyCandidates": [
+    {
+      "ticker": "ADBE",
+      "name": "Adobe",
+      "close": 205.01,
+      "line": 265.0,
+      "currency": "$",
+      "dist": -22.64,
+      "resilience": 8,
+      "tier": 2,
+      "hit": true,
+      "continuity": "前回不明"
+    },
+    {
+      "ticker": "APP",
+      "name": "AppLovin",
+      "close": 493.94,
+      "line": 267.0,
+      "currency": "$",
+      "dist": 85.0,
+      "resilience": 4,
+      "tier": 6,
+      "hit": false,
+      "continuity": null
+    },
+    {
+      "ticker": "7269",
+      "name": "スズキ",
+      "close": 2224.0,
+      "line": 2000.0,
+      "currency": "¥",
+      "dist": 11.2,
+      "resilience": 6,
+      "tier": 4,
+      "hit": false,
+      "continuity": null
+    }
+  ],
+  "outsideSummary": {
+    "テーマ・投機枠": {
+      "hits": 0,
+      "dilution": 0,
+      "nears": 0
+    },
+    "ARK枠": {
+      "hits": 17,
+      "dilution": 11,
+      "nears": 4
+    },
+    "セクターETF枠": {
+      "hits": 0,
+      "dilution": 0,
+      "nears": 0
+    }
+  },
+  "inpexWatch": {
+    "inpex": {
+      "available": true,
+      "close": 3418.0,
+      "date": "2026-12-30",
+      "prevClose": 3387.0,
+      "change": 31.0,
+      "changePct": 0.92
+    },
+    "brent": {
+      "available": true,
+      "symbol": "BZ=F",
+      "label": "ICE Brent Crude 期近 (BZ=F / Yahoo Finance)",
+      "close": 85.49,
+      "date": "2026-12-30",
+      "prevClose": 89.37,
+      "changePct": -4.34,
+      "history": [
+        {
+          "date": "2026-12-16",
+          "close": 86.18
+        },
+        {
+          "date": "2026-12-17",
+          "close": 89.66
+        },
+        {
+          "date": "2026-12-18",
+          "close": 90.02
+        },
+        {
+          "date": "2026-12-21",
+          "close": 90.61
+        },
+        {
+          "date": "2026-12-22",
+          "close": 93.9
+        },
+        {
+          "date": "2026-12-23",
+          "close": 90.65
+        },
+        {
+          "date": "2026-12-24",
+          "close": 90.8
+        },
+        {
+          "date": "2026-12-28",
+          "close": 90.15
+        },
+        {
+          "date": "2026-12-29",
+          "close": 89.37
+        },
+        {
+          "date": "2026-12-30",
+          "close": 85.49
+        }
+      ]
+    },
+    "usdjpy": {
+      "available": true,
+      "close": 162.457,
+      "date": "2026-12-29",
+      "changePct": -0.08
+    }
+  }
+}
