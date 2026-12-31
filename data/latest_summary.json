@@ -1,11 +1,11 @@
 {
-  "snapshotDate": "2026-12-30",
-  "fetchedAtJst": "2026-12-30 20:10 JST",
+  "snapshotDate": "2027-01-01",
+  "fetchedAtJst": "2027-01-01 01:36 JST",
   "primaryDates": {
-    "us": "2026-12-29",
+    "us": "2026-12-30",
     "jp": "2026-12-30"
   },
-  "previousDate": null,
+  "previousDate": "2026-12-30",
   "summary": {
     "totalRows": 337,
     "fetchedRows": 337,
@@ -21,32 +21,32 @@
     {
       "ticker": "INTU",
       "name": "Intuit",
-      "close": 277.85,
+      "close": 275.7,
       "line": 310.0,
       "currency": "$",
-      "dist": -10.37,
+      "dist": -11.06,
       "score": 87,
       "category": "柱",
       "policy": "中立",
       "resilience": 9,
       "tier": 1,
-      "continuity": "前回不明",
+      "continuity": "継続",
       "divergent": false,
       "pillarTopTier": true
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA",
-      "close": 140.11,
+      "close": 136.67,
       "line": 190.0,
       "currency": "$",
-      "dist": -26.26,
+      "dist": -28.07,
       "score": 92,
       "category": "柱",
       "policy": "追い風",
       "resilience": 8,
       "tier": 2,
-      "continuity": "前回不明",
+      "continuity": "継続",
       "divergent": false,
       "pillarTopTier": true
     }
@@ -55,64 +55,64 @@
     {
       "ticker": "INTU",
       "name": "Intuit",
-      "close": 277.85,
+      "close": 275.7,
       "line": 310.0,
       "currency": "$",
-      "dist": -10.37,
+      "dist": -11.06,
       "score": 87,
       "category": "柱",
       "policy": "中立",
       "resilience": 9,
       "tier": 1,
-      "continuity": "前回不明",
+      "continuity": "継続",
       "divergent": false,
       "pillarTopTier": true
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA",
-      "close": 140.11,
+      "close": 136.67,
       "line": 190.0,
       "currency": "$",
-      "dist": -26.26,
+      "dist": -28.07,
       "score": 92,
       "category": "柱",
       "policy": "追い風",
       "resilience": 8,
       "tier": 2,
-      "continuity": "前回不明",
+      "continuity": "継続",
       "divergent": false,
       "pillarTopTier": true
     },
     {
       "ticker": "NFLX",
       "name": "Netflix",
-      "close": 63.03,
+      "close": 62.28,
       "line": 73.0,
       "currency": "$",
-      "dist": -13.66,
+      "dist": -14.68,
       "score": 83,
       "category": "価格待ち",
       "policy": "中立",
       "resilience": 7,
       "tier": 3,
-      "continuity": "前回不明",
+      "continuity": "継続",
       "divergent": false,
       "pillarTopTier": false
     },
     {
       "ticker": "PLAB",
       "name": "Photronics",
-      "close": 19.72,
+      "close": 19.68,
       "line": 20.0,
       "currency": "$",
-      "dist": -1.4,
+      "dist": -1.6,
       "score": 77,
       "category": "価格待ち",
       "policy": "中国依存",
       "resilience": 7,
       "tier": 3,
-      "continuity": "前回不明",
+      "continuity": "継続",
       "divergent": false,
       "pillarTopTier": false
     },
@@ -128,7 +128,7 @@
       "policy": "中立",
       "resilience": 6,
       "tier": 4,
-      "continuity": "前回不明",
+      "continuity": "継続",
       "divergent": false,
       "pillarTopTier": false
     },
@@ -144,7 +144,7 @@
       "policy": "追い風",
       "resilience": 5,
       "tier": 5,
-      "continuity": "前回不明",
+      "continuity": "継続",
       "divergent": true,
       "pillarTopTier": false
     }
@@ -161,6 +161,19 @@
       "category": "価格待ち",
       "resilience": 7,
       "tier": 3,
+      "divergent": false
+    },
+    {
+      "ticker": "AMAT",
+      "name": "Applied Materials",
+      "close": 291.13,
+      "line": 290.0,
+      "currency": "$",
+      "dist": 0.39,
+      "score": 85,
+      "category": "柱",
+      "resilience": 6,
+      "tier": 4,
       "divergent": false
     },
     {
@@ -192,10 +205,10 @@
     {
       "ticker": "ACN",
       "name": "Accenture",
-      "close": 230.71,
+      "close": 231.25,
       "line": 225.0,
       "currency": "$",
-      "dist": 2.54,
+      "dist": 2.78,
       "score": 80,
       "category": "価格待ち",
       "resilience": 7,
@@ -203,29 +216,29 @@
       "divergent": false
     },
     {
-      "ticker": "AMAT",
-      "name": "Applied Materials",
-      "close": 298.04,
-      "line": 290.0,
-      "currency": "$",
-      "dist": 2.77,
-      "score": 85,
-      "category": "柱",
-      "resilience": 6,
-      "tier": 4,
-      "divergent": false
-    },
-    {
       "ticker": "BAC",
       "name": "Bank of America",
-      "close": 47.19,
+      "close": 46.7,
       "line": 45.0,
       "currency": "$",
-      "dist": 4.87,
+      "dist": 3.78,
       "score": 78,
       "category": "価格待ち",
       "resilience": 5,
       "tier": 5,
+      "divergent": false
+    },
+    {
+      "ticker": "RF",
+      "name": "Regions Financial",
+      "close": 24.14,
+      "line": 23.0,
+      "currency": "$",
+      "dist": 4.96,
+      "score": 79,
+      "category": "価格待ち",
+      "resilience": 4,
+      "tier": 6,
       "divergent": false
     }
   ],
@@ -233,22 +246,22 @@
     {
       "ticker": "ADBE",
       "name": "Adobe",
-      "close": 205.01,
+      "close": 201.79,
       "line": 265.0,
       "currency": "$",
-      "dist": -22.64,
+      "dist": -23.85,
       "resilience": 8,
       "tier": 2,
       "hit": true,
-      "continuity": "前回不明"
+      "continuity": "継続"
     },
     {
       "ticker": "APP",
       "name": "AppLovin",
-      "close": 493.94,
+      "close": 495.14,
       "line": 267.0,
       "currency": "$",
-      "dist": 85.0,
+      "dist": 85.45,
       "resilience": 4,
       "tier": 6,
       "hit": false,
@@ -274,8 +287,8 @@
       "nears": 0
     },
     "ARK枠": {
-      "hits": 17,
-      "dilution": 11,
+      "hits": 19,
+      "dilution": 12,
       "nears": 4
     },
     "セクターETF枠": {
@@ -297,15 +310,11 @@
       "available": true,
       "symbol": "BZ=F",
       "label": "ICE Brent Crude 期近 (BZ=F / Yahoo Finance)",
-      "close": 85.31,
-      "date": "2026-12-30",
-      "prevClose": 89.37,
-      "changePct": -4.54,
+      "close": 89.95,
+      "date": "2026-12-31",
+      "prevClose": 87.03,
+      "changePct": 3.36,
       "history": [
-        {
-          "date": "2026-12-16",
-          "close": 86.18
-        },
         {
           "date": "2026-12-17",
           "close": 89.66
@@ -340,15 +349,19 @@
         },
         {
           "date": "2026-12-30",
-          "close": 85.31
+          "close": 87.03
+        },
+        {
+          "date": "2026-12-31",
+          "close": 89.95
         }
       ]
     },
     "usdjpy": {
       "available": true,
-      "close": 162.453,
-      "date": "2026-12-29",
-      "changePct": -0.08
+      "close": 162.852,
+      "date": "2026-12-30",
+      "changePct": 0.07
     }
   }
 }

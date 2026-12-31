@@ -1,0 +1,4018 @@
+{
+  "snapshotDate": "2027-01-01",
+  "fetchedAtUtc": "2026-12-31T16:36:45Z",
+  "fetchedAtJst": "2027-01-01 01:36 JST",
+  "source": "Yahoo Finance (確定終値 / v8 spark & chart API)",
+  "primaryDates": {
+    "us": "2026-12-30",
+    "jp": "2026-12-30"
+  },
+  "marketSessionFilter": {
+    "US": true,
+    "JP": false,
+    "HK": false,
+    "EU": false
+  },
+  "summary": {
+    "totalRows": 337,
+    "fetchedRows": 337,
+    "missingRows": 0
+  },
+  "missingTickers": [],
+  "splitChecks": [
+    {
+      "ticker": "3371",
+      "yfSymbol": "3371.T",
+      "name": "ソフトクリエイトホールディングス",
+      "ratio": "1→2",
+      "ratioMultiplier": 2,
+      "exDate": "2026-12-29",
+      "effectiveDate": "2027-01-01",
+      "postSplitLine": 1000,
+      "currency": "¥",
+      "note": "2026-12-29権利落ち・2027-01-01効力発生。ラインは分割後基準(¥1,000)に切替済み。調整前価格と混ぜて到達誤判定しないこと。",
+      "close": 1156.0,
+      "date": "2026-12-30",
+      "yfSplits": [
+        {
+          "date": "2026-12-29",
+          "numerator": 2.0,
+          "denominator": 1.0,
+          "ratio": "2:1"
+        }
+      ],
+      "hasRecentYfSplitEvent": true
+    },
+    {
+      "ticker": "6490",
+      "yfSymbol": "6490.T",
+      "name": "PILLAR",
+      "ratio": "1→3",
+      "ratioMultiplier": 3,
+      "exDate": "2026-12-29",
+      "effectiveDate": "2027-01-01",
+      "postSplitLine": 2467,
+      "currency": "¥",
+      "note": "2026-12-29権利落ち・2027-01-01効力発生。ラインは分割後基準(¥2,467)に切替済み。調整前価格と混ぜて到達誤判定しないこと。",
+      "close": 3345.0,
+      "date": "2026-12-30",
+      "yfSplits": [
+        {
+          "date": "2026-12-29",
+          "numerator": 3.0,
+          "denominator": 1.0,
+          "ratio": "3:1"
+        }
+      ],
+      "hasRecentYfSplitEvent": true
+    },
+    {
+      "ticker": "6856",
+      "yfSymbol": "6856.T",
+      "name": "堀場製作所",
+      "ratio": "1→5",
+      "ratioMultiplier": 5,
+      "exDate": "2026-12-29",
+      "effectiveDate": "2027-01-01",
+      "postSplitLine": 2800,
+      "currency": "¥",
+      "note": "2026-12-29権利落ち・2027-01-01効力発生。ラインは分割後基準(¥2,800)に切替済み。調整前価格と混ぜて到達誤判定しないこと。",
+      "close": 3959.0,
+      "date": "2026-12-30",
+      "yfSplits": [
+        {
+          "date": "2026-12-29",
+          "numerator": 5.0,
+          "denominator": 1.0,
+          "ratio": "5:1"
+        }
+      ],
+      "hasRecentYfSplitEvent": true
+    }
+  ],
+  "marketIndices": [
+    {
+      "id": "SP500",
+      "name": "S&P500",
+      "yfSymbol": "^GSPC",
+      "available": true,
+      "close": 7331.44,
+      "date": "2026-12-30",
+      "change": -61.96,
+      "changePct": -0.84,
+      "note": ""
+    },
+    {
+      "id": "NASDAQ",
+      "name": "NASDAQ総合",
+      "yfSymbol": "^IXIC",
+      "available": true,
+      "close": 24729.82,
+      "date": "2026-12-30",
+      "change": -206.51,
+      "changePct": -0.83,
+      "note": ""
+    },
+    {
+      "id": "DOW",
+      "name": "ダウ平均",
+      "yfSymbol": "^DJI",
+      "available": true,
+      "close": 49962.51,
+      "date": "2026-12-30",
+      "change": -493.43,
+      "changePct": -0.98,
+      "note": ""
+    },
+    {
+      "id": "NIKKEI",
+      "name": "日経平均",
+      "yfSymbol": "^N225",
+      "available": true,
+      "close": 61060.46,
+      "date": "2026-12-30",
+      "change": 304.65,
+      "changePct": 0.5,
+      "note": ""
+    },
+    {
+      "id": "TOPIX",
+      "name": "TOPIX",
+      "yfSymbol": "1306.T",
+      "available": true,
+      "close": 419.3,
+      "date": "2026-12-30",
+      "change": 1.8,
+      "changePct": 0.43,
+      "note": "TOPIX連動ETF(1306.T)参考値（^TOPX取得不可）"
+    }
+  ],
+  "inpexWatch": {
+    "inpex": {
+      "available": true,
+      "close": 3418.0,
+      "date": "2026-12-30",
+      "prevClose": 3387.0,
+      "change": 31.0,
+      "changePct": 0.92
+    },
+    "brent": {
+      "available": true,
+      "symbol": "BZ=F",
+      "label": "ICE Brent Crude 期近 (BZ=F / Yahoo Finance)",
+      "close": 89.95,
+      "date": "2026-12-31",
+      "prevClose": 87.03,
+      "changePct": 3.36,
+      "history": [
+        {
+          "date": "2026-12-17",
+          "close": 89.66
+        },
+        {
+          "date": "2026-12-18",
+          "close": 90.02
+        },
+        {
+          "date": "2026-12-21",
+          "close": 90.61
+        },
+        {
+          "date": "2026-12-22",
+          "close": 93.9
+        },
+        {
+          "date": "2026-12-23",
+          "close": 90.65
+        },
+        {
+          "date": "2026-12-24",
+          "close": 90.8
+        },
+        {
+          "date": "2026-12-28",
+          "close": 90.15
+        },
+        {
+          "date": "2026-12-29",
+          "close": 89.37
+        },
+        {
+          "date": "2026-12-30",
+          "close": 87.03
+        },
+        {
+          "date": "2026-12-31",
+          "close": 89.95
+        }
+      ]
+    },
+    "usdjpy": {
+      "available": true,
+      "close": 162.852,
+      "date": "2026-12-30",
+      "changePct": 0.07
+    }
+  },
+  "sectorRotation": {
+    "available": true,
+    "spyDate": "2026-12-30",
+    "spyReturns": {
+      "d1": -0.9,
+      "w1": 0.12,
+      "m1": -0.45,
+      "y1": 6.07
+    },
+    "sectors": [
+      {
+        "ticker": "XLK",
+        "name": "テクノロジー",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 165.25,
+        "rel": {
+          "d1": 0.27,
+          "w1": 0.18,
+          "m1": 2.55,
+          "y1": 7.21
+        }
+      },
+      {
+        "ticker": "XLC",
+        "name": "通信サービス",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 114.5,
+        "rel": {
+          "d1": -0.41,
+          "w1": -1.61,
+          "m1": 5.25,
+          "y1": -8.95
+        }
+      },
+      {
+        "ticker": "XLY",
+        "name": "一般消費財",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 117.68,
+        "rel": {
+          "d1": 0.28,
+          "w1": -0.46,
+          "m1": -1.72,
+          "y1": -8.69
+        }
+      },
+      {
+        "ticker": "XLP",
+        "name": "生活必需品",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 88.1,
+        "rel": {
+          "d1": -0.37,
+          "w1": 0.03,
+          "m1": -2.96,
+          "y1": 6.47
+        }
+      },
+      {
+        "ticker": "XLE",
+        "name": "エネルギー",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 62.67,
+        "rel": {
+          "d1": 0.21,
+          "w1": 1.86,
+          "m1": 1.17,
+          "y1": 34.38
+        }
+      },
+      {
+        "ticker": "XLF",
+        "name": "金融",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 55.43,
+        "rel": {
+          "d1": -0.06,
+          "w1": 0.2,
+          "m1": -2.08,
+          "y1": -5.87
+        }
+      },
+      {
+        "ticker": "XLV",
+        "name": "ヘルスケア",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 180.7,
+        "rel": {
+          "d1": 0.35,
+          "w1": 1.08,
+          "m1": -0.97,
+          "y1": 9.9
+        }
+      },
+      {
+        "ticker": "XLI",
+        "name": "資本財",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 167.89,
+        "rel": {
+          "d1": 0.17,
+          "w1": 0.75,
+          "m1": 1.01,
+          "y1": 0.95
+        }
+      },
+      {
+        "ticker": "XLB",
+        "name": "素材",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 49.13,
+        "rel": {
+          "d1": -0.8,
+          "w1": 0.37,
+          "m1": -5.34,
+          "y1": 0.48
+        }
+      },
+      {
+        "ticker": "XLRE",
+        "name": "不動産",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 44.29,
+        "rel": {
+          "d1": -0.39,
+          "w1": -0.01,
+          "m1": 1.82,
+          "y1": 3.23
+        }
+      },
+      {
+        "ticker": "XLU",
+        "name": "公益事業",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 43.0,
+        "rel": {
+          "d1": -0.45,
+          "w1": -0.33,
+          "m1": -0.83,
+          "y1": -5.74
+        }
+      }
+    ],
+    "subsectors": [
+      {
+        "ticker": "SMH",
+        "name": "半導体",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 437.14,
+        "rel": {
+          "d1": -0.65,
+          "w1": -1.64,
+          "m1": -2.24,
+          "y1": 13.95
+        }
+      },
+      {
+        "ticker": "IGV",
+        "name": "ソフトウェア",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 105.59,
+        "rel": {
+          "d1": 1.79,
+          "w1": 1.9,
+          "m1": 7.38,
+          "y1": -7.75
+        }
+      },
+      {
+        "ticker": "XBI",
+        "name": "バイオテク",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 152.63,
+        "rel": {
+          "d1": -0.45,
+          "w1": -1.97,
+          "m1": -4.31,
+          "y1": 17.63
+        }
+      },
+      {
+        "ticker": "IHI",
+        "name": "医療機器",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 57.08,
+        "rel": {
+          "d1": 1.06,
+          "w1": 0.69,
+          "m1": 0.19,
+          "y1": -14.92
+        }
+      },
+      {
+        "ticker": "IHE",
+        "name": "製薬",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 102.3,
+        "rel": {
+          "d1": -0.22,
+          "w1": -0.75,
+          "m1": -5.31,
+          "y1": 12.91
+        }
+      },
+      {
+        "ticker": "KBE",
+        "name": "銀行",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 56.24,
+        "rel": {
+          "d1": -0.81,
+          "w1": -0.94,
+          "m1": -11.31,
+          "y1": -14.86
+        }
+      },
+      {
+        "ticker": "ITA",
+        "name": "航空宇宙・防衛",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 74.83,
+        "rel": {
+          "d1": 0.62,
+          "w1": 0.55,
+          "m1": 5.56,
+          "y1": -2.62
+        }
+      },
+      {
+        "ticker": "XOP",
+        "name": "石油・ガス探査",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 164.86,
+        "rel": {
+          "d1": -0.38,
+          "w1": 0.48,
+          "m1": -3.69,
+          "y1": 24.29
+        }
+      },
+      {
+        "ticker": "TAN",
+        "name": "太陽光",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 38.01,
+        "rel": {
+          "d1": -0.73,
+          "w1": -0.44,
+          "m1": 2.57,
+          "y1": -30.25
+        }
+      },
+      {
+        "ticker": "GDX",
+        "name": "金鉱株",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 74.08,
+        "rel": {
+          "d1": -0.65,
+          "w1": -2.72,
+          "m1": -4.56,
+          "y1": -19.78
+        }
+      },
+      {
+        "ticker": "XRT",
+        "name": "小売",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 83.32,
+        "rel": {
+          "d1": -1.06,
+          "w1": -1.5,
+          "m1": -6.18,
+          "y1": -9.81
+        }
+      },
+      {
+        "ticker": "XHB",
+        "name": "住宅建設",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 93.52,
+        "rel": {
+          "d1": -0.87,
+          "w1": -1.5,
+          "m1": -8.53,
+          "y1": -16.62
+        }
+      }
+    ],
+    "proxies": [
+      {
+        "ticker": "QQQ",
+        "name": "Nasdaq100 (QQQ)",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 669.63,
+        "rel": {
+          "d1": 0.15,
+          "w1": -0.06,
+          "m1": 2.2,
+          "y1": 1.78
+        }
+      },
+      {
+        "ticker": "316A.T",
+        "name": "FANG+ (316A.T・円建て)",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 2657.0,
+        "rel": {
+          "d1": -0.03,
+          "w1": 1.88,
+          "m1": 9.07,
+          "y1": 7.3
+        }
+      },
+      {
+        "ticker": "MEGA10",
+        "name": "メガ10 (均等保有近似)",
+        "available": true,
+        "date": "2026-12-30",
+        "rel": {
+          "d1": -0.34,
+          "w1": -1.12,
+          "m1": 2.48,
+          "y1": 13.61
+        }
+      },
+      {
+        "ticker": "ACWI",
+        "name": "オルカン代理 (ACWI)",
+        "available": true,
+        "date": "2026-12-30",
+        "close": 149.88,
+        "rel": {
+          "d1": 0.23,
+          "w1": 0.08,
+          "m1": -0.65,
+          "y1": -0.83
+        }
+      }
+    ]
+  },
+  "prices": {
+    "ADBE": {
+      "available": true,
+      "yfSymbol": "ADBE",
+      "close": 201.79,
+      "date": "2026-12-30",
+      "prevClose": 205.01,
+      "change": -3.22,
+      "changePct": -1.57,
+      "splits": []
+    },
+    "APP": {
+      "available": true,
+      "yfSymbol": "APP",
+      "close": 495.14,
+      "date": "2026-12-30",
+      "prevClose": 493.94,
+      "change": 1.2,
+      "changePct": 0.24,
+      "splits": []
+    },
+    "7269": {
+      "available": true,
+      "yfSymbol": "7269.T",
+      "close": 2224.0,
+      "date": "2026-12-30",
+      "prevClose": 2190.0,
+      "change": 34.0,
+      "changePct": 1.55,
+      "splits": []
+    },
+    "NVDA": {
+      "available": true,
+      "yfSymbol": "NVDA",
+      "close": 136.67,
+      "date": "2026-12-30",
+      "prevClose": 140.11,
+      "change": -3.44,
+      "changePct": -2.46,
+      "splits": []
+    },
+    "7741": {
+      "available": true,
+      "yfSymbol": "7741.T",
+      "close": 24800.0,
+      "date": "2026-12-30",
+      "prevClose": 25075.0,
+      "change": -275.0,
+      "changePct": -1.1,
+      "splits": []
+    },
+    "4732": {
+      "available": true,
+      "yfSymbol": "4732.T",
+      "close": 1766.5,
+      "date": "2026-12-30",
+      "prevClose": 1775.0,
+      "change": -8.5,
+      "changePct": -0.48,
+      "splits": []
+    },
+    "6861": {
+      "available": true,
+      "yfSymbol": "6861.T",
+      "close": 15575.0,
+      "date": "2026-12-30",
+      "prevClose": 15615.0,
+      "change": -40.0,
+      "changePct": -0.26,
+      "splits": []
+    },
+    "6857": {
+      "available": true,
+      "yfSymbol": "6857.T",
+      "close": 27210.0,
+      "date": "2026-12-30",
+      "prevClose": 27200.0,
+      "change": 10.0,
+      "changePct": 0.04,
+      "splits": []
+    },
+    "ASML": {
+      "available": true,
+      "yfSymbol": "ASML",
+      "close": 1367.67,
+      "date": "2026-12-30",
+      "prevClose": 1375.28,
+      "change": -7.61,
+      "changePct": -0.55,
+      "splits": []
+    },
+    "MSFT": {
+      "available": true,
+      "yfSymbol": "MSFT",
+      "close": 462.17,
+      "date": "2026-12-30",
+      "prevClose": 461.84,
+      "change": 0.33,
+      "changePct": 0.07,
+      "splits": []
+    },
+    "TSM": {
+      "available": true,
+      "yfSymbol": "TSM",
+      "close": 341.38,
+      "date": "2026-12-30",
+      "prevClose": 342.59,
+      "change": -1.21,
+      "changePct": -0.35,
+      "splits": []
+    },
+    "6146": {
+      "available": true,
+      "yfSymbol": "6146.T",
+      "close": 46500.0,
+      "date": "2026-12-30",
+      "prevClose": 46660.0,
+      "change": -160.0,
+      "changePct": -0.34,
+      "splits": []
+    },
+    "MA": {
+      "available": true,
+      "yfSymbol": "MA",
+      "close": 676.52,
+      "date": "2026-12-30",
+      "prevClose": 683.18,
+      "change": -6.66,
+      "changePct": -0.97,
+      "splits": []
+    },
+    "GOOGL": {
+      "available": true,
+      "yfSymbol": "GOOGL",
+      "close": 282.05,
+      "date": "2026-12-30",
+      "prevClose": 285.55,
+      "change": -3.5,
+      "changePct": -1.23,
+      "splits": []
+    },
+    "V": {
+      "available": true,
+      "yfSymbol": "V",
+      "close": 443.11,
+      "date": "2026-12-30",
+      "prevClose": 446.89,
+      "change": -3.78,
+      "changePct": -0.85,
+      "splits": []
+    },
+    "INTU": {
+      "available": true,
+      "yfSymbol": "INTU",
+      "close": 275.7,
+      "date": "2026-12-30",
+      "prevClose": 277.85,
+      "change": -2.15,
+      "changePct": -0.77,
+      "splits": []
+    },
+    "2875": {
+      "available": true,
+      "yfSymbol": "2875.T",
+      "close": 11165.0,
+      "date": "2026-12-30",
+      "prevClose": 11075.0,
+      "change": 90.0,
+      "changePct": 0.81,
+      "splits": []
+    },
+    "AVGO": {
+      "available": true,
+      "yfSymbol": "AVGO",
+      "close": 393.69,
+      "date": "2026-12-30",
+      "prevClose": 397.98,
+      "change": -4.29,
+      "changePct": -1.08,
+      "splits": []
+    },
+    "8035": {
+      "available": true,
+      "yfSymbol": "8035.T",
+      "close": 8136.0,
+      "date": "2026-12-30",
+      "prevClose": 8220.0,
+      "change": -84.0,
+      "changePct": -1.02,
+      "splits": []
+    },
+    "AAPL": {
+      "available": true,
+      "yfSymbol": "AAPL",
+      "close": 339.98,
+      "date": "2026-12-30",
+      "prevClose": 343.4,
+      "change": -3.42,
+      "changePct": -1.0,
+      "splits": []
+    },
+    "TXN": {
+      "available": true,
+      "yfSymbol": "TXN",
+      "close": 287.08,
+      "date": "2026-12-30",
+      "prevClose": 292.01,
+      "change": -4.93,
+      "changePct": -1.69,
+      "splits": []
+    },
+    "ISRG": {
+      "available": true,
+      "yfSymbol": "ISRG",
+      "close": 429.76,
+      "date": "2026-12-30",
+      "prevClose": 432.49,
+      "change": -2.73,
+      "changePct": -0.63,
+      "splits": []
+    },
+    "3064": {
+      "available": true,
+      "yfSymbol": "3064.T",
+      "close": 2301.5,
+      "date": "2026-12-30",
+      "prevClose": 2307.5,
+      "change": -6.0,
+      "changePct": -0.26,
+      "splits": []
+    },
+    "8766": {
+      "available": true,
+      "yfSymbol": "8766.T",
+      "close": 597.2,
+      "date": "2026-12-30",
+      "prevClose": 588.4,
+      "change": 8.8,
+      "changePct": 1.5,
+      "splits": []
+    },
+    "AMAT": {
+      "available": true,
+      "yfSymbol": "AMAT",
+      "close": 291.13,
+      "date": "2026-12-30",
+      "prevClose": 298.04,
+      "change": -6.91,
+      "changePct": -2.32,
+      "splits": []
+    },
+    "CTAS": {
+      "available": true,
+      "yfSymbol": "CTAS",
+      "close": 228.95,
+      "date": "2026-12-30",
+      "prevClose": 231.82,
+      "change": -2.87,
+      "changePct": -1.24,
+      "splits": []
+    },
+    "CDNS": {
+      "available": true,
+      "yfSymbol": "CDNS",
+      "close": 272.15,
+      "date": "2026-12-30",
+      "prevClose": 279.02,
+      "change": -6.87,
+      "changePct": -2.46,
+      "splits": []
+    },
+    "ANET": {
+      "available": true,
+      "yfSymbol": "ANET",
+      "close": 233.24,
+      "date": "2026-12-30",
+      "prevClose": 232.72,
+      "change": 0.52,
+      "changePct": 0.22,
+      "splits": []
+    },
+    "6544": {
+      "available": true,
+      "yfSymbol": "6544.T",
+      "close": 1370.0,
+      "date": "2026-12-30",
+      "prevClose": 1377.0,
+      "change": -7.0,
+      "changePct": -0.51,
+      "splits": []
+    },
+    "META": {
+      "available": true,
+      "yfSymbol": "META",
+      "close": 705.19,
+      "date": "2026-12-30",
+      "prevClose": 722.07,
+      "change": -16.88,
+      "changePct": -2.34,
+      "splits": []
+    },
+    "8306": {
+      "available": true,
+      "yfSymbol": "8306.T",
+      "close": 3100.0,
+      "date": "2026-12-30",
+      "prevClose": 3100.0,
+      "change": 0.0,
+      "changePct": 0.0,
+      "splits": []
+    },
+    "KLAC": {
+      "available": true,
+      "yfSymbol": "KLAC",
+      "close": 137.29,
+      "date": "2026-12-30",
+      "prevClose": 139.43,
+      "change": -2.14,
+      "changePct": -1.53,
+      "splits": []
+    },
+    "VRTX": {
+      "available": true,
+      "yfSymbol": "VRTX",
+      "close": 513.85,
+      "date": "2026-12-30",
+      "prevClose": 522.24,
+      "change": -8.39,
+      "changePct": -1.61,
+      "splits": []
+    },
+    "FIX": {
+      "available": true,
+      "yfSymbol": "FIX",
+      "close": 1174.53,
+      "date": "2026-12-30",
+      "prevClose": 1183.71,
+      "change": -9.18,
+      "changePct": -0.78,
+      "splits": []
+    },
+    "3923": {
+      "available": true,
+      "yfSymbol": "3923.T",
+      "close": 912.5,
+      "date": "2026-12-30",
+      "prevClose": 912.2,
+      "change": 0.3,
+      "changePct": 0.03,
+      "splits": []
+    },
+    "PAYX": {
+      "available": true,
+      "yfSymbol": "PAYX",
+      "close": 114.3,
+      "date": "2026-12-30",
+      "prevClose": 114.23,
+      "change": 0.07,
+      "changePct": 0.06,
+      "splits": []
+    },
+    "LRCX": {
+      "available": true,
+      "yfSymbol": "LRCX",
+      "close": 175.84,
+      "date": "2026-12-30",
+      "prevClose": 181.22,
+      "change": -5.38,
+      "changePct": -2.97,
+      "splits": []
+    },
+    "COST": {
+      "available": true,
+      "yfSymbol": "COST",
+      "close": 1053.83,
+      "date": "2026-12-30",
+      "prevClose": 1056.83,
+      "change": -3.0,
+      "changePct": -0.28,
+      "splits": []
+    },
+    "REGN": {
+      "available": true,
+      "yfSymbol": "REGN",
+      "close": 1038.25,
+      "date": "2026-12-30",
+      "prevClose": 1048.05,
+      "change": -9.8,
+      "changePct": -0.94,
+      "splits": []
+    },
+    "NFLX": {
+      "available": true,
+      "yfSymbol": "NFLX",
+      "close": 62.28,
+      "date": "2026-12-30",
+      "prevClose": 63.03,
+      "change": -0.75,
+      "changePct": -1.19,
+      "splits": []
+    },
+    "APH": {
+      "available": true,
+      "yfSymbol": "APH",
+      "close": 77.75,
+      "date": "2026-12-30",
+      "prevClose": 78.38,
+      "change": -0.63,
+      "changePct": -0.8,
+      "splits": []
+    },
+    "3854": {
+      "available": true,
+      "yfSymbol": "3854.T",
+      "close": 2352.0,
+      "date": "2026-12-30",
+      "prevClose": 2347.0,
+      "change": 5.0,
+      "changePct": 0.21,
+      "splits": []
+    },
+    "2371": {
+      "available": true,
+      "yfSymbol": "2371.T",
+      "close": 3850.0,
+      "date": "2026-12-30",
+      "prevClose": 3830.0,
+      "change": 20.0,
+      "changePct": 0.52,
+      "splits": []
+    },
+    "8136": {
+      "available": true,
+      "yfSymbol": "8136.T",
+      "close": 973.8,
+      "date": "2026-12-30",
+      "prevClose": 954.1,
+      "change": 19.7,
+      "changePct": 2.06,
+      "splits": []
+    },
+    "7740": {
+      "available": true,
+      "yfSymbol": "7740.T",
+      "close": 1234.0,
+      "date": "2026-12-30",
+      "prevClose": 1226.0,
+      "change": 8.0,
+      "changePct": 0.65,
+      "splits": []
+    },
+    "MPWR": {
+      "available": true,
+      "yfSymbol": "MPWR",
+      "close": 1405.98,
+      "date": "2026-12-30",
+      "prevClose": 1426.06,
+      "change": -20.08,
+      "changePct": -1.41,
+      "splits": []
+    },
+    "LLY": {
+      "available": true,
+      "yfSymbol": "LLY",
+      "close": 1339.25,
+      "date": "2026-12-30",
+      "prevClose": 1350.39,
+      "change": -11.14,
+      "changePct": -0.82,
+      "splits": []
+    },
+    "HEI": {
+      "available": true,
+      "yfSymbol": "HEI",
+      "close": 347.15,
+      "date": "2026-12-30",
+      "prevClose": 345.62,
+      "change": 1.53,
+      "changePct": 0.44,
+      "splits": []
+    },
+    "LMT": {
+      "available": true,
+      "yfSymbol": "LMT",
+      "close": 634.31,
+      "date": "2026-12-30",
+      "prevClose": 627.32,
+      "change": 6.99,
+      "changePct": 1.11,
+      "splits": []
+    },
+    "3496": {
+      "available": true,
+      "yfSymbol": "3496.T",
+      "close": 4245.0,
+      "date": "2026-12-30",
+      "prevClose": 4260.0,
+      "change": -15.0,
+      "changePct": -0.35,
+      "splits": []
+    },
+    "4828": {
+      "available": true,
+      "yfSymbol": "4828.T",
+      "close": 1313.0,
+      "date": "2026-12-30",
+      "prevClose": 1292.0,
+      "change": 21.0,
+      "changePct": 1.63,
+      "splits": []
+    },
+    "2222": {
+      "available": true,
+      "yfSymbol": "2222.T",
+      "close": 2828.5,
+      "date": "2026-12-30",
+      "prevClose": 2799.5,
+      "change": 29.0,
+      "changePct": 1.04,
+      "splits": []
+    },
+    "3836": {
+      "available": true,
+      "yfSymbol": "3836.T",
+      "close": 1241.0,
+      "date": "2026-12-30",
+      "prevClose": 1242.0,
+      "change": -1.0,
+      "changePct": -0.08,
+      "splits": []
+    },
+    "4641": {
+      "available": true,
+      "yfSymbol": "4641.T",
+      "close": 880.0,
+      "date": "2026-12-30",
+      "prevClose": 878.0,
+      "change": 2.0,
+      "changePct": 0.23,
+      "splits": []
+    },
+    "3371": {
+      "available": true,
+      "yfSymbol": "3371.T",
+      "close": 1156.0,
+      "date": "2026-12-30",
+      "prevClose": 1136.0,
+      "change": 20.0,
+      "changePct": 1.76,
+      "splits": [
+        {
+          "date": "2026-12-29",
+          "numerator": 2.0,
+          "denominator": 1.0,
+          "ratio": "2:1"
+        }
+      ]
+    },
+    "4975": {
+      "available": true,
+      "yfSymbol": "4975.T",
+      "close": 5100.0,
+      "date": "2026-12-30",
+      "prevClose": 5180.0,
+      "change": -80.0,
+      "changePct": -1.54,
+      "splits": []
+    },
+    "3038": {
+      "available": true,
+      "yfSymbol": "3038.T",
+      "close": 2788.5,
+      "date": "2026-12-30",
+      "prevClose": 2781.5,
+      "change": 7.0,
+      "changePct": 0.25,
+      "splits": []
+    },
+    "6184": {
+      "available": true,
+      "yfSymbol": "6184.T",
+      "close": 573.0,
+      "date": "2026-12-30",
+      "prevClose": 569.0,
+      "change": 4.0,
+      "changePct": 0.7,
+      "splits": []
+    },
+    "5929": {
+      "available": true,
+      "yfSymbol": "5929.T",
+      "close": 3995.0,
+      "date": "2026-12-30",
+      "prevClose": 4007.0,
+      "change": -12.0,
+      "changePct": -0.3,
+      "splits": []
+    },
+    "6490": {
+      "available": true,
+      "yfSymbol": "6490.T",
+      "close": 3345.0,
+      "date": "2026-12-30",
+      "prevClose": 3325.0,
+      "change": 20.0,
+      "changePct": 0.6,
+      "splits": [
+        {
+          "date": "2026-12-29",
+          "numerator": 3.0,
+          "denominator": 1.0,
+          "ratio": "3:1"
+        }
+      ]
+    },
+    "3774": {
+      "available": true,
+      "yfSymbol": "3774.T",
+      "close": 4375.0,
+      "date": "2026-12-30",
+      "prevClose": 4306.0,
+      "change": 69.0,
+      "changePct": 1.6,
+      "splits": []
+    },
+    "GD": {
+      "available": true,
+      "yfSymbol": "GD",
+      "close": 382.86,
+      "date": "2026-12-30",
+      "prevClose": 380.47,
+      "change": 2.39,
+      "changePct": 0.63,
+      "splits": []
+    },
+    "6196": {
+      "available": true,
+      "yfSymbol": "6196.T",
+      "close": 1996.0,
+      "date": "2026-12-30",
+      "prevClose": 1964.0,
+      "change": 32.0,
+      "changePct": 1.63,
+      "splits": []
+    },
+    "4396": {
+      "available": true,
+      "yfSymbol": "4396.T",
+      "close": 1426.0,
+      "date": "2026-12-30",
+      "prevClose": 1410.0,
+      "change": 16.0,
+      "changePct": 1.13,
+      "splits": []
+    },
+    "1723": {
+      "available": true,
+      "yfSymbol": "1723.T",
+      "close": 1932.0,
+      "date": "2026-12-30",
+      "prevClose": 1953.0,
+      "change": -21.0,
+      "changePct": -1.08,
+      "splits": []
+    },
+    "3626": {
+      "available": true,
+      "yfSymbol": "3626.T",
+      "close": 4518.0,
+      "date": "2026-12-30",
+      "prevClose": 4498.0,
+      "change": 20.0,
+      "changePct": 0.44,
+      "splits": []
+    },
+    "ACN": {
+      "available": true,
+      "yfSymbol": "ACN",
+      "close": 231.25,
+      "date": "2026-12-30",
+      "prevClose": 230.71,
+      "change": 0.54,
+      "changePct": 0.23,
+      "splits": []
+    },
+    "CAT": {
+      "available": true,
+      "yfSymbol": "CAT",
+      "close": 574.12,
+      "date": "2026-12-30",
+      "prevClose": 584.0,
+      "change": -9.88,
+      "changePct": -1.69,
+      "splits": []
+    },
+    "HUBB": {
+      "available": true,
+      "yfSymbol": "HUBB",
+      "close": 440.29,
+      "date": "2026-12-30",
+      "prevClose": 445.43,
+      "change": -5.14,
+      "changePct": -1.15,
+      "splits": []
+    },
+    "5803": {
+      "available": true,
+      "yfSymbol": "5803.T",
+      "close": 2553.5,
+      "date": "2026-12-30",
+      "prevClose": 2522.0,
+      "change": 31.5,
+      "changePct": 1.25,
+      "splits": []
+    },
+    "2317": {
+      "available": true,
+      "yfSymbol": "2317.T",
+      "close": 493.0,
+      "date": "2026-12-30",
+      "prevClose": 485.0,
+      "change": 8.0,
+      "changePct": 1.65,
+      "splits": []
+    },
+    "6777": {
+      "available": true,
+      "yfSymbol": "6777.T",
+      "close": 18760.0,
+      "date": "2026-12-30",
+      "prevClose": 18820.0,
+      "change": -60.0,
+      "changePct": -0.32,
+      "splits": []
+    },
+    "7936": {
+      "available": true,
+      "yfSymbol": "7936.T",
+      "close": 3920.0,
+      "date": "2026-12-30",
+      "prevClose": 3918.0,
+      "change": 2.0,
+      "changePct": 0.05,
+      "splits": []
+    },
+    "4718": {
+      "available": true,
+      "yfSymbol": "4718.T",
+      "close": 3080.0,
+      "date": "2026-12-30",
+      "prevClose": 3050.0,
+      "change": 30.0,
+      "changePct": 0.98,
+      "splits": []
+    },
+    "8056": {
+      "available": true,
+      "yfSymbol": "8056.T",
+      "close": 5626.0,
+      "date": "2026-12-30",
+      "prevClose": 5565.0,
+      "change": 61.0,
+      "changePct": 1.1,
+      "splits": []
+    },
+    "RF": {
+      "available": true,
+      "yfSymbol": "RF",
+      "close": 24.14,
+      "date": "2026-12-30",
+      "prevClose": 24.5,
+      "change": -0.36,
+      "changePct": -1.47,
+      "splits": []
+    },
+    "NXPI": {
+      "available": true,
+      "yfSymbol": "NXPI",
+      "close": 266.3,
+      "date": "2026-12-30",
+      "prevClose": 269.14,
+      "change": -2.84,
+      "changePct": -1.06,
+      "splits": []
+    },
+    "6954": {
+      "available": true,
+      "yfSymbol": "6954.T",
+      "close": 6275.0,
+      "date": "2026-12-30",
+      "prevClose": 6330.0,
+      "change": -55.0,
+      "changePct": -0.87,
+      "splits": []
+    },
+    "6504": {
+      "available": true,
+      "yfSymbol": "6504.T",
+      "close": 12870.0,
+      "date": "2026-12-30",
+      "prevClose": 12950.0,
+      "change": -80.0,
+      "changePct": -0.62,
+      "splits": []
+    },
+    "3922": {
+      "available": true,
+      "yfSymbol": "3922.T",
+      "close": 2370.0,
+      "date": "2026-12-30",
+      "prevClose": 2386.0,
+      "change": -16.0,
+      "changePct": -0.67,
+      "splits": []
+    },
+    "3771": {
+      "available": true,
+      "yfSymbol": "3771.T",
+      "close": 1996.0,
+      "date": "2026-12-30",
+      "prevClose": 1993.0,
+      "change": 3.0,
+      "changePct": 0.15,
+      "splits": []
+    },
+    "2157": {
+      "available": true,
+      "yfSymbol": "2157.T",
+      "close": 937.0,
+      "date": "2026-12-30",
+      "prevClose": 929.0,
+      "change": 8.0,
+      "changePct": 0.86,
+      "splits": []
+    },
+    "4768": {
+      "available": true,
+      "yfSymbol": "4768.T",
+      "close": 4295.0,
+      "date": "2026-12-30",
+      "prevClose": 4215.0,
+      "change": 80.0,
+      "changePct": 1.9,
+      "splits": []
+    },
+    "4709": {
+      "available": true,
+      "yfSymbol": "4709.T",
+      "close": 1144.0,
+      "date": "2026-12-30",
+      "prevClose": 1120.0,
+      "change": 24.0,
+      "changePct": 2.14,
+      "splits": []
+    },
+    "BAC": {
+      "available": true,
+      "yfSymbol": "BAC",
+      "close": 46.7,
+      "date": "2026-12-30",
+      "prevClose": 47.19,
+      "change": -0.49,
+      "changePct": -1.04,
+      "splits": []
+    },
+    "PNC": {
+      "available": true,
+      "yfSymbol": "PNC",
+      "close": 200.42,
+      "date": "2026-12-30",
+      "prevClose": 203.3,
+      "change": -2.88,
+      "changePct": -1.42,
+      "splits": []
+    },
+    "ROK": {
+      "available": true,
+      "yfSymbol": "ROK",
+      "close": 398.02,
+      "date": "2026-12-30",
+      "prevClose": 404.16,
+      "change": -6.14,
+      "changePct": -1.52,
+      "splits": []
+    },
+    "EME": {
+      "available": true,
+      "yfSymbol": "EME",
+      "close": 684.75,
+      "date": "2026-12-30",
+      "prevClose": 688.13,
+      "change": -3.38,
+      "changePct": -0.49,
+      "splits": []
+    },
+    "3916": {
+      "available": true,
+      "yfSymbol": "3916.T",
+      "close": 1250.0,
+      "date": "2026-12-30",
+      "prevClose": 1224.0,
+      "change": 26.0,
+      "changePct": 2.12,
+      "splits": []
+    },
+    "6088": {
+      "available": true,
+      "yfSymbol": "6088.T",
+      "close": 685.0,
+      "date": "2026-12-30",
+      "prevClose": 679.0,
+      "change": 6.0,
+      "changePct": 0.88,
+      "splits": []
+    },
+    "4194": {
+      "available": true,
+      "yfSymbol": "4194.T",
+      "close": 9723.0,
+      "date": "2026-12-30",
+      "prevClose": 9663.0,
+      "change": 60.0,
+      "changePct": 0.62,
+      "splits": []
+    },
+    "3687": {
+      "available": true,
+      "yfSymbol": "3687.T",
+      "close": 1784.0,
+      "date": "2026-12-30",
+      "prevClose": 1806.0,
+      "change": -22.0,
+      "changePct": -1.22,
+      "splits": []
+    },
+    "3844": {
+      "available": true,
+      "yfSymbol": "3844.T",
+      "close": 1329.0,
+      "date": "2026-12-30",
+      "prevClose": 1327.0,
+      "change": 2.0,
+      "changePct": 0.15,
+      "splits": []
+    },
+    "2702": {
+      "available": true,
+      "yfSymbol": "2702.T",
+      "close": 10195.0,
+      "date": "2026-12-30",
+      "prevClose": 10100.0,
+      "change": 95.0,
+      "changePct": 0.94,
+      "splits": []
+    },
+    "MTB": {
+      "available": true,
+      "yfSymbol": "MTB",
+      "close": 189.06,
+      "date": "2026-12-30",
+      "prevClose": 191.4,
+      "change": -2.34,
+      "changePct": -1.22,
+      "splits": []
+    },
+    "4063": {
+      "available": true,
+      "yfSymbol": "4063.T",
+      "close": 5590.0,
+      "date": "2026-12-30",
+      "prevClose": 5592.0,
+      "change": -2.0,
+      "changePct": -0.04,
+      "splits": []
+    },
+    "6099": {
+      "available": true,
+      "yfSymbol": "6099.T",
+      "close": 843.0,
+      "date": "2026-12-30",
+      "prevClose": 842.0,
+      "change": 1.0,
+      "changePct": 0.12,
+      "splits": []
+    },
+    "PLAB": {
+      "available": true,
+      "yfSymbol": "PLAB",
+      "close": 19.68,
+      "date": "2026-12-30",
+      "prevClose": 19.72,
+      "change": -0.04,
+      "changePct": -0.2,
+      "splits": []
+    },
+    "4318": {
+      "available": true,
+      "yfSymbol": "4318.T",
+      "close": 805.0,
+      "date": "2026-12-30",
+      "prevClose": 803.0,
+      "change": 2.0,
+      "changePct": 0.25,
+      "splits": []
+    },
+    "2726": {
+      "available": true,
+      "yfSymbol": "2726.T",
+      "close": 1372.0,
+      "date": "2026-12-30",
+      "prevClose": 1366.0,
+      "change": 6.0,
+      "changePct": 0.44,
+      "splits": []
+    },
+    "9889": {
+      "available": true,
+      "yfSymbol": "9889.T",
+      "close": 2379.0,
+      "date": "2026-12-30",
+      "prevClose": 2298.0,
+      "change": 81.0,
+      "changePct": 3.52,
+      "splits": []
+    },
+    "QCOM": {
+      "available": true,
+      "yfSymbol": "QCOM",
+      "close": 160.38,
+      "date": "2026-12-30",
+      "prevClose": 163.08,
+      "change": -2.7,
+      "changePct": -1.66,
+      "splits": []
+    },
+    "XOM": {
+      "available": true,
+      "yfSymbol": "XOM",
+      "close": 161.81,
+      "date": "2026-12-30",
+      "prevClose": 162.84,
+      "change": -1.03,
+      "changePct": -0.63,
+      "splits": []
+    },
+    "8630": {
+      "available": true,
+      "yfSymbol": "8630.T",
+      "close": 7467.0,
+      "date": "2026-12-30",
+      "prevClose": 7316.0,
+      "change": 151.0,
+      "changePct": 2.06,
+      "splits": []
+    },
+    "CGNX": {
+      "available": true,
+      "yfSymbol": "CGNX",
+      "close": 47.9,
+      "date": "2026-12-30",
+      "prevClose": 48.99,
+      "change": -1.09,
+      "changePct": -2.22,
+      "splits": []
+    },
+    "3679": {
+      "available": true,
+      "yfSymbol": "3679.T",
+      "close": 458.0,
+      "date": "2026-12-30",
+      "prevClose": 455.0,
+      "change": 3.0,
+      "changePct": 0.66,
+      "splits": []
+    },
+    "6941": {
+      "available": true,
+      "yfSymbol": "6941.T",
+      "close": 7240.0,
+      "date": "2026-12-30",
+      "prevClose": 7270.0,
+      "change": -30.0,
+      "changePct": -0.41,
+      "splits": []
+    },
+    "HON": {
+      "available": true,
+      "yfSymbol": "HON",
+      "close": 233.21,
+      "date": "2026-12-30",
+      "prevClose": 236.18,
+      "change": -2.97,
+      "changePct": -1.26,
+      "splits": []
+    },
+    "MKL": {
+      "available": true,
+      "yfSymbol": "MKL",
+      "close": 1882.14,
+      "date": "2026-12-30",
+      "prevClose": 1887.97,
+      "change": -5.83,
+      "changePct": -0.31,
+      "splits": []
+    },
+    "6199": {
+      "available": true,
+      "yfSymbol": "6199.T",
+      "close": 1695.0,
+      "date": "2026-12-30",
+      "prevClose": 1675.0,
+      "change": 20.0,
+      "changePct": 1.19,
+      "splits": []
+    },
+    "3817": {
+      "available": true,
+      "yfSymbol": "3817.T",
+      "close": 5210.0,
+      "date": "2026-12-30",
+      "prevClose": 5150.0,
+      "change": 60.0,
+      "changePct": 1.17,
+      "splits": []
+    },
+    "9702": {
+      "available": true,
+      "yfSymbol": "9702.T",
+      "close": 2576.0,
+      "date": "2026-12-30",
+      "prevClose": 2587.0,
+      "change": -11.0,
+      "changePct": -0.43,
+      "splits": []
+    },
+    "VRT": {
+      "available": true,
+      "yfSymbol": "VRT",
+      "close": 180.58,
+      "date": "2026-12-30",
+      "prevClose": 183.45,
+      "change": -2.87,
+      "changePct": -1.56,
+      "splits": []
+    },
+    "6098": {
+      "available": true,
+      "yfSymbol": "6098.T",
+      "close": 16650.0,
+      "date": "2026-12-30",
+      "prevClose": 16360.0,
+      "change": 290.0,
+      "changePct": 1.77,
+      "splits": []
+    },
+    "5108": {
+      "available": true,
+      "yfSymbol": "5108.T",
+      "close": 4356.0,
+      "date": "2026-12-30",
+      "prevClose": 4324.0,
+      "change": 32.0,
+      "changePct": 0.74,
+      "splits": []
+    },
+    "4503": {
+      "available": true,
+      "yfSymbol": "4503.T",
+      "close": 2712.0,
+      "date": "2026-12-30",
+      "prevClose": 2684.0,
+      "change": 28.0,
+      "changePct": 1.04,
+      "splits": []
+    },
+    "ETN": {
+      "available": true,
+      "yfSymbol": "ETN",
+      "close": 331.14,
+      "date": "2026-12-30",
+      "prevClose": 333.16,
+      "change": -2.02,
+      "changePct": -0.61,
+      "splits": []
+    },
+    "FN": {
+      "available": true,
+      "yfSymbol": "FN",
+      "close": 335.39,
+      "date": "2026-12-30",
+      "prevClose": 340.45,
+      "change": -5.06,
+      "changePct": -1.49,
+      "splits": []
+    },
+    "JBSS": {
+      "available": true,
+      "yfSymbol": "JBSS",
+      "close": 57.28,
+      "date": "2026-12-30",
+      "prevClose": 57.8,
+      "change": -0.52,
+      "changePct": -0.9,
+      "splits": []
+    },
+    "9416": {
+      "available": true,
+      "yfSymbol": "9416.T",
+      "close": 1087.0,
+      "date": "2026-12-30",
+      "prevClose": 1090.0,
+      "change": -3.0,
+      "changePct": -0.28,
+      "splits": []
+    },
+    "2685": {
+      "available": true,
+      "yfSymbol": "2685.T",
+      "close": 2913.0,
+      "date": "2026-12-30",
+      "prevClose": 2871.0,
+      "change": 42.0,
+      "changePct": 1.46,
+      "splits": []
+    },
+    "VIST": {
+      "available": true,
+      "yfSymbol": "VIST",
+      "close": 51.64,
+      "date": "2026-12-30",
+      "prevClose": 52.54,
+      "change": -0.9,
+      "changePct": -1.71,
+      "splits": []
+    },
+    "9928": {
+      "available": true,
+      "yfSymbol": "9928.T",
+      "close": 2158.0,
+      "date": "2026-12-30",
+      "prevClose": 2124.0,
+      "change": 34.0,
+      "changePct": 1.6,
+      "splits": []
+    },
+    "PRDO": {
+      "available": true,
+      "yfSymbol": "PRDO",
+      "close": 27.62,
+      "date": "2026-12-30",
+      "prevClose": 28.4,
+      "change": -0.78,
+      "changePct": -2.75,
+      "splits": []
+    },
+    "4062": {
+      "available": true,
+      "yfSymbol": "4062.T",
+      "close": 5613.0,
+      "date": "2026-12-30",
+      "prevClose": 5597.0,
+      "change": 16.0,
+      "changePct": 0.29,
+      "splits": []
+    },
+    "1980": {
+      "available": true,
+      "yfSymbol": "1980.T",
+      "close": 3965.0,
+      "date": "2026-12-30",
+      "prevClose": 4050.0,
+      "change": -85.0,
+      "changePct": -2.1,
+      "splits": []
+    },
+    "2127": {
+      "available": true,
+      "yfSymbol": "2127.T",
+      "close": 644.9,
+      "date": "2026-12-30",
+      "prevClose": 647.9,
+      "change": -3.0,
+      "changePct": -0.46,
+      "splits": []
+    },
+    "8725": {
+      "available": true,
+      "yfSymbol": "8725.T",
+      "close": 5382.0,
+      "date": "2026-12-30",
+      "prevClose": 5312.0,
+      "change": 70.0,
+      "changePct": 1.32,
+      "splits": []
+    },
+    "8604": {
+      "available": true,
+      "yfSymbol": "8604.T",
+      "close": 1428.0,
+      "date": "2026-12-30",
+      "prevClose": 1417.0,
+      "change": 11.0,
+      "changePct": 0.78,
+      "splits": []
+    },
+    "7011": {
+      "available": true,
+      "yfSymbol": "7011.T",
+      "close": 3541.0,
+      "date": "2026-12-30",
+      "prevClose": 3562.0,
+      "change": -21.0,
+      "changePct": -0.59,
+      "splits": []
+    },
+    "PEP": {
+      "available": true,
+      "yfSymbol": "PEP",
+      "close": 138.78,
+      "date": "2026-12-30",
+      "prevClose": 141.85,
+      "change": -3.07,
+      "changePct": -2.16,
+      "splits": []
+    },
+    "GIC": {
+      "available": true,
+      "yfSymbol": "GIC",
+      "close": 45.16,
+      "date": "2026-12-30",
+      "prevClose": 45.96,
+      "change": -0.8,
+      "changePct": -1.74,
+      "splits": []
+    },
+    "EG": {
+      "available": true,
+      "yfSymbol": "EG",
+      "close": 408.09,
+      "date": "2026-12-30",
+      "prevClose": 406.83,
+      "change": 1.26,
+      "changePct": 0.31,
+      "splits": []
+    },
+    "AMZN": {
+      "available": true,
+      "yfSymbol": "AMZN",
+      "close": 271.84,
+      "date": "2026-12-30",
+      "prevClose": 273.99,
+      "change": -2.15,
+      "changePct": -0.78,
+      "splits": []
+    },
+    "9989": {
+      "available": true,
+      "yfSymbol": "9989.T",
+      "close": 4076.0,
+      "date": "2026-12-30",
+      "prevClose": 4066.0,
+      "change": 10.0,
+      "changePct": 0.25,
+      "splits": []
+    },
+    "PRU": {
+      "available": true,
+      "yfSymbol": "PRU",
+      "close": 111.02,
+      "date": "2026-12-30",
+      "prevClose": 112.09,
+      "change": -1.07,
+      "changePct": -0.95,
+      "splits": []
+    },
+    "5805": {
+      "available": true,
+      "yfSymbol": "5805.T",
+      "close": 2106.0,
+      "date": "2026-12-30",
+      "prevClose": 2150.0,
+      "change": -44.0,
+      "changePct": -2.05,
+      "splits": []
+    },
+    "4966": {
+      "available": true,
+      "yfSymbol": "4966.T",
+      "close": 15460.0,
+      "date": "2026-12-30",
+      "prevClose": 15690.0,
+      "change": -230.0,
+      "changePct": -1.47,
+      "splits": []
+    },
+    "7747": {
+      "available": true,
+      "yfSymbol": "7747.T",
+      "close": 4168.0,
+      "date": "2026-12-30",
+      "prevClose": 4160.0,
+      "change": 8.0,
+      "changePct": 0.19,
+      "splits": []
+    },
+    "9746": {
+      "available": true,
+      "yfSymbol": "9746.T",
+      "close": 4345.0,
+      "date": "2026-12-30",
+      "prevClose": 4320.0,
+      "change": 25.0,
+      "changePct": 0.58,
+      "splits": []
+    },
+    "3983": {
+      "available": true,
+      "yfSymbol": "3983.T",
+      "close": 1763.0,
+      "date": "2026-12-30",
+      "prevClose": 1777.0,
+      "change": -14.0,
+      "changePct": -0.79,
+      "splits": []
+    },
+    "5344": {
+      "available": true,
+      "yfSymbol": "5344.T",
+      "close": 43630.0,
+      "date": "2026-12-30",
+      "prevClose": 44800.0,
+      "change": -1170.0,
+      "changePct": -2.61,
+      "splits": []
+    },
+    "2477": {
+      "available": true,
+      "yfSymbol": "2477.T",
+      "close": 3560.0,
+      "date": "2026-12-30",
+      "prevClose": 3635.0,
+      "change": -75.0,
+      "changePct": -2.06,
+      "splits": []
+    },
+    "7508": {
+      "available": true,
+      "yfSymbol": "7508.T",
+      "close": 1415.0,
+      "date": "2026-12-30",
+      "prevClose": 1415.0,
+      "change": 0.0,
+      "changePct": 0.0,
+      "splits": []
+    },
+    "3433": {
+      "available": true,
+      "yfSymbol": "3433.T",
+      "close": 2699.0,
+      "date": "2026-12-30",
+      "prevClose": 2726.0,
+      "change": -27.0,
+      "changePct": -0.99,
+      "splits": []
+    },
+    "3097": {
+      "available": true,
+      "yfSymbol": "3097.T",
+      "close": 5160.0,
+      "date": "2026-12-30",
+      "prevClose": 5170.0,
+      "change": -10.0,
+      "changePct": -0.19,
+      "splits": []
+    },
+    "6869": {
+      "available": true,
+      "yfSymbol": "6869.T",
+      "close": 2240.0,
+      "date": "2026-12-30",
+      "prevClose": 2220.0,
+      "change": 20.0,
+      "changePct": 0.9,
+      "splits": []
+    },
+    "9824": {
+      "available": true,
+      "yfSymbol": "9824.T",
+      "close": 7130.0,
+      "date": "2026-12-30",
+      "prevClose": 7300.0,
+      "change": -170.0,
+      "changePct": -2.33,
+      "splits": []
+    },
+    "9960": {
+      "available": true,
+      "yfSymbol": "9960.T",
+      "close": 4380.0,
+      "date": "2026-12-30",
+      "prevClose": 4460.0,
+      "change": -80.0,
+      "changePct": -1.79,
+      "splits": []
+    },
+    "4107": {
+      "available": true,
+      "yfSymbol": "4107.T",
+      "close": 4205.0,
+      "date": "2026-12-30",
+      "prevClose": 4165.0,
+      "change": 40.0,
+      "changePct": 0.96,
+      "splits": []
+    },
+    "2175": {
+      "available": true,
+      "yfSymbol": "2175.T",
+      "close": 2547.0,
+      "date": "2026-12-30",
+      "prevClose": 2550.0,
+      "change": -3.0,
+      "changePct": -0.12,
+      "splits": []
+    },
+    "4290": {
+      "available": true,
+      "yfSymbol": "4290.T",
+      "close": 639.0,
+      "date": "2026-12-30",
+      "prevClose": 646.0,
+      "change": -7.0,
+      "changePct": -1.08,
+      "splits": []
+    },
+    "4528": {
+      "available": true,
+      "yfSymbol": "4528.T",
+      "close": 2406.5,
+      "date": "2026-12-30",
+      "prevClose": 2402.5,
+      "change": 4.0,
+      "changePct": 0.17,
+      "splits": []
+    },
+    "7730": {
+      "available": true,
+      "yfSymbol": "7730.T",
+      "close": 1572.0,
+      "date": "2026-12-30",
+      "prevClose": 1571.0,
+      "change": 1.0,
+      "changePct": 0.06,
+      "splits": []
+    },
+    "4432": {
+      "available": true,
+      "yfSymbol": "4432.T",
+      "close": 3580.0,
+      "date": "2026-12-30",
+      "prevClose": 3530.0,
+      "change": 50.0,
+      "changePct": 1.42,
+      "splits": []
+    },
+    "7867": {
+      "available": true,
+      "yfSymbol": "7867.T",
+      "close": 5176.0,
+      "date": "2026-12-30",
+      "prevClose": 5068.0,
+      "change": 108.0,
+      "changePct": 2.13,
+      "splits": []
+    },
+    "8174": {
+      "available": true,
+      "yfSymbol": "8174.T",
+      "close": 952.8,
+      "date": "2026-12-30",
+      "prevClose": 947.5,
+      "change": 5.3,
+      "changePct": 0.56,
+      "splits": []
+    },
+    "3539": {
+      "available": true,
+      "yfSymbol": "3539.T",
+      "close": 1660.0,
+      "date": "2026-12-30",
+      "prevClose": 1650.0,
+      "change": 10.0,
+      "changePct": 0.61,
+      "splits": []
+    },
+    "7821": {
+      "available": true,
+      "yfSymbol": "7821.T",
+      "close": 1906.0,
+      "date": "2026-12-30",
+      "prevClose": 1931.0,
+      "change": -25.0,
+      "changePct": -1.29,
+      "splits": []
+    },
+    "4527": {
+      "available": true,
+      "yfSymbol": "4527.T",
+      "close": 2522.0,
+      "date": "2026-12-30",
+      "prevClose": 2514.0,
+      "change": 8.0,
+      "changePct": 0.32,
+      "splits": []
+    },
+    "4767": {
+      "available": true,
+      "yfSymbol": "4767.T",
+      "close": 349.0,
+      "date": "2026-12-30",
+      "prevClose": 353.0,
+      "change": -4.0,
+      "changePct": -1.13,
+      "splits": []
+    },
+    "9332": {
+      "available": true,
+      "yfSymbol": "9332.T",
+      "close": 731.0,
+      "date": "2026-12-30",
+      "prevClose": 715.0,
+      "change": 16.0,
+      "changePct": 2.24,
+      "splits": []
+    },
+    "9692": {
+      "available": true,
+      "yfSymbol": "9692.T",
+      "close": 2324.0,
+      "date": "2026-12-30",
+      "prevClose": 2292.0,
+      "change": 32.0,
+      "changePct": 1.4,
+      "splits": []
+    },
+    "5273": {
+      "available": true,
+      "yfSymbol": "5273.T",
+      "close": 2189.0,
+      "date": "2026-12-30",
+      "prevClose": 2132.0,
+      "change": 57.0,
+      "changePct": 2.67,
+      "splits": []
+    },
+    "2670": {
+      "available": true,
+      "yfSymbol": "2670.T",
+      "close": 3191.0,
+      "date": "2026-12-30",
+      "prevClose": 3172.0,
+      "change": 19.0,
+      "changePct": 0.6,
+      "splits": []
+    },
+    "6284": {
+      "available": true,
+      "yfSymbol": "6284.T",
+      "close": 8880.0,
+      "date": "2026-12-30",
+      "prevClose": 8980.0,
+      "change": -100.0,
+      "changePct": -1.11,
+      "splits": []
+    },
+    "5032": {
+      "available": true,
+      "yfSymbol": "5032.T",
+      "close": 3455.0,
+      "date": "2026-12-30",
+      "prevClose": 3465.0,
+      "change": -10.0,
+      "changePct": -0.29,
+      "splits": []
+    },
+    "4481": {
+      "available": true,
+      "yfSymbol": "4481.T",
+      "close": 3585.0,
+      "date": "2026-12-30",
+      "prevClose": 3525.0,
+      "change": 60.0,
+      "changePct": 1.7,
+      "splits": []
+    },
+    "7033": {
+      "available": true,
+      "yfSymbol": "7033.T",
+      "close": 1529.0,
+      "date": "2026-12-30",
+      "prevClose": 1520.0,
+      "change": 9.0,
+      "changePct": 0.59,
+      "splits": []
+    },
+    "7839": {
+      "available": true,
+      "yfSymbol": "7839.T",
+      "close": 2287.0,
+      "date": "2026-12-30",
+      "prevClose": 2323.0,
+      "change": -36.0,
+      "changePct": -1.55,
+      "splits": []
+    },
+    "8111": {
+      "available": true,
+      "yfSymbol": "8111.T",
+      "close": 2054.0,
+      "date": "2026-12-30",
+      "prevClose": 2035.0,
+      "change": 19.0,
+      "changePct": 0.93,
+      "splits": []
+    },
+    "2307": {
+      "available": true,
+      "yfSymbol": "2307.T",
+      "close": 1056.0,
+      "date": "2026-12-30",
+      "prevClose": 1037.0,
+      "change": 19.0,
+      "changePct": 1.83,
+      "splits": []
+    },
+    "4345": {
+      "available": true,
+      "yfSymbol": "4345.T",
+      "close": 855.0,
+      "date": "2026-12-30",
+      "prevClose": 854.0,
+      "change": 1.0,
+      "changePct": 0.12,
+      "splits": []
+    },
+    "3937": {
+      "available": true,
+      "yfSymbol": "3937.T",
+      "close": 1035.0,
+      "date": "2026-12-30",
+      "prevClose": 1039.0,
+      "change": -4.0,
+      "changePct": -0.38,
+      "splits": []
+    },
+    "6055": {
+      "available": true,
+      "yfSymbol": "6055.T",
+      "close": 1763.0,
+      "date": "2026-12-30",
+      "prevClose": 1777.0,
+      "change": -14.0,
+      "changePct": -0.79,
+      "splits": []
+    },
+    "6101": {
+      "available": true,
+      "yfSymbol": "6101.T",
+      "close": 3875.0,
+      "date": "2026-12-30",
+      "prevClose": 3925.0,
+      "change": -50.0,
+      "changePct": -1.27,
+      "splits": []
+    },
+    "3694": {
+      "available": true,
+      "yfSymbol": "3694.T",
+      "close": 448.0,
+      "date": "2026-12-30",
+      "prevClose": 453.0,
+      "change": -5.0,
+      "changePct": -1.1,
+      "splits": []
+    },
+    "6194": {
+      "available": true,
+      "yfSymbol": "6194.T",
+      "close": 913.0,
+      "date": "2026-12-30",
+      "prevClose": 904.0,
+      "change": 9.0,
+      "changePct": 1.0,
+      "splits": []
+    },
+    "4051": {
+      "available": true,
+      "yfSymbol": "4051.T",
+      "close": 6000.0,
+      "date": "2026-12-30",
+      "prevClose": 5960.0,
+      "change": 40.0,
+      "changePct": 0.67,
+      "splits": []
+    },
+    "7564": {
+      "available": true,
+      "yfSymbol": "7564.T",
+      "close": 5110.0,
+      "date": "2026-12-30",
+      "prevClose": 5130.0,
+      "change": -20.0,
+      "changePct": -0.39,
+      "splits": []
+    },
+    "6027": {
+      "available": true,
+      "yfSymbol": "6027.T",
+      "close": 4210.0,
+      "date": "2026-12-30",
+      "prevClose": 4185.0,
+      "change": 25.0,
+      "changePct": 0.6,
+      "splits": []
+    },
+    "4931": {
+      "available": true,
+      "yfSymbol": "4931.T",
+      "close": 2072.0,
+      "date": "2026-12-30",
+      "prevClose": 2079.0,
+      "change": -7.0,
+      "changePct": -0.34,
+      "splits": []
+    },
+    "7906": {
+      "available": true,
+      "yfSymbol": "7906.T",
+      "close": 2226.0,
+      "date": "2026-12-30",
+      "prevClose": 2192.0,
+      "change": 34.0,
+      "changePct": 1.55,
+      "splits": []
+    },
+    "2782": {
+      "available": true,
+      "yfSymbol": "2782.T",
+      "close": 3700.0,
+      "date": "2026-12-30",
+      "prevClose": 3695.0,
+      "change": 5.0,
+      "changePct": 0.14,
+      "splits": []
+    },
+    "5757": {
+      "available": true,
+      "yfSymbol": "5757.T",
+      "close": 4305.0,
+      "date": "2026-12-30",
+      "prevClose": 4360.0,
+      "change": -55.0,
+      "changePct": -1.26,
+      "splits": []
+    },
+    "9273": {
+      "available": true,
+      "yfSymbol": "9273.T",
+      "close": 823.0,
+      "date": "2026-12-30",
+      "prevClose": 827.0,
+      "change": -4.0,
+      "changePct": -0.48,
+      "splits": []
+    },
+    "6750": {
+      "available": true,
+      "yfSymbol": "6750.T",
+      "close": 1980.0,
+      "date": "2026-12-30",
+      "prevClose": 1972.0,
+      "change": 8.0,
+      "changePct": 0.41,
+      "splits": []
+    },
+    "6387": {
+      "available": true,
+      "yfSymbol": "6387.T",
+      "close": 7000.0,
+      "date": "2026-12-30",
+      "prevClose": 7120.0,
+      "change": -120.0,
+      "changePct": -1.69,
+      "splits": []
+    },
+    "7606": {
+      "available": true,
+      "yfSymbol": "7606.T",
+      "close": 2437.0,
+      "date": "2026-12-30",
+      "prevClose": 2423.0,
+      "change": 14.0,
+      "changePct": 0.58,
+      "splits": []
+    },
+    "4373": {
+      "available": true,
+      "yfSymbol": "4373.T",
+      "close": 1417.0,
+      "date": "2026-12-30",
+      "prevClose": 1375.0,
+      "change": 42.0,
+      "changePct": 3.05,
+      "splits": []
+    },
+    "4216": {
+      "available": true,
+      "yfSymbol": "4216.T",
+      "close": 6530.0,
+      "date": "2026-12-30",
+      "prevClose": 6560.0,
+      "change": -30.0,
+      "changePct": -0.46,
+      "splits": []
+    },
+    "9962": {
+      "available": true,
+      "yfSymbol": "9962.T",
+      "close": 3952.0,
+      "date": "2026-12-30",
+      "prevClose": 3937.0,
+      "change": 15.0,
+      "changePct": 0.38,
+      "splits": []
+    },
+    "6539": {
+      "available": true,
+      "yfSymbol": "6539.T",
+      "close": 991.0,
+      "date": "2026-12-30",
+      "prevClose": 995.0,
+      "change": -4.0,
+      "changePct": -0.4,
+      "splits": []
+    },
+    "1926": {
+      "available": true,
+      "yfSymbol": "1926.T",
+      "close": 1100.0,
+      "date": "2026-12-30",
+      "prevClose": 1110.0,
+      "change": -10.0,
+      "changePct": -0.9,
+      "splits": []
+    },
+    "3153": {
+      "available": true,
+      "yfSymbol": "3153.T",
+      "close": 2861.0,
+      "date": "2026-12-30",
+      "prevClose": 2901.0,
+      "change": -40.0,
+      "changePct": -1.38,
+      "splits": []
+    },
+    "7649": {
+      "available": true,
+      "yfSymbol": "7649.T",
+      "close": 1419.5,
+      "date": "2026-12-30",
+      "prevClose": 1426.0,
+      "change": -6.5,
+      "changePct": -0.46,
+      "splits": []
+    },
+    "3939": {
+      "available": true,
+      "yfSymbol": "3939.T",
+      "close": 509.0,
+      "date": "2026-12-30",
+      "prevClose": 499.0,
+      "change": 10.0,
+      "changePct": 2.0,
+      "splits": []
+    },
+    "3046": {
+      "available": true,
+      "yfSymbol": "3046.T",
+      "close": 7280.0,
+      "date": "2026-12-30",
+      "prevClose": 7430.0,
+      "change": -150.0,
+      "changePct": -2.02,
+      "splits": []
+    },
+    "368A": {
+      "available": true,
+      "yfSymbol": "368A.T",
+      "close": 1362.0,
+      "date": "2026-12-30",
+      "prevClose": 1372.0,
+      "change": -10.0,
+      "changePct": -0.73,
+      "splits": []
+    },
+    "212A": {
+      "available": true,
+      "yfSymbol": "212A.T",
+      "close": 3375.0,
+      "date": "2026-12-30",
+      "prevClose": 3415.0,
+      "change": -40.0,
+      "changePct": -1.17,
+      "splits": []
+    },
+    "TEL": {
+      "available": true,
+      "yfSymbol": "TEL",
+      "close": 216.72,
+      "date": "2026-12-30",
+      "prevClose": 219.37,
+      "change": -2.65,
+      "changePct": -1.21,
+      "splits": []
+    },
+    "6856": {
+      "available": true,
+      "yfSymbol": "6856.T",
+      "close": 3959.0,
+      "date": "2026-12-30",
+      "prevClose": 4038.0,
+      "change": -79.0,
+      "changePct": -1.96,
+      "splits": [
+        {
+          "date": "2026-12-29",
+          "numerator": 5.0,
+          "denominator": 1.0,
+          "ratio": "5:1"
+        }
+      ]
+    },
+    "POWL": {
+      "available": true,
+      "yfSymbol": "POWL",
+      "close": 157.2,
+      "date": "2026-12-30",
+      "prevClose": 161.62,
+      "change": -4.42,
+      "changePct": -2.73,
+      "splits": []
+    },
+    "CRUS": {
+      "available": true,
+      "yfSymbol": "CRUS",
+      "close": 105.49,
+      "date": "2026-12-30",
+      "prevClose": 107.32,
+      "change": -1.83,
+      "changePct": -1.71,
+      "splits": []
+    },
+    "6525": {
+      "available": true,
+      "yfSymbol": "6525.T",
+      "close": 4748.0,
+      "date": "2026-12-30",
+      "prevClose": 4834.0,
+      "change": -86.0,
+      "changePct": -1.78,
+      "splits": []
+    },
+    "RSG": {
+      "available": true,
+      "yfSymbol": "RSG",
+      "close": 251.16,
+      "date": "2026-12-30",
+      "prevClose": 251.84,
+      "change": -0.68,
+      "changePct": -0.27,
+      "splits": []
+    },
+    "ECL": {
+      "available": true,
+      "yfSymbol": "ECL",
+      "close": 304.19,
+      "date": "2026-12-30",
+      "prevClose": 306.71,
+      "change": -2.52,
+      "changePct": -0.82,
+      "splits": []
+    },
+    "DE": {
+      "available": true,
+      "yfSymbol": "DE",
+      "close": 627.68,
+      "date": "2026-12-30",
+      "prevClose": 636.11,
+      "change": -8.43,
+      "changePct": -1.33,
+      "splits": []
+    },
+    "CNI": {
+      "available": true,
+      "yfSymbol": "CNI",
+      "close": 123.85,
+      "date": "2026-12-30",
+      "prevClose": 124.21,
+      "change": -0.36,
+      "changePct": -0.29,
+      "splits": []
+    },
+    "IONQ": {
+      "available": true,
+      "yfSymbol": "IONQ",
+      "close": 33.92,
+      "date": "2026-12-30",
+      "prevClose": 32.05,
+      "change": 1.87,
+      "changePct": 5.83,
+      "splits": []
+    },
+    "RKLB": {
+      "available": true,
+      "yfSymbol": "RKLB",
+      "close": 53.46,
+      "date": "2026-12-30",
+      "prevClose": 53.67,
+      "change": -0.21,
+      "changePct": -0.39,
+      "splits": []
+    },
+    "ASTS": {
+      "available": true,
+      "yfSymbol": "ASTS",
+      "close": 25.19,
+      "date": "2026-12-30",
+      "prevClose": 26.47,
+      "change": -1.28,
+      "changePct": -4.84,
+      "splits": []
+    },
+    "RDW": {
+      "available": true,
+      "yfSymbol": "RDW",
+      "close": 6.07,
+      "date": "2026-12-30",
+      "prevClose": 6.14,
+      "change": -0.07,
+      "changePct": -1.14,
+      "splits": []
+    },
+    "PL": {
+      "available": true,
+      "yfSymbol": "PL",
+      "close": 11.64,
+      "date": "2026-12-30",
+      "prevClose": 11.9,
+      "change": -0.26,
+      "changePct": -2.18,
+      "splits": []
+    },
+    "NTLA": {
+      "available": true,
+      "yfSymbol": "NTLA",
+      "close": 9.47,
+      "date": "2026-12-30",
+      "prevClose": 9.66,
+      "change": -0.19,
+      "changePct": -1.97,
+      "splits": []
+    },
+    "OKLO": {
+      "available": true,
+      "yfSymbol": "OKLO",
+      "close": 19.45,
+      "date": "2026-12-30",
+      "prevClose": 20.23,
+      "change": -0.78,
+      "changePct": -3.86,
+      "splits": []
+    },
+    "KTOS": {
+      "available": true,
+      "yfSymbol": "KTOS",
+      "close": 32.31,
+      "date": "2026-12-30",
+      "prevClose": 32.15,
+      "change": 0.16,
+      "changePct": 0.5,
+      "splits": []
+    },
+    "CABA": {
+      "available": true,
+      "yfSymbol": "CABA",
+      "close": 0.39,
+      "date": "2026-12-30",
+      "prevClose": 0.398,
+      "change": -0.008,
+      "changePct": -2.01,
+      "splits": []
+    },
+    "WVE": {
+      "available": true,
+      "yfSymbol": "WVE",
+      "close": 2.68,
+      "date": "2026-12-30",
+      "prevClose": 2.69,
+      "change": -0.01,
+      "changePct": -0.37,
+      "splits": []
+    },
+    "TSLA": {
+      "available": true,
+      "yfSymbol": "TSLA",
+      "close": 387.54,
+      "date": "2026-12-30",
+      "prevClose": 384.24,
+      "change": 3.3,
+      "changePct": 0.86,
+      "splits": []
+    },
+    "SPCX": {
+      "available": true,
+      "yfSymbol": "SPCX",
+      "close": 151.0,
+      "date": "2026-12-30",
+      "prevClose": 154.5,
+      "change": -3.5,
+      "changePct": -2.27,
+      "splits": []
+    },
+    "TEM": {
+      "available": true,
+      "yfSymbol": "TEM",
+      "close": 64.75,
+      "date": "2026-12-30",
+      "prevClose": 64.84,
+      "change": -0.09,
+      "changePct": -0.14,
+      "splits": []
+    },
+    "CRCL": {
+      "available": true,
+      "yfSymbol": "CRCL",
+      "close": 43.38,
+      "date": "2026-12-30",
+      "prevClose": 45.03,
+      "change": -1.65,
+      "changePct": -3.66,
+      "splits": []
+    },
+    "CRSP": {
+      "available": true,
+      "yfSymbol": "CRSP",
+      "close": 39.2,
+      "date": "2026-12-30",
+      "prevClose": 39.86,
+      "change": -0.66,
+      "changePct": -1.66,
+      "splits": []
+    },
+    "PLTR": {
+      "available": true,
+      "yfSymbol": "PLTR",
+      "close": 212.92,
+      "date": "2026-12-30",
+      "prevClose": 208.53,
+      "change": 4.39,
+      "changePct": 2.11,
+      "splits": []
+    },
+    "TWST": {
+      "available": true,
+      "yfSymbol": "TWST",
+      "close": 120.2,
+      "date": "2026-12-30",
+      "prevClose": 123.05,
+      "change": -2.85,
+      "changePct": -2.32,
+      "splits": []
+    },
+    "COIN": {
+      "available": true,
+      "yfSymbol": "COIN",
+      "close": 93.3,
+      "date": "2026-12-30",
+      "prevClose": 96.4,
+      "change": -3.1,
+      "changePct": -3.22,
+      "splits": []
+    },
+    "AMD": {
+      "available": true,
+      "yfSymbol": "AMD",
+      "close": 473.05,
+      "date": "2026-12-30",
+      "prevClose": 476.95,
+      "change": -3.9,
+      "changePct": -0.82,
+      "splits": []
+    },
+    "TXG": {
+      "available": true,
+      "yfSymbol": "TXG",
+      "close": 71.94,
+      "date": "2026-12-30",
+      "prevClose": 72.69,
+      "change": -0.75,
+      "changePct": -1.03,
+      "splits": []
+    },
+    "XYZ": {
+      "available": true,
+      "yfSymbol": "XYZ",
+      "close": 72.49,
+      "date": "2026-12-30",
+      "prevClose": 72.64,
+      "change": -0.15,
+      "changePct": -0.21,
+      "splits": []
+    },
+    "HOOD": {
+      "available": true,
+      "yfSymbol": "HOOD",
+      "close": 70.28,
+      "date": "2026-12-30",
+      "prevClose": 72.07,
+      "change": -1.79,
+      "changePct": -2.48,
+      "splits": []
+    },
+    "BEAM": {
+      "available": true,
+      "yfSymbol": "BEAM",
+      "close": 26.45,
+      "date": "2026-12-30",
+      "prevClose": 27.03,
+      "change": -0.58,
+      "changePct": -2.15,
+      "splits": []
+    },
+    "CRWV": {
+      "available": true,
+      "yfSymbol": "CRWV",
+      "close": 53.82,
+      "date": "2026-12-30",
+      "prevClose": 56.46,
+      "change": -2.64,
+      "changePct": -4.68,
+      "splits": []
+    },
+    "GOOG": {
+      "available": true,
+      "yfSymbol": "GOOG",
+      "close": 278.39,
+      "date": "2026-12-30",
+      "prevClose": 281.75,
+      "change": -3.36,
+      "changePct": -1.19,
+      "splits": []
+    },
+    "CBRS": {
+      "available": true,
+      "yfSymbol": "CBRS",
+      "close": 114.18,
+      "date": "2026-12-30",
+      "prevClose": 118.96,
+      "change": -4.78,
+      "changePct": -4.02,
+      "splits": []
+    },
+    "NTRA": {
+      "available": true,
+      "yfSymbol": "NTRA",
+      "close": 310.28,
+      "date": "2026-12-30",
+      "prevClose": 308.36,
+      "change": 1.92,
+      "changePct": 0.62,
+      "splits": []
+    },
+    "NET": {
+      "available": true,
+      "yfSymbol": "NET",
+      "close": 417.01,
+      "date": "2026-12-30",
+      "prevClose": 397.54,
+      "change": 19.47,
+      "changePct": 4.9,
+      "splits": []
+    },
+    "BLSH": {
+      "available": true,
+      "yfSymbol": "BLSH",
+      "close": 23.09,
+      "date": "2026-12-30",
+      "prevClose": 23.97,
+      "change": -0.88,
+      "changePct": -3.67,
+      "splits": []
+    },
+    "VCYT": {
+      "available": true,
+      "yfSymbol": "VCYT",
+      "close": 33.29,
+      "date": "2026-12-30",
+      "prevClose": 33.53,
+      "change": -0.24,
+      "changePct": -0.72,
+      "splits": []
+    },
+    "ABSI": {
+      "available": true,
+      "yfSymbol": "ABSI",
+      "close": 7.69,
+      "date": "2026-12-30",
+      "prevClose": 7.9,
+      "change": -0.21,
+      "changePct": -2.66,
+      "splits": []
+    },
+    "SDGR": {
+      "available": true,
+      "yfSymbol": "SDGR",
+      "close": 24.37,
+      "date": "2026-12-30",
+      "prevClose": 24.96,
+      "change": -0.59,
+      "changePct": -2.36,
+      "splits": []
+    },
+    "CDNA": {
+      "available": true,
+      "yfSymbol": "CDNA",
+      "close": 81.195,
+      "date": "2026-12-30",
+      "prevClose": 82.92,
+      "change": -1.725,
+      "changePct": -2.08,
+      "splits": []
+    },
+    "SOFI": {
+      "available": true,
+      "yfSymbol": "SOFI",
+      "close": 12.7,
+      "date": "2026-12-30",
+      "prevClose": 12.78,
+      "change": -0.08,
+      "changePct": -0.63,
+      "splits": []
+    },
+    "TRMB": {
+      "available": true,
+      "yfSymbol": "TRMB",
+      "close": 57.08,
+      "date": "2026-12-30",
+      "prevClose": 57.79,
+      "change": -0.71,
+      "changePct": -1.23,
+      "splits": []
+    },
+    "LUNR": {
+      "available": true,
+      "yfSymbol": "LUNR",
+      "close": 9.17,
+      "date": "2026-12-30",
+      "prevClose": 9.32,
+      "change": -0.15,
+      "changePct": -1.61,
+      "splits": []
+    },
+    "JOBY": {
+      "available": true,
+      "yfSymbol": "JOBY",
+      "close": 3.31,
+      "date": "2026-12-30",
+      "prevClose": 3.41,
+      "change": -0.1,
+      "changePct": -2.93,
+      "splits": []
+    },
+    "CRWD": {
+      "available": true,
+      "yfSymbol": "CRWD",
+      "close": 272.1,
+      "date": "2026-12-30",
+      "prevClose": 263.13,
+      "change": 8.97,
+      "changePct": 3.41,
+      "splits": []
+    },
+    "NRIX": {
+      "available": true,
+      "yfSymbol": "NRIX",
+      "close": 15.27,
+      "date": "2026-12-30",
+      "prevClose": 15.45,
+      "change": -0.18,
+      "changePct": -1.17,
+      "splits": []
+    },
+    "ALMR": {
+      "available": true,
+      "yfSymbol": "ALMR",
+      "close": 34.41,
+      "date": "2026-12-30",
+      "prevClose": 34.8,
+      "change": -0.39,
+      "changePct": -1.12,
+      "splits": []
+    },
+    "ABNB": {
+      "available": true,
+      "yfSymbol": "ABNB",
+      "close": 181.71,
+      "date": "2026-12-30",
+      "prevClose": 182.12,
+      "change": -0.41,
+      "changePct": -0.23,
+      "splits": []
+    },
+    "BFLY": {
+      "available": true,
+      "yfSymbol": "BFLY",
+      "close": 4.83,
+      "date": "2026-12-30",
+      "prevClose": 5.11,
+      "change": -0.28,
+      "changePct": -5.48,
+      "splits": []
+    },
+    "TOST": {
+      "available": true,
+      "yfSymbol": "TOST",
+      "close": 33.72,
+      "date": "2026-12-30",
+      "prevClose": 33.68,
+      "change": 0.04,
+      "changePct": 0.12,
+      "splits": []
+    },
+    "SYM": {
+      "available": true,
+      "yfSymbol": "SYM",
+      "close": 32.13,
+      "date": "2026-12-30",
+      "prevClose": 32.71,
+      "change": -0.58,
+      "changePct": -1.77,
+      "splits": []
+    },
+    "AUR": {
+      "available": true,
+      "yfSymbol": "AUR",
+      "close": 3.305,
+      "date": "2026-12-30",
+      "prevClose": 3.46,
+      "change": -0.155,
+      "changePct": -4.48,
+      "splits": []
+    },
+    "NU": {
+      "available": true,
+      "yfSymbol": "NU",
+      "close": 12.81,
+      "date": "2026-12-30",
+      "prevClose": 13.02,
+      "change": -0.21,
+      "changePct": -1.61,
+      "splits": []
+    },
+    "XE": {
+      "available": true,
+      "yfSymbol": "XE",
+      "close": 10.44,
+      "date": "2026-12-30",
+      "prevClose": 10.88,
+      "change": -0.44,
+      "changePct": -4.04,
+      "splits": []
+    },
+    "PACB": {
+      "available": true,
+      "yfSymbol": "PACB",
+      "close": 1.67,
+      "date": "2026-12-30",
+      "prevClose": 1.69,
+      "change": -0.02,
+      "changePct": -1.18,
+      "splits": []
+    },
+    "CERS": {
+      "available": true,
+      "yfSymbol": "CERS",
+      "close": 2.4,
+      "date": "2026-12-30",
+      "prevClose": 2.43,
+      "change": -0.03,
+      "changePct": -1.23,
+      "splits": []
+    },
+    "GENI": {
+      "available": true,
+      "yfSymbol": "GENI",
+      "close": 6.58,
+      "date": "2026-12-30",
+      "prevClose": 6.57,
+      "change": 0.01,
+      "changePct": 0.15,
+      "splits": []
+    },
+    "MASS": {
+      "available": true,
+      "yfSymbol": "MASS",
+      "close": 9.6,
+      "date": "2026-12-30",
+      "prevClose": 9.69,
+      "change": -0.09,
+      "changePct": -0.93,
+      "splits": []
+    },
+    "FRNM": {
+      "available": true,
+      "yfSymbol": "FRNM",
+      "close": 10.87,
+      "date": "2026-12-30",
+      "prevClose": 10.25,
+      "change": 0.62,
+      "changePct": 6.05,
+      "splits": []
+    },
+    "SECZ": {
+      "available": true,
+      "yfSymbol": "SECZ",
+      "close": 5.07,
+      "date": "2026-12-30",
+      "prevClose": 5.28,
+      "change": -0.21,
+      "changePct": -3.98,
+      "splits": []
+    },
+    "KSPI": {
+      "available": true,
+      "yfSymbol": "KSPI",
+      "close": 87.89,
+      "date": "2026-12-30",
+      "prevClose": 88.88,
+      "change": -0.99,
+      "changePct": -1.11,
+      "splits": []
+    },
+    "PAYP": {
+      "available": true,
+      "yfSymbol": "PAYP",
+      "close": 14.33,
+      "date": "2026-12-30",
+      "prevClose": 14.25,
+      "change": 0.08,
+      "changePct": 0.56,
+      "splits": []
+    },
+    "CNTN": {
+      "available": true,
+      "yfSymbol": "CNTN",
+      "close": 1.35,
+      "date": "2026-12-30",
+      "prevClose": 1.26,
+      "change": 0.09,
+      "changePct": 7.14,
+      "splits": []
+    },
+    "HONA": {
+      "available": true,
+      "yfSymbol": "HONA",
+      "close": 170.19,
+      "date": "2026-12-30",
+      "prevClose": 172.93,
+      "change": -2.74,
+      "changePct": -1.58,
+      "splits": []
+    },
+    "2618": {
+      "available": true,
+      "yfSymbol": "2618.HK",
+      "close": 9.555,
+      "date": "2026-12-30",
+      "prevClose": 9.58,
+      "change": -0.025,
+      "changePct": -0.26,
+      "splits": []
+    },
+    "SHOP": {
+      "available": true,
+      "yfSymbol": "SHOP",
+      "close": 176.06,
+      "date": "2026-12-30",
+      "prevClose": 177.28,
+      "change": -1.22,
+      "changePct": -0.69,
+      "splits": []
+    },
+    "ILMN": {
+      "available": true,
+      "yfSymbol": "ILMN",
+      "close": 233.26,
+      "date": "2026-12-30",
+      "prevClose": 234.54,
+      "change": -1.28,
+      "changePct": -0.55,
+      "splits": []
+    },
+    "ACHR": {
+      "available": true,
+      "yfSymbol": "ACHR",
+      "close": 2.73,
+      "date": "2026-12-30",
+      "prevClose": 2.86,
+      "change": -0.13,
+      "changePct": -4.55,
+      "splits": []
+    },
+    "RXRX": {
+      "available": true,
+      "yfSymbol": "RXRX",
+      "close": 2.93,
+      "date": "2026-12-30",
+      "prevClose": 3.03,
+      "change": -0.1,
+      "changePct": -3.3,
+      "splits": []
+    },
+    "BMNR": {
+      "available": true,
+      "yfSymbol": "BMNR",
+      "close": 12.55,
+      "date": "2026-12-30",
+      "prevClose": 12.75,
+      "change": -0.2,
+      "changePct": -1.57,
+      "splits": []
+    },
+    "BWXT": {
+      "available": true,
+      "yfSymbol": "BWXT",
+      "close": 136.92,
+      "date": "2026-12-30",
+      "prevClose": 139.17,
+      "change": -2.25,
+      "changePct": -1.62,
+      "splits": []
+    },
+    "LHX": {
+      "available": true,
+      "yfSymbol": "LHX",
+      "close": 275.91,
+      "date": "2026-12-30",
+      "prevClose": 273.84,
+      "change": 2.07,
+      "changePct": 0.76,
+      "splits": []
+    },
+    "GH": {
+      "available": true,
+      "yfSymbol": "GH",
+      "close": 173.77,
+      "date": "2026-12-30",
+      "prevClose": 173.55,
+      "change": 0.22,
+      "changePct": 0.13,
+      "splits": []
+    },
+    "WGS": {
+      "available": true,
+      "yfSymbol": "WGS",
+      "close": 49.31,
+      "date": "2026-12-30",
+      "prevClose": 50.9,
+      "change": -1.59,
+      "changePct": -3.12,
+      "splits": []
+    },
+    "TER": {
+      "available": true,
+      "yfSymbol": "TER",
+      "close": 217.18,
+      "date": "2026-12-30",
+      "prevClose": 220.31,
+      "change": -3.13,
+      "changePct": -1.42,
+      "splits": []
+    },
+    "DASH": {
+      "available": true,
+      "yfSymbol": "DASH",
+      "close": 172.37,
+      "date": "2026-12-30",
+      "prevClose": 174.42,
+      "change": -2.05,
+      "changePct": -1.18,
+      "splits": []
+    },
+    "ADPT": {
+      "available": true,
+      "yfSymbol": "ADPT",
+      "close": 31.48,
+      "date": "2026-12-30",
+      "prevClose": 31.51,
+      "change": -0.03,
+      "changePct": -0.1,
+      "splits": []
+    },
+    "RBLX": {
+      "available": true,
+      "yfSymbol": "RBLX",
+      "close": 79.05,
+      "date": "2026-12-30",
+      "prevClose": 78.98,
+      "change": 0.07,
+      "changePct": 0.09,
+      "splits": []
+    },
+    "MELI": {
+      "available": true,
+      "yfSymbol": "MELI",
+      "close": 1465.02,
+      "date": "2026-12-30",
+      "prevClose": 1493.68,
+      "change": -28.66,
+      "changePct": -1.92,
+      "splits": []
+    },
+    "PRME": {
+      "available": true,
+      "yfSymbol": "PRME",
+      "close": 4.07,
+      "date": "2026-12-30",
+      "prevClose": 4.24,
+      "change": -0.17,
+      "changePct": -4.01,
+      "splits": []
+    },
+    "RBRK": {
+      "available": true,
+      "yfSymbol": "RBRK",
+      "close": 164.62,
+      "date": "2026-12-30",
+      "prevClose": 149.42,
+      "change": 15.2,
+      "changePct": 10.17,
+      "splits": []
+    },
+    "SPOT": {
+      "available": true,
+      "yfSymbol": "SPOT",
+      "close": 622.88,
+      "date": "2026-12-30",
+      "prevClose": 624.92,
+      "change": -2.04,
+      "changePct": -0.33,
+      "splits": []
+    },
+    "DDOG": {
+      "available": true,
+      "yfSymbol": "DDOG",
+      "close": 202.44,
+      "date": "2026-12-30",
+      "prevClose": 195.04,
+      "change": 7.4,
+      "changePct": 3.79,
+      "splits": []
+    },
+    "ARCT": {
+      "available": true,
+      "yfSymbol": "ARCT",
+      "close": 7.76,
+      "date": "2026-12-30",
+      "prevClose": 8.1,
+      "change": -0.34,
+      "changePct": -4.2,
+      "splits": []
+    },
+    "ESLT": {
+      "available": true,
+      "yfSymbol": "ESLT",
+      "close": 852.13,
+      "date": "2026-12-30",
+      "prevClose": 840.85,
+      "change": 11.28,
+      "changePct": 1.34,
+      "splits": []
+    },
+    "SNPS": {
+      "available": true,
+      "yfSymbol": "SNPS",
+      "close": 411.41,
+      "date": "2026-12-30",
+      "prevClose": 419.66,
+      "change": -8.25,
+      "changePct": -1.97,
+      "splits": []
+    },
+    "SCTX": {
+      "available": true,
+      "yfSymbol": "SCTX",
+      "close": 11.81,
+      "date": "2026-12-30",
+      "prevClose": 12.24,
+      "change": -0.43,
+      "changePct": -3.51,
+      "splits": []
+    },
+    "IAM": {
+      "available": true,
+      "yfSymbol": "IAM",
+      "close": 18.36,
+      "date": "2026-12-30",
+      "prevClose": 20.94,
+      "change": -2.58,
+      "changePct": -12.32,
+      "splits": []
+    },
+    "IONS": {
+      "available": true,
+      "yfSymbol": "IONS",
+      "close": 26.27,
+      "date": "2026-12-30",
+      "prevClose": 26.69,
+      "change": -0.42,
+      "changePct": -1.57,
+      "splits": []
+    },
+    "CCJ": {
+      "available": true,
+      "yfSymbol": "CCJ",
+      "close": 65.48,
+      "date": "2026-12-30",
+      "prevClose": 66.29,
+      "change": -0.81,
+      "changePct": -1.22,
+      "splits": []
+    },
+    "GENB": {
+      "available": true,
+      "yfSymbol": "GENB",
+      "close": 11.12,
+      "date": "2026-12-30",
+      "prevClose": 12.25,
+      "change": -1.13,
+      "changePct": -9.22,
+      "splits": []
+    },
+    "P": {
+      "available": true,
+      "yfSymbol": "P",
+      "close": 139.17,
+      "date": "2026-12-30",
+      "prevClose": 135.64,
+      "change": 3.53,
+      "changePct": 2.6,
+      "splits": []
+    },
+    "WRD": {
+      "available": true,
+      "yfSymbol": "WRD",
+      "close": 2.88,
+      "date": "2026-12-30",
+      "prevClose": 3.07,
+      "change": -0.19,
+      "changePct": -6.19,
+      "splits": []
+    },
+    "KYMR": {
+      "available": true,
+      "yfSymbol": "KYMR",
+      "close": 151.94,
+      "date": "2026-12-30",
+      "prevClose": 150.555,
+      "change": 1.385,
+      "changePct": 0.92,
+      "splits": []
+    },
+    "BIDU": {
+      "available": true,
+      "yfSymbol": "BIDU",
+      "close": 58.55,
+      "date": "2026-12-30",
+      "prevClose": 59.39,
+      "change": -0.84,
+      "changePct": -1.41,
+      "splits": []
+    },
+    "FIG": {
+      "available": true,
+      "yfSymbol": "FIG",
+      "close": 13.89,
+      "date": "2026-12-30",
+      "prevClose": 14.11,
+      "change": -0.22,
+      "changePct": -1.56,
+      "splits": []
+    },
+    "PONY": {
+      "available": true,
+      "yfSymbol": "PONY",
+      "close": 2.68,
+      "date": "2026-12-30",
+      "prevClose": 2.79,
+      "change": -0.11,
+      "changePct": -3.94,
+      "splits": []
+    },
+    "ADYEN": {
+      "available": true,
+      "yfSymbol": "ADYEN.AS",
+      "close": 848.6,
+      "date": "2026-12-31",
+      "prevClose": 846.0,
+      "change": 2.6,
+      "changePct": 0.31,
+      "splits": []
+    },
+    "FUTU": {
+      "available": true,
+      "yfSymbol": "FUTU",
+      "close": 86.61,
+      "date": "2026-12-30",
+      "prevClose": 88.05,
+      "change": -1.44,
+      "changePct": -1.64,
+      "splits": []
+    },
+    "QSI": {
+      "available": true,
+      "yfSymbol": "QSI",
+      "close": 1.01,
+      "date": "2026-12-30",
+      "prevClose": 1.08,
+      "change": -0.07,
+      "changePct": -6.48,
+      "splits": []
+    },
+    "KDK": {
+      "available": true,
+      "yfSymbol": "KDK",
+      "close": 1.29,
+      "date": "2026-12-30",
+      "prevClose": 1.4,
+      "change": -0.11,
+      "changePct": -7.86,
+      "splits": []
+    },
+    "GRMN": {
+      "available": true,
+      "yfSymbol": "GRMN",
+      "close": 287.82,
+      "date": "2026-12-30",
+      "prevClose": 285.73,
+      "change": 2.09,
+      "changePct": 0.73,
+      "splits": []
+    },
+    "TDY": {
+      "available": true,
+      "yfSymbol": "TDY",
+      "close": 663.58,
+      "date": "2026-12-30",
+      "prevClose": 666.83,
+      "change": -3.25,
+      "changePct": -0.49,
+      "splits": []
+    },
+    "ETOR": {
+      "available": true,
+      "yfSymbol": "ETOR",
+      "close": 17.48,
+      "date": "2026-12-30",
+      "prevClose": 17.83,
+      "change": -0.35,
+      "changePct": -1.96,
+      "splits": []
+    },
+    "CMPS": {
+      "available": true,
+      "yfSymbol": "CMPS",
+      "close": 11.12,
+      "date": "2026-12-30",
+      "prevClose": 11.2,
+      "change": -0.08,
+      "changePct": -0.71,
+      "splits": []
+    },
+    "KMTUY": {
+      "available": true,
+      "yfSymbol": "KMTUY",
+      "close": 38.36,
+      "date": "2026-12-30",
+      "prevClose": 38.2,
+      "change": 0.16,
+      "changePct": 0.42,
+      "splits": []
+    },
+    "GTLB": {
+      "available": true,
+      "yfSymbol": "GTLB",
+      "close": 54.32,
+      "date": "2026-12-30",
+      "prevClose": 53.18,
+      "change": 1.14,
+      "changePct": 2.14,
+      "splits": []
+    },
+    "SNOW": {
+      "available": true,
+      "yfSymbol": "SNOW",
+      "close": 306.89,
+      "date": "2026-12-30",
+      "prevClose": 303.62,
+      "change": 3.27,
+      "changePct": 1.08,
+      "splits": []
+    },
+    "SE": {
+      "available": true,
+      "yfSymbol": "SE",
+      "close": 72.49,
+      "date": "2026-12-30",
+      "prevClose": 74.02,
+      "change": -1.53,
+      "changePct": -2.07,
+      "splits": []
+    },
+    "KLAR": {
+      "available": true,
+      "yfSymbol": "KLAR",
+      "close": 14.37,
+      "date": "2026-12-30",
+      "prevClose": 14.59,
+      "change": -0.22,
+      "changePct": -1.51,
+      "splits": []
+    },
+    "BYDDY": {
+      "available": true,
+      "yfSymbol": "BYDDY",
+      "close": 7.28,
+      "date": "2026-12-29",
+      "prevClose": 7.0,
+      "change": 0.28,
+      "changePct": 4.0,
+      "splits": []
+    },
+    "6301": {
+      "available": true,
+      "yfSymbol": "6301.T",
+      "close": 6270.0,
+      "date": "2026-12-30",
+      "prevClose": 6199.0,
+      "change": 71.0,
+      "changePct": 1.15,
+      "splits": []
+    },
+    "AIR": {
+      "available": true,
+      "yfSymbol": "AIR.PA",
+      "close": 209.45,
+      "date": "2026-12-31",
+      "prevClose": 209.55,
+      "change": -0.1,
+      "changePct": -0.05,
+      "splits": []
+    },
+    "HO": {
+      "available": true,
+      "yfSymbol": "HO.PA",
+      "close": 288.7,
+      "date": "2026-12-31",
+      "prevClose": 288.1,
+      "change": 0.6,
+      "changePct": 0.21,
+      "splits": []
+    },
+    "ANT": {
+      "available": true,
+      "yfSymbol": "ANT",
+      "close": 153.37,
+      "date": "2026-12-30",
+      "prevClose": 150.34,
+      "change": 3.03,
+      "changePct": 2.02,
+      "splits": []
+    },
+    "690A": {
+      "available": true,
+      "yfSymbol": "690A.T",
+      "close": 192.1,
+      "date": "2026-12-30",
+      "prevClose": 190.1,
+      "change": 2.0,
+      "changePct": 1.05,
+      "splits": []
+    },
+    "691A": {
+      "available": true,
+      "yfSymbol": "691A.T",
+      "close": 190.8,
+      "date": "2026-12-30",
+      "prevClose": 191.8,
+      "change": -1.0,
+      "changePct": -0.52,
+      "splits": []
+    },
+    "692A": {
+      "available": true,
+      "yfSymbol": "692A.T",
+      "close": 202.7,
+      "date": "2026-12-30",
+      "prevClose": 204.0,
+      "change": -1.3,
+      "changePct": -0.64,
+      "splits": []
+    },
+    "696A": {
+      "available": true,
+      "yfSymbol": "696A.T",
+      "close": 218.8,
+      "date": "2026-12-30",
+      "prevClose": 218.5,
+      "change": 0.3,
+      "changePct": 0.14,
+      "splits": []
+    },
+    "697A": {
+      "available": true,
+      "yfSymbol": "697A.T",
+      "close": 207.6,
+      "date": "2026-12-30",
+      "prevClose": 205.2,
+      "change": 2.4,
+      "changePct": 1.17,
+      "splits": []
+    },
+    "701A": {
+      "available": true,
+      "yfSymbol": "701A.T",
+      "close": 191.7,
+      "date": "2026-12-30",
+      "prevClose": 192.3,
+      "change": -0.6,
+      "changePct": -0.31,
+      "splits": []
+    },
+    "702A": {
+      "available": true,
+      "yfSymbol": "702A.T",
+      "close": 195.4,
+      "date": "2026-12-30",
+      "prevClose": 195.4,
+      "change": 0.0,
+      "changePct": 0.0,
+      "splits": []
+    },
+    "703A": {
+      "available": true,
+      "yfSymbol": "703A.T",
+      "close": 201.6,
+      "date": "2026-12-30",
+      "prevClose": 199.0,
+      "change": 2.6,
+      "changePct": 1.31,
+      "splits": []
+    },
+    "704A": {
+      "available": true,
+      "yfSymbol": "704A.T",
+      "close": 219.0,
+      "date": "2026-12-30",
+      "prevClose": 220.1,
+      "change": -1.1,
+      "changePct": -0.5,
+      "splits": []
+    },
+    "709A": {
+      "available": true,
+      "yfSymbol": "709A.T",
+      "close": 204.0,
+      "date": "2026-12-30",
+      "prevClose": 202.4,
+      "change": 1.6,
+      "changePct": 0.79,
+      "splits": []
+    },
+    "693A": {
+      "available": true,
+      "yfSymbol": "693A.T",
+      "close": 219.1,
+      "date": "2026-12-30",
+      "prevClose": 215.2,
+      "change": 3.9,
+      "changePct": 1.81,
+      "splits": []
+    },
+    "694A": {
+      "available": true,
+      "yfSymbol": "694A.T",
+      "close": 214.1,
+      "date": "2026-12-30",
+      "prevClose": 211.0,
+      "change": 3.1,
+      "changePct": 1.47,
+      "splits": []
+    },
+    "695A": {
+      "available": true,
+      "yfSymbol": "695A.T",
+      "close": 210.4,
+      "date": "2026-12-30",
+      "prevClose": 209.1,
+      "change": 1.3,
+      "changePct": 0.62,
+      "splits": []
+    },
+    "698A": {
+      "available": true,
+      "yfSymbol": "698A.T",
+      "close": 210.187,
+      "date": "2026-12-30",
+      "prevClose": 207.328,
+      "change": 2.859,
+      "changePct": 1.38,
+      "splits": []
+    },
+    "699A": {
+      "available": true,
+      "yfSymbol": "699A.T",
+      "close": 205.3,
+      "date": "2026-12-30",
+      "prevClose": 204.5,
+      "change": 0.8,
+      "changePct": 0.39,
+      "splits": []
+    },
+    "700A": {
+      "available": true,
+      "yfSymbol": "700A.T",
+      "close": 217.451,
+      "date": "2026-12-30",
+      "prevClose": 215.132,
+      "change": 2.319,
+      "changePct": 1.08,
+      "splits": []
+    },
+    "705A": {
+      "available": true,
+      "yfSymbol": "705A.T",
+      "close": 201.1,
+      "date": "2026-12-30",
+      "prevClose": 203.0,
+      "change": -1.9,
+      "changePct": -0.94,
+      "splits": []
+    },
+    "706A": {
+      "available": true,
+      "yfSymbol": "706A.T",
+      "close": 202.7,
+      "date": "2026-12-30",
+      "prevClose": 203.0,
+      "change": -0.3,
+      "changePct": -0.15,
+      "splits": []
+    },
+    "707A": {
+      "available": true,
+      "yfSymbol": "707A.T",
+      "close": 200.4,
+      "date": "2026-12-30",
+      "prevClose": 198.9,
+      "change": 1.5,
+      "changePct": 0.75,
+      "splits": []
+    },
+    "708A": {
+      "available": true,
+      "yfSymbol": "708A.T",
+      "close": 210.1,
+      "date": "2026-12-30",
+      "prevClose": 208.3,
+      "change": 1.8,
+      "changePct": 0.86,
+      "splits": []
+    }
+  },
+  "extraPrices": {
+    "1928": {
+      "available": true,
+      "yfSymbol": "1928.T",
+      "close": 3352.0,
+      "date": "2026-12-30",
+      "prevClose": 3332.0,
+      "changePct": 0.6
+    },
+    "8591": {
+      "available": true,
+      "yfSymbol": "8591.T",
+      "close": 5528.0,
+      "date": "2026-12-30",
+      "prevClose": 5475.0,
+      "changePct": 0.97
+    },
+    "8316": {
+      "available": true,
+      "yfSymbol": "8316.T",
+      "close": 2999.0,
+      "date": "2026-12-30",
+      "prevClose": 2998.5,
+      "changePct": 0.02
+    },
+    "9433": {
+      "available": true,
+      "yfSymbol": "9433.T",
+      "close": 2940.0,
+      "date": "2026-12-30",
+      "prevClose": 2888.5,
+      "changePct": 1.78
+    },
+    "7525": {
+      "available": true,
+      "yfSymbol": "7525.T",
+      "close": 3770.0,
+      "date": "2026-12-30",
+      "prevClose": 3770.0,
+      "changePct": 0.0
+    }
+  }
+}
