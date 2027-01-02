@@ -1,10 +1,10 @@
 {
-  "versionDate": "2026-12-30",
+  "versionDate": "2027-01-02",
   "edition": "買いライン報告＋回復力ランキング統合版",
-  "totalRows": 337,
+  "totalRows": 338,
   "bucketCounts": {
     "買い候補": 3,
-    "監視": 206,
+    "監視": 207,
     "テーマ・投機枠": 10,
     "ARK枠": 98,
     "セクターETF枠": 20
@@ -1899,6 +1899,24 @@
     {
       "id": 79,
       "bucket": "監視",
+      "name": "日立製作所",
+      "ticker": "6501",
+      "yfSymbol": "6501.T",
+      "market": "JP",
+      "currency": "¥",
+      "line": 4300.0,
+      "lineRaw": "¥4,300",
+      "score": 82,
+      "category": "価格待ち",
+      "policy": "追い風",
+      "resilience": 8,
+      "tier": 2,
+      "outsideYardstick": false,
+      "watchOnlyNoLine": false
+    },
+    {
+      "id": 80,
+      "bucket": "監視",
       "name": "富士電機",
       "ticker": "6504",
       "yfSymbol": "6504.T",
@@ -1915,7 +1933,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 80,
+      "id": 81,
       "bucket": "監視",
       "name": "PR TIMES",
       "ticker": "3922",
@@ -1933,7 +1951,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 81,
+      "id": 82,
       "bucket": "監視",
       "name": "システムリサーチ",
       "ticker": "3771",
@@ -1951,7 +1969,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 82,
+      "id": 83,
       "bucket": "監視",
       "name": "コシダカホールディングス",
       "ticker": "2157",
@@ -1969,7 +1987,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 83,
+      "id": 84,
       "bucket": "監視",
       "name": "大塚商会",
       "ticker": "4768",
@@ -1987,7 +2005,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 84,
+      "id": 85,
       "bucket": "監視",
       "name": "IDホールディングス",
       "ticker": "4709",
@@ -2005,7 +2023,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 85,
+      "id": 86,
       "bucket": "監視",
       "name": "Bank of America",
       "ticker": "BAC",
@@ -2023,7 +2041,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 86,
+      "id": 87,
       "bucket": "監視",
       "name": "PNC Financial",
       "ticker": "PNC",
@@ -2041,7 +2059,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 87,
+      "id": 88,
       "bucket": "監視",
       "name": "Rockwell Automation",
       "ticker": "ROK",
@@ -2059,7 +2077,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 88,
+      "id": 89,
       "bucket": "監視",
       "name": "EMCOR Group",
       "ticker": "EME",
@@ -2077,7 +2095,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 89,
+      "id": 90,
       "bucket": "監視",
       "name": "デジタル・インフォメーション・テクノロジー",
       "ticker": "3916",
@@ -2095,7 +2113,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 90,
+      "id": 91,
       "bucket": "監視",
       "name": "シグマクシス・ホールディングス",
       "ticker": "6088",
@@ -2113,7 +2131,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 91,
+      "id": 92,
       "bucket": "監視",
       "name": "ビジョナル",
       "ticker": "4194",
@@ -2131,7 +2149,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 92,
+      "id": 93,
       "bucket": "監視",
       "name": "フィックスターズ",
       "ticker": "3687",
@@ -2149,7 +2167,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 93,
+      "id": 94,
       "bucket": "監視",
       "name": "コムチュア",
       "ticker": "3844",
@@ -2167,7 +2185,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 94,
+      "id": 95,
       "bucket": "監視",
       "name": "日本マクドナルドホールディングス",
       "ticker": "2702",
@@ -2185,7 +2203,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 95,
+      "id": 96,
       "bucket": "監視",
       "name": "M&T Bank",
       "ticker": "MTB",
@@ -2203,7 +2221,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 96,
+      "id": 97,
       "bucket": "監視",
       "name": "信越化学工業",
       "ticker": "4063",
@@ -2221,7 +2239,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 97,
+      "id": 98,
       "bucket": "監視",
       "name": "エラン",
       "ticker": "6099",
@@ -2239,7 +2257,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 98,
+      "id": 99,
       "bucket": "監視",
       "name": "Photronics",
       "ticker": "PLAB",
@@ -2257,7 +2275,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 99,
+      "id": 100,
       "bucket": "監視",
       "name": "クイック",
       "ticker": "4318",
@@ -2275,7 +2293,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 100,
+      "id": 101,
       "bucket": "監視",
       "name": "パルグループホールディングス",
       "ticker": "2726",
@@ -2293,7 +2311,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 101,
+      "id": 102,
       "bucket": "監視",
       "name": "JBCCホールディングス",
       "ticker": "9889",
@@ -2311,7 +2329,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 102,
+      "id": 103,
       "bucket": "監視",
       "name": "Qualcomm",
       "ticker": "QCOM",
@@ -2329,7 +2347,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 103,
+      "id": 104,
       "bucket": "監視",
       "name": "Exxon Mobil",
       "ticker": "XOM",
@@ -2347,7 +2365,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 104,
+      "id": 105,
       "bucket": "監視",
       "name": "SOMPO HD",
       "ticker": "8630",
@@ -2365,7 +2383,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 105,
+      "id": 106,
       "bucket": "監視",
       "name": "Cognex",
       "ticker": "CGNX",
@@ -2383,7 +2401,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 106,
+      "id": 107,
       "bucket": "監視",
       "name": "じげん",
       "ticker": "3679",
@@ -2401,7 +2419,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 107,
+      "id": 108,
       "bucket": "監視",
       "name": "山一電機",
       "ticker": "6941",
@@ -2419,7 +2437,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 108,
+      "id": 109,
       "bucket": "監視",
       "name": "Honeywell",
       "ticker": "HON",
@@ -2437,7 +2455,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 109,
+      "id": 110,
       "bucket": "監視",
       "name": "Markel Group",
       "ticker": "MKL",
@@ -2455,7 +2473,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 110,
+      "id": 111,
       "bucket": "監視",
       "name": "セラク",
       "ticker": "6199",
@@ -2473,7 +2491,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 111,
+      "id": 112,
       "bucket": "監視",
       "name": "SRAホールディングス",
       "ticker": "3817",
@@ -2491,7 +2509,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 112,
+      "id": 113,
       "bucket": "監視",
       "name": "アイ・エス・ビー",
       "ticker": "9702",
@@ -2509,7 +2527,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 113,
+      "id": 114,
       "bucket": "監視",
       "name": "Vertiv Holdings",
       "ticker": "VRT",
@@ -2527,7 +2545,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 114,
+      "id": 115,
       "bucket": "監視",
       "name": "リクルートホールディングス",
       "ticker": "6098",
@@ -2545,7 +2563,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 115,
+      "id": 116,
       "bucket": "監視",
       "name": "ブリヂストン",
       "ticker": "5108",
@@ -2563,7 +2581,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 116,
+      "id": 117,
       "bucket": "監視",
       "name": "アステラス製薬",
       "ticker": "4503",
@@ -2581,7 +2599,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 117,
+      "id": 118,
       "bucket": "監視",
       "name": "Eaton",
       "ticker": "ETN",
@@ -2599,7 +2617,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 118,
+      "id": 119,
       "bucket": "監視",
       "name": "Fabrinet",
       "ticker": "FN",
@@ -2617,7 +2635,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 119,
+      "id": 120,
       "bucket": "監視",
       "name": "John B. Sanfilippo & Son",
       "ticker": "JBSS",
@@ -2635,7 +2653,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 120,
+      "id": 121,
       "bucket": "監視",
       "name": "ビジョン",
       "ticker": "9416",
@@ -2653,7 +2671,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 121,
+      "id": 122,
       "bucket": "監視",
       "name": "アンドエスティHD",
       "ticker": "2685",
@@ -2671,7 +2689,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 122,
+      "id": 123,
       "bucket": "監視",
       "name": "Vista Energy",
       "ticker": "VIST",
@@ -2689,7 +2707,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 123,
+      "id": 124,
       "bucket": "監視",
       "name": "ミロク情報サービス",
       "ticker": "9928",
@@ -2707,7 +2725,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 124,
+      "id": 125,
       "bucket": "監視",
       "name": "Perdoceo Education",
       "ticker": "PRDO",
@@ -2725,7 +2743,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 125,
+      "id": 126,
       "bucket": "監視",
       "name": "イビデン",
       "ticker": "4062",
@@ -2743,7 +2761,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 126,
+      "id": 127,
       "bucket": "監視",
       "name": "ダイダン",
       "ticker": "1980",
@@ -2761,7 +2779,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 127,
+      "id": 128,
       "bucket": "監視",
       "name": "日本M&Aセンターホールディングス",
       "ticker": "2127",
@@ -2779,7 +2797,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 128,
+      "id": 129,
       "bucket": "監視",
       "name": "MS&AD",
       "ticker": "8725",
@@ -2797,7 +2815,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 129,
+      "id": 130,
       "bucket": "監視",
       "name": "野村HD",
       "ticker": "8604",
@@ -2815,7 +2833,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 130,
+      "id": 131,
       "bucket": "監視",
       "name": "三菱重工業",
       "ticker": "7011",
@@ -2833,7 +2851,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 131,
+      "id": 132,
       "bucket": "監視",
       "name": "PepsiCo",
       "ticker": "PEP",
@@ -2851,7 +2869,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 132,
+      "id": 133,
       "bucket": "監視",
       "name": "Global Industrial",
       "ticker": "GIC",
@@ -2869,7 +2887,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 133,
+      "id": 134,
       "bucket": "監視",
       "name": "Everest Group",
       "ticker": "EG",
@@ -2887,7 +2905,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 134,
+      "id": 135,
       "bucket": "監視",
       "name": "Amazon",
       "ticker": "AMZN",
@@ -2905,7 +2923,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 135,
+      "id": 136,
       "bucket": "監視",
       "name": "サンドラッグ",
       "ticker": "9989",
@@ -2923,7 +2941,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 136,
+      "id": 137,
       "bucket": "監視",
       "name": "Prudential",
       "ticker": "PRU",
@@ -2941,7 +2959,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 137,
+      "id": 138,
       "bucket": "監視",
       "name": "SWCC",
       "ticker": "5805",
@@ -2959,7 +2977,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 138,
+      "id": 139,
       "bucket": "監視",
       "name": "上村工業",
       "ticker": "4966",
@@ -2977,7 +2995,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 139,
+      "id": 140,
       "bucket": "監視",
       "name": "朝日インテック",
       "ticker": "7747",
@@ -2995,7 +3013,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 140,
+      "id": 141,
       "bucket": "監視",
       "name": "TKC",
       "ticker": "9746",
@@ -3013,7 +3031,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 141,
+      "id": 142,
       "bucket": "監視",
       "name": "オロ",
       "ticker": "3983",
@@ -3031,7 +3049,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 142,
+      "id": 143,
       "bucket": "監視",
       "name": "MARUWA",
       "ticker": "5344",
@@ -3049,7 +3067,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 143,
+      "id": 144,
       "bucket": "監視",
       "name": "手間いらず",
       "ticker": "2477",
@@ -3067,7 +3085,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 144,
+      "id": 145,
       "bucket": "監視",
       "name": "G-7ホールディングス",
       "ticker": "7508",
@@ -3085,7 +3103,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 145,
+      "id": 146,
       "bucket": "監視",
       "name": "トーカロ",
       "ticker": "3433",
@@ -3103,7 +3121,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 146,
+      "id": 147,
       "bucket": "監視",
       "name": "物語コーポレーション",
       "ticker": "3097",
@@ -3121,7 +3139,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 147,
+      "id": 148,
       "bucket": "監視",
       "name": "シスメックス",
       "ticker": "6869",
@@ -3139,7 +3157,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 148,
+      "id": 149,
       "bucket": "監視",
       "name": "泉州電業",
       "ticker": "9824",
@@ -3157,7 +3175,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 149,
+      "id": 150,
       "bucket": "監視",
       "name": "東テク",
       "ticker": "9960",
@@ -3175,7 +3193,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 150,
+      "id": 151,
       "bucket": "監視",
       "name": "伊勢化学工業",
       "ticker": "4107",
@@ -3193,7 +3211,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 151,
+      "id": 152,
       "bucket": "監視",
       "name": "エス・エム・エス",
       "ticker": "2175",
@@ -3211,7 +3229,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 152,
+      "id": 153,
       "bucket": "監視",
       "name": "プレステージ・インターナショナル",
       "ticker": "4290",
@@ -3229,7 +3247,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 153,
+      "id": 154,
       "bucket": "監視",
       "name": "小野薬品工業",
       "ticker": "4528",
@@ -3247,7 +3265,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 154,
+      "id": 155,
       "bucket": "監視",
       "name": "マニー",
       "ticker": "7730",
@@ -3265,7 +3283,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 155,
+      "id": 156,
       "bucket": "監視",
       "name": "ウイングアーク1st",
       "ticker": "4432",
@@ -3283,7 +3301,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 156,
+      "id": 157,
       "bucket": "監視",
       "name": "タカラトミー",
       "ticker": "7867",
@@ -3301,7 +3319,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 157,
+      "id": 158,
       "bucket": "監視",
       "name": "日本瓦斯",
       "ticker": "8174",
@@ -3319,7 +3337,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 158,
+      "id": 159,
       "bucket": "監視",
       "name": "JMホールディングス",
       "ticker": "3539",
@@ -3337,7 +3355,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 159,
+      "id": 160,
       "bucket": "監視",
       "name": "前田工繊",
       "ticker": "7821",
@@ -3355,7 +3373,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 160,
+      "id": 161,
       "bucket": "監視",
       "name": "ロート製薬",
       "ticker": "4527",
@@ -3373,7 +3391,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 161,
+      "id": 162,
       "bucket": "監視",
       "name": "テー・オー・ダブリュー",
       "ticker": "4767",
@@ -3391,7 +3409,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 162,
+      "id": 163,
       "bucket": "監視",
       "name": "NISSOホールディングス",
       "ticker": "9332",
@@ -3409,7 +3427,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 163,
+      "id": 164,
       "bucket": "監視",
       "name": "シーイーシー",
       "ticker": "9692",
@@ -3427,7 +3445,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 164,
+      "id": 165,
       "bucket": "監視",
       "name": "三谷セキサン",
       "ticker": "5273",
@@ -3445,7 +3463,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 165,
+      "id": 166,
       "bucket": "監視",
       "name": "エービーシー・マート",
       "ticker": "2670",
@@ -3463,7 +3481,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 166,
+      "id": 167,
       "bucket": "監視",
       "name": "日精エー・エス・ビー機械",
       "ticker": "6284",
@@ -3481,7 +3499,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 167,
+      "id": 168,
       "bucket": "監視",
       "name": "ANYCOLOR",
       "ticker": "5032",
@@ -3499,7 +3517,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 168,
+      "id": 169,
       "bucket": "監視",
       "name": "ベース",
       "ticker": "4481",
@@ -3517,7 +3535,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 169,
+      "id": 170,
       "bucket": "監視",
       "name": "マネジメントソリューションズ",
       "ticker": "7033",
@@ -3535,7 +3553,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 170,
+      "id": 171,
       "bucket": "監視",
       "name": "SHOEI",
       "ticker": "7839",
@@ -3553,7 +3571,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 171,
+      "id": 172,
       "bucket": "監視",
       "name": "ゴールドウイン",
       "ticker": "8111",
@@ -3571,7 +3589,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 172,
+      "id": 173,
       "bucket": "監視",
       "name": "クロスキャット",
       "ticker": "2307",
@@ -3589,7 +3607,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 173,
+      "id": 174,
       "bucket": "監視",
       "name": "シーティーエス",
       "ticker": "4345",
@@ -3607,7 +3625,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 174,
+      "id": 175,
       "bucket": "監視",
       "name": "Ubicomホールディングス",
       "ticker": "3937",
@@ -3625,7 +3643,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 175,
+      "id": 176,
       "bucket": "監視",
       "name": "ジャパンマテリアル",
       "ticker": "6055",
@@ -3643,7 +3661,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 176,
+      "id": 177,
       "bucket": "監視",
       "name": "ツガミ",
       "ticker": "6101",
@@ -3661,7 +3679,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 177,
+      "id": 178,
       "bucket": "監視",
       "name": "オプティム",
       "ticker": "3694",
@@ -3679,7 +3697,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 178,
+      "id": 179,
       "bucket": "監視",
       "name": "アトラエ",
       "ticker": "6194",
@@ -3697,7 +3715,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 179,
+      "id": 180,
       "bucket": "監視",
       "name": "GMOフィナンシャルゲート",
       "ticker": "4051",
@@ -3715,7 +3733,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 180,
+      "id": 181,
       "bucket": "監視",
       "name": "ワークマン",
       "ticker": "7564",
@@ -3733,7 +3751,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 181,
+      "id": 182,
       "bucket": "監視",
       "name": "弁護士ドットコム",
       "ticker": "6027",
@@ -3751,7 +3769,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 182,
+      "id": 183,
       "bucket": "監視",
       "name": "新日本製薬",
       "ticker": "4931",
@@ -3769,7 +3787,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 183,
+      "id": 184,
       "bucket": "監視",
       "name": "ヨネックス",
       "ticker": "7906",
@@ -3787,7 +3805,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 184,
+      "id": 185,
       "bucket": "監視",
       "name": "セリア",
       "ticker": "2782",
@@ -3805,7 +3823,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 185,
+      "id": 186,
       "bucket": "監視",
       "name": "CKサンエツ",
       "ticker": "5757",
@@ -3823,7 +3841,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 186,
+      "id": 187,
       "bucket": "監視",
       "name": "コーア商事ホールディングス",
       "ticker": "9273",
@@ -3841,7 +3859,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 187,
+      "id": 188,
       "bucket": "監視",
       "name": "エレコム",
       "ticker": "6750",
@@ -3859,7 +3877,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 188,
+      "id": 189,
       "bucket": "監視",
       "name": "サムコ",
       "ticker": "6387",
@@ -3877,7 +3895,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 189,
+      "id": 190,
       "bucket": "監視",
       "name": "TABAYAホールディングス",
       "ticker": "7606",
@@ -3895,7 +3913,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 190,
+      "id": 191,
       "bucket": "監視",
       "name": "シンプレクス・ホールディングス",
       "ticker": "4373",
@@ -3913,7 +3931,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 191,
+      "id": 192,
       "bucket": "監視",
       "name": "旭有機材",
       "ticker": "4216",
@@ -3931,7 +3949,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 192,
+      "id": 193,
       "bucket": "監視",
       "name": "ミスミグループ本社",
       "ticker": "9962",
@@ -3949,7 +3967,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 193,
+      "id": 194,
       "bucket": "監視",
       "name": "MS-Japan",
       "ticker": "6539",
@@ -3967,7 +3985,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 194,
+      "id": 195,
       "bucket": "監視",
       "name": "ライト工業",
       "ticker": "1926",
@@ -3985,7 +4003,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 195,
+      "id": 196,
       "bucket": "監視",
       "name": "八洲電機",
       "ticker": "3153",
@@ -4003,7 +4021,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 196,
+      "id": 197,
       "bucket": "監視",
       "name": "スギホールディングス",
       "ticker": "7649",
@@ -4021,7 +4039,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 197,
+      "id": 198,
       "bucket": "監視",
       "name": "カナミックネットワーク",
       "ticker": "3939",
@@ -4039,7 +4057,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 198,
+      "id": 199,
       "bucket": "監視",
       "name": "ジンズホールディングス",
       "ticker": "3046",
@@ -4057,7 +4075,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 199,
+      "id": 200,
       "bucket": "監視",
       "name": "北里",
       "ticker": "368A",
@@ -4075,7 +4093,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 200,
+      "id": 201,
       "bucket": "監視",
       "name": "フィットイージー",
       "ticker": "212A",
@@ -4093,7 +4111,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 201,
+      "id": 202,
       "bucket": "監視",
       "name": "TE Connectivity",
       "ticker": "TEL",
@@ -4111,7 +4129,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 202,
+      "id": 203,
       "bucket": "監視",
       "name": "堀場製作所",
       "ticker": "6856",
@@ -4129,7 +4147,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 203,
+      "id": 204,
       "bucket": "監視",
       "name": "Powell Industries",
       "ticker": "POWL",
@@ -4147,7 +4165,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 204,
+      "id": 205,
       "bucket": "監視",
       "name": "Cirrus Logic",
       "ticker": "CRUS",
@@ -4165,7 +4183,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 205,
+      "id": 206,
       "bucket": "監視",
       "name": "KOKUSAI ELECTRIC",
       "ticker": "6525",
@@ -4183,7 +4201,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 206,
+      "id": 207,
       "bucket": "監視",
       "name": "Republic Services",
       "ticker": "RSG",
@@ -4201,7 +4219,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 207,
+      "id": 208,
       "bucket": "監視",
       "name": "Ecolab",
       "ticker": "ECL",
@@ -4219,7 +4237,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 208,
+      "id": 209,
       "bucket": "監視",
       "name": "Deere & Company",
       "ticker": "DE",
@@ -4237,7 +4255,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 209,
+      "id": 210,
       "bucket": "監視",
       "name": "Canadian National Railway",
       "ticker": "CNI",
@@ -4255,7 +4273,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 210,
+      "id": 211,
       "bucket": "テーマ・投機枠",
       "name": "IonQ",
       "ticker": "IONQ",
@@ -4273,7 +4291,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 211,
+      "id": 212,
       "bucket": "テーマ・投機枠",
       "name": "Rocket Lab",
       "ticker": "RKLB",
@@ -4291,7 +4309,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 212,
+      "id": 213,
       "bucket": "テーマ・投機枠",
       "name": "AST SpaceMobile",
       "ticker": "ASTS",
@@ -4309,7 +4327,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 213,
+      "id": 214,
       "bucket": "テーマ・投機枠",
       "name": "Redwire",
       "ticker": "RDW",
@@ -4327,7 +4345,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 214,
+      "id": 215,
       "bucket": "テーマ・投機枠",
       "name": "Planet Labs",
       "ticker": "PL",
@@ -4345,7 +4363,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 215,
+      "id": 216,
       "bucket": "テーマ・投機枠",
       "name": "Intellia Therapeutics",
       "ticker": "NTLA",
@@ -4363,7 +4381,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 216,
+      "id": 217,
       "bucket": "テーマ・投機枠",
       "name": "Oklo",
       "ticker": "OKLO",
@@ -4381,7 +4399,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 217,
+      "id": 218,
       "bucket": "テーマ・投機枠",
       "name": "Kratos Defense",
       "ticker": "KTOS",
@@ -4399,7 +4417,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 218,
+      "id": 219,
       "bucket": "テーマ・投機枠",
       "name": "Cabaletta Bio",
       "ticker": "CABA",
@@ -4417,7 +4435,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 219,
+      "id": 220,
       "bucket": "テーマ・投機枠",
       "name": "Wave Life Sciences",
       "ticker": "WVE",
@@ -4435,7 +4453,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 220,
+      "id": 221,
       "bucket": "ARK枠",
       "name": "Tesla",
       "ticker": "TSLA",
@@ -4453,7 +4471,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 221,
+      "id": 222,
       "bucket": "ARK枠",
       "name": "SpaceX",
       "ticker": "SPCX",
@@ -4471,7 +4489,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 222,
+      "id": 223,
       "bucket": "ARK枠",
       "name": "Tempus AI",
       "ticker": "TEM",
@@ -4489,7 +4507,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 223,
+      "id": 224,
       "bucket": "ARK枠",
       "name": "Circle Internet",
       "ticker": "CRCL",
@@ -4507,7 +4525,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 224,
+      "id": 225,
       "bucket": "ARK枠",
       "name": "CRISPR Therapeutics",
       "ticker": "CRSP",
@@ -4525,7 +4543,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 225,
+      "id": 226,
       "bucket": "ARK枠",
       "name": "Palantir",
       "ticker": "PLTR",
@@ -4543,7 +4561,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 226,
+      "id": 227,
       "bucket": "ARK枠",
       "name": "Twist Bioscience",
       "ticker": "TWST",
@@ -4561,7 +4579,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 227,
+      "id": 228,
       "bucket": "ARK枠",
       "name": "Coinbase",
       "ticker": "COIN",
@@ -4579,7 +4597,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 228,
+      "id": 229,
       "bucket": "ARK枠",
       "name": "Advanced Micro Devices",
       "ticker": "AMD",
@@ -4597,7 +4615,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 229,
+      "id": 230,
       "bucket": "ARK枠",
       "name": "10x Genomics",
       "ticker": "TXG",
@@ -4615,7 +4633,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 230,
+      "id": 231,
       "bucket": "ARK枠",
       "name": "Block",
       "ticker": "XYZ",
@@ -4633,7 +4651,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 231,
+      "id": 232,
       "bucket": "ARK枠",
       "name": "Robinhood",
       "ticker": "HOOD",
@@ -4651,7 +4669,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 232,
+      "id": 233,
       "bucket": "ARK枠",
       "name": "Beam Therapeutics",
       "ticker": "BEAM",
@@ -4669,7 +4687,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 233,
+      "id": 234,
       "bucket": "ARK枠",
       "name": "CoreWeave",
       "ticker": "CRWV",
@@ -4687,7 +4705,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 234,
+      "id": 235,
       "bucket": "ARK枠",
       "name": "Alphabet C",
       "ticker": "GOOG",
@@ -4705,7 +4723,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 235,
+      "id": 236,
       "bucket": "ARK枠",
       "name": "Cerebras Systems",
       "ticker": "CBRS",
@@ -4723,7 +4741,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 236,
+      "id": 237,
       "bucket": "ARK枠",
       "name": "Natera",
       "ticker": "NTRA",
@@ -4741,7 +4759,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 237,
+      "id": 238,
       "bucket": "ARK枠",
       "name": "Cloudflare",
       "ticker": "NET",
@@ -4759,7 +4777,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 238,
+      "id": 239,
       "bucket": "ARK枠",
       "name": "Bullish",
       "ticker": "BLSH",
@@ -4777,7 +4795,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 239,
+      "id": 240,
       "bucket": "ARK枠",
       "name": "Veracyte",
       "ticker": "VCYT",
@@ -4795,7 +4813,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 240,
+      "id": 241,
       "bucket": "ARK枠",
       "name": "Absci",
       "ticker": "ABSI",
@@ -4813,7 +4831,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 241,
+      "id": 242,
       "bucket": "ARK枠",
       "name": "Schrödinger",
       "ticker": "SDGR",
@@ -4831,7 +4849,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 242,
+      "id": 243,
       "bucket": "ARK枠",
       "name": "CareDx",
       "ticker": "CDNA",
@@ -4849,7 +4867,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 243,
+      "id": 244,
       "bucket": "ARK枠",
       "name": "SoFi Technologies",
       "ticker": "SOFI",
@@ -4867,7 +4885,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 244,
+      "id": 245,
       "bucket": "ARK枠",
       "name": "Trimble",
       "ticker": "TRMB",
@@ -4885,7 +4903,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 245,
+      "id": 246,
       "bucket": "ARK枠",
       "name": "Intuitive Machines",
       "ticker": "LUNR",
@@ -4903,7 +4921,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 246,
+      "id": 247,
       "bucket": "ARK枠",
       "name": "Joby Aviation",
       "ticker": "JOBY",
@@ -4921,7 +4939,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 247,
+      "id": 248,
       "bucket": "ARK枠",
       "name": "CrowdStrike",
       "ticker": "CRWD",
@@ -4939,7 +4957,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 248,
+      "id": 249,
       "bucket": "ARK枠",
       "name": "Nurix Therapeutics",
       "ticker": "NRIX",
@@ -4957,7 +4975,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 249,
+      "id": 250,
       "bucket": "ARK枠",
       "name": "Alamar Biosciences",
       "ticker": "ALMR",
@@ -4975,7 +4993,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 250,
+      "id": 251,
       "bucket": "ARK枠",
       "name": "Airbnb",
       "ticker": "ABNB",
@@ -4993,7 +5011,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 251,
+      "id": 252,
       "bucket": "ARK枠",
       "name": "Butterfly Network",
       "ticker": "BFLY",
@@ -5011,7 +5029,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 252,
+      "id": 253,
       "bucket": "ARK枠",
       "name": "Toast",
       "ticker": "TOST",
@@ -5029,7 +5047,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 253,
+      "id": 254,
       "bucket": "ARK枠",
       "name": "Symbotic",
       "ticker": "SYM",
@@ -5047,7 +5065,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 254,
+      "id": 255,
       "bucket": "ARK枠",
       "name": "Aurora Innovation",
       "ticker": "AUR",
@@ -5065,7 +5083,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 255,
+      "id": 256,
       "bucket": "ARK枠",
       "name": "Nu Holdings",
       "ticker": "NU",
@@ -5083,7 +5101,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 256,
+      "id": 257,
       "bucket": "ARK枠",
       "name": "X-Energy",
       "ticker": "XE",
@@ -5101,7 +5119,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 257,
+      "id": 258,
       "bucket": "ARK枠",
       "name": "Pacific Biosciences",
       "ticker": "PACB",
@@ -5119,7 +5137,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 258,
+      "id": 259,
       "bucket": "ARK枠",
       "name": "Cerus",
       "ticker": "CERS",
@@ -5137,7 +5155,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 259,
+      "id": 260,
       "bucket": "ARK枠",
       "name": "Genius Sports",
       "ticker": "GENI",
@@ -5155,7 +5173,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 260,
+      "id": 261,
       "bucket": "ARK枠",
       "name": "908 Devices",
       "ticker": "MASS",
@@ -5173,7 +5191,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 261,
+      "id": 262,
       "bucket": "ARK枠",
       "name": "Freenome",
       "ticker": "FRNM",
@@ -5191,7 +5209,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 262,
+      "id": 263,
       "bucket": "ARK枠",
       "name": "Securitize",
       "ticker": "SECZ",
@@ -5209,7 +5227,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 263,
+      "id": 264,
       "bucket": "ARK枠",
       "name": "Kaspi.kz",
       "ticker": "KSPI",
@@ -5227,7 +5245,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 264,
+      "id": 265,
       "bucket": "ARK枠",
       "name": "PayPay",
       "ticker": "PAYP",
@@ -5245,7 +5263,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 265,
+      "id": 266,
       "bucket": "ARK枠",
       "name": "Canton Strategic",
       "ticker": "CNTN",
@@ -5263,7 +5281,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 266,
+      "id": 267,
       "bucket": "ARK枠",
       "name": "Honeywell Aerospace",
       "ticker": "HONA",
@@ -5281,7 +5299,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 267,
+      "id": 268,
       "bucket": "ARK枠",
       "name": "JD Logistics",
       "ticker": "2618",
@@ -5299,7 +5317,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 268,
+      "id": 269,
       "bucket": "ARK枠",
       "name": "Shopify",
       "ticker": "SHOP",
@@ -5317,7 +5335,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 269,
+      "id": 270,
       "bucket": "ARK枠",
       "name": "Illumina",
       "ticker": "ILMN",
@@ -5335,7 +5353,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 270,
+      "id": 271,
       "bucket": "ARK枠",
       "name": "Archer Aviation",
       "ticker": "ACHR",
@@ -5353,7 +5371,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 271,
+      "id": 272,
       "bucket": "ARK枠",
       "name": "Recursion Pharmaceuticals",
       "ticker": "RXRX",
@@ -5371,7 +5389,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 272,
+      "id": 273,
       "bucket": "ARK枠",
       "name": "Bitmine Immersion",
       "ticker": "BMNR",
@@ -5389,7 +5407,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 273,
+      "id": 274,
       "bucket": "ARK枠",
       "name": "BWX Technologies",
       "ticker": "BWXT",
@@ -5407,7 +5425,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 274,
+      "id": 275,
       "bucket": "ARK枠",
       "name": "L3Harris Technologies",
       "ticker": "LHX",
@@ -5425,7 +5443,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 275,
+      "id": 276,
       "bucket": "ARK枠",
       "name": "Guardant Health",
       "ticker": "GH",
@@ -5443,7 +5461,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 276,
+      "id": 277,
       "bucket": "ARK枠",
       "name": "GeneDx",
       "ticker": "WGS",
@@ -5461,7 +5479,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 277,
+      "id": 278,
       "bucket": "ARK枠",
       "name": "Teradyne",
       "ticker": "TER",
@@ -5479,7 +5497,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 278,
+      "id": 279,
       "bucket": "ARK枠",
       "name": "DoorDash",
       "ticker": "DASH",
@@ -5497,7 +5515,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 279,
+      "id": 280,
       "bucket": "ARK枠",
       "name": "Adaptive Biotechnologies",
       "ticker": "ADPT",
@@ -5515,7 +5533,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 280,
+      "id": 281,
       "bucket": "ARK枠",
       "name": "Roblox",
       "ticker": "RBLX",
@@ -5533,7 +5551,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 281,
+      "id": 282,
       "bucket": "ARK枠",
       "name": "MercadoLibre",
       "ticker": "MELI",
@@ -5551,7 +5569,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 282,
+      "id": 283,
       "bucket": "ARK枠",
       "name": "Prime Medicine",
       "ticker": "PRME",
@@ -5569,7 +5587,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 283,
+      "id": 284,
       "bucket": "ARK枠",
       "name": "Rubrik",
       "ticker": "RBRK",
@@ -5587,7 +5605,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 284,
+      "id": 285,
       "bucket": "ARK枠",
       "name": "Spotify",
       "ticker": "SPOT",
@@ -5605,7 +5623,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 285,
+      "id": 286,
       "bucket": "ARK枠",
       "name": "Datadog",
       "ticker": "DDOG",
@@ -5623,7 +5641,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 286,
+      "id": 287,
       "bucket": "ARK枠",
       "name": "Arcturus Therapeutics",
       "ticker": "ARCT",
@@ -5641,7 +5659,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 287,
+      "id": 288,
       "bucket": "ARK枠",
       "name": "Elbit Systems",
       "ticker": "ESLT",
@@ -5659,7 +5677,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 288,
+      "id": 289,
       "bucket": "ARK枠",
       "name": "Synopsys",
       "ticker": "SNPS",
@@ -5677,7 +5695,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 289,
+      "id": 290,
       "bucket": "ARK枠",
       "name": "Scribe Therapeutics",
       "ticker": "SCTX",
@@ -5695,7 +5713,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 290,
+      "id": 291,
       "bucket": "ARK枠",
       "name": "Iambic Therapeutics",
       "ticker": "IAM",
@@ -5713,7 +5731,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 291,
+      "id": 292,
       "bucket": "ARK枠",
       "name": "Ionis Pharmaceuticals",
       "ticker": "IONS",
@@ -5731,7 +5749,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 292,
+      "id": 293,
       "bucket": "ARK枠",
       "name": "Cameco",
       "ticker": "CCJ",
@@ -5749,7 +5767,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 293,
+      "id": 294,
       "bucket": "ARK枠",
       "name": "Generate Biomedicines",
       "ticker": "GENB",
@@ -5767,7 +5785,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 294,
+      "id": 295,
       "bucket": "ARK枠",
       "name": "Everpure",
       "ticker": "P",
@@ -5785,7 +5803,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 295,
+      "id": 296,
       "bucket": "ARK枠",
       "name": "WeRide",
       "ticker": "WRD",
@@ -5803,7 +5821,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 296,
+      "id": 297,
       "bucket": "ARK枠",
       "name": "Kymera Therapeutics",
       "ticker": "KYMR",
@@ -5821,7 +5839,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 297,
+      "id": 298,
       "bucket": "ARK枠",
       "name": "Baidu",
       "ticker": "BIDU",
@@ -5839,7 +5857,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 298,
+      "id": 299,
       "bucket": "ARK枠",
       "name": "Figma",
       "ticker": "FIG",
@@ -5857,7 +5875,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 299,
+      "id": 300,
       "bucket": "ARK枠",
       "name": "Pony AI",
       "ticker": "PONY",
@@ -5875,7 +5893,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 300,
+      "id": 301,
       "bucket": "ARK枠",
       "name": "Adyen",
       "ticker": "ADYEN",
@@ -5893,7 +5911,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 301,
+      "id": 302,
       "bucket": "ARK枠",
       "name": "Futu Holdings",
       "ticker": "FUTU",
@@ -5911,7 +5929,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 302,
+      "id": 303,
       "bucket": "ARK枠",
       "name": "Quantum-Si",
       "ticker": "QSI",
@@ -5929,7 +5947,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 303,
+      "id": 304,
       "bucket": "ARK枠",
       "name": "Kodiak AI",
       "ticker": "KDK",
@@ -5947,7 +5965,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 304,
+      "id": 305,
       "bucket": "ARK枠",
       "name": "Garmin",
       "ticker": "GRMN",
@@ -5965,7 +5983,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 305,
+      "id": 306,
       "bucket": "ARK枠",
       "name": "Teledyne Technologies",
       "ticker": "TDY",
@@ -5983,7 +6001,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 306,
+      "id": 307,
       "bucket": "ARK枠",
       "name": "eToro Group",
       "ticker": "ETOR",
@@ -6001,7 +6019,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 307,
+      "id": 308,
       "bucket": "ARK枠",
       "name": "COMPASS Pathways",
       "ticker": "CMPS",
@@ -6019,7 +6037,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 308,
+      "id": 309,
       "bucket": "ARK枠",
       "name": "Komatsu (ADR)",
       "ticker": "KMTUY",
@@ -6037,7 +6055,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 309,
+      "id": 310,
       "bucket": "ARK枠",
       "name": "GitLab",
       "ticker": "GTLB",
@@ -6055,7 +6073,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 310,
+      "id": 311,
       "bucket": "ARK枠",
       "name": "Snowflake",
       "ticker": "SNOW",
@@ -6073,7 +6091,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 311,
+      "id": 312,
       "bucket": "ARK枠",
       "name": "Sea Limited",
       "ticker": "SE",
@@ -6091,7 +6109,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 312,
+      "id": 313,
       "bucket": "ARK枠",
       "name": "Klarna",
       "ticker": "KLAR",
@@ -6109,7 +6127,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 313,
+      "id": 314,
       "bucket": "ARK枠",
       "name": "BYD (ADR)",
       "ticker": "BYDDY",
@@ -6127,7 +6145,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 314,
+      "id": 315,
       "bucket": "ARK枠",
       "name": "コマツ",
       "ticker": "6301",
@@ -6145,7 +6163,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 315,
+      "id": 316,
       "bucket": "ARK枠",
       "name": "Airbus",
       "ticker": "AIR",
@@ -6163,7 +6181,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 316,
+      "id": 317,
       "bucket": "ARK枠",
       "name": "Thales",
       "ticker": "HO",
@@ -6181,7 +6199,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 317,
+      "id": 318,
       "bucket": "ARK枠",
       "name": "Anthropic",
       "ticker": "ANT",
@@ -6199,7 +6217,7 @@
       "watchOnlyNoLine": true
     },
     {
-      "id": 318,
+      "id": 319,
       "bucket": "セクターETF枠",
       "name": "半導体メーカー トップ10",
       "ticker": "690A",
@@ -6217,7 +6235,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 319,
+      "id": 320,
       "bucket": "セクターETF枠",
       "name": "半導体製造装置 トップ10",
       "ticker": "691A",
@@ -6235,7 +6253,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 320,
+      "id": 321,
       "bucket": "セクターETF枠",
       "name": "電子部品・精密機器トップ10",
       "ticker": "692A",
@@ -6253,7 +6271,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 321,
+      "id": 322,
       "bucket": "セクターETF枠",
       "name": "産業機械・重工 トップ10",
       "ticker": "696A",
@@ -6271,7 +6289,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 322,
+      "id": 323,
       "bucket": "セクターETF枠",
       "name": "電気設備 トップ10",
       "ticker": "697A",
@@ -6289,7 +6307,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 323,
+      "id": 324,
       "bucket": "セクターETF枠",
       "name": "都市銀行 トップ10",
       "ticker": "701A",
@@ -6307,7 +6325,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 324,
+      "id": 325,
       "bucket": "セクターETF枠",
       "name": "地方銀行 トップ10",
       "ticker": "702A",
@@ -6325,7 +6343,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 325,
+      "id": 326,
       "bucket": "セクターETF枠",
       "name": "保険会社 トップ10",
       "ticker": "703A",
@@ -6343,7 +6361,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 326,
+      "id": 327,
       "bucket": "セクターETF枠",
       "name": "商社 トップ10",
       "ticker": "704A",
@@ -6361,7 +6379,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 327,
+      "id": 328,
       "bucket": "セクターETF枠",
       "name": "エネルギー トップ10",
       "ticker": "709A",
@@ -6379,7 +6397,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 328,
+      "id": 329,
       "bucket": "セクターETF枠",
       "name": "通信サービス トップ10",
       "ticker": "693A",
@@ -6397,7 +6415,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 329,
+      "id": 330,
       "bucket": "セクターETF枠",
       "name": "ゲーム・エンタメ トップ10",
       "ticker": "694A",
@@ -6415,7 +6433,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 330,
+      "id": 331,
       "bucket": "セクターETF枠",
       "name": "家電 トップ10",
       "ticker": "695A",
@@ -6433,7 +6451,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 331,
+      "id": 332,
       "bucket": "セクターETF枠",
       "name": "自動車・部品 トップ10",
       "ticker": "698A",
@@ -6451,7 +6469,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 332,
+      "id": 333,
       "bucket": "セクターETF枠",
       "name": "化学 トップ10",
       "ticker": "699A",
@@ -6469,7 +6487,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 333,
+      "id": 334,
       "bucket": "セクターETF枠",
       "name": "金属・鉱業 トップ10",
       "ticker": "700A",
@@ -6487,7 +6505,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 334,
+      "id": 335,
       "bucket": "セクターETF枠",
       "name": "食品・日用品 トップ10",
       "ticker": "705A",
@@ -6505,7 +6523,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 335,
+      "id": 336,
       "bucket": "セクターETF枠",
       "name": "医療機器・サービストップ10",
       "ticker": "706A",
@@ -6523,7 +6541,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 336,
+      "id": 337,
       "bucket": "セクターETF枠",
       "name": "医薬品 トップ10",
       "ticker": "707A",
@@ -6541,7 +6559,7 @@
       "watchOnlyNoLine": false
     },
     {
-      "id": 337,
+      "id": 338,
       "bucket": "セクターETF枠",
       "name": "電力・ガス トップ10",
       "ticker": "708A",

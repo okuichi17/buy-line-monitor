@@ -1,7 +1,7 @@
 {
   "snapshotDate": "2027-01-02",
-  "fetchedAtUtc": "2027-01-01T16:50:55Z",
-  "fetchedAtJst": "2027-01-02 01:50 JST",
+  "fetchedAtUtc": "2027-01-02T01:21:16Z",
+  "fetchedAtJst": "2027-01-02 10:21 JST",
   "source": "Yahoo Finance (確定終値 / v8 spark & chart API)",
   "primaryDates": {
     "us": "2026-12-31",
@@ -14,8 +14,8 @@
     "EU": false
   },
   "summary": {
-    "totalRows": 337,
-    "fetchedRows": 337,
+    "totalRows": 338,
+    "fetchedRows": 338,
     "missingRows": 0
   },
   "missingTickers": [],
@@ -209,9 +209,9 @@
     },
     "usdjpy": {
       "available": true,
-      "close": 162.55,
-      "date": "2026-12-31",
-      "changePct": 0.08
+      "close": 162.427,
+      "date": "2026-12-30",
+      "changePct": -0.19
     }
   },
   "sectorRotation": {
@@ -1373,6 +1373,16 @@
       "prevClose": 6330.0,
       "change": -55.0,
       "changePct": -0.87,
+      "splits": []
+    },
+    "6501": {
+      "available": true,
+      "yfSymbol": "6501.T",
+      "close": 6008.0,
+      "date": "2026-12-30",
+      "prevClose": 5949.0,
+      "change": 59.0,
+      "changePct": 0.99,
       "splits": []
     },
     "6504": {

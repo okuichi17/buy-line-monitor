@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>買いライン監視＋回復力ランキング統合アプリ（2026-12-30版・全337銘柄）</title>
+  <title>買いライン監視＋回復力ランキング統合アプリ</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .tab-scroll::-webkit-scrollbar { height: 4px; }
@@ -80,7 +80,7 @@
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">買いライン監視＋回復力</h1>
-                <span class="text-xs px-2 py-0.5 rounded-full pill-pillar mono" id="hdr-version">2026-12-30統合版・337銘柄</span>
+                <span class="text-xs px-2 py-0.5 rounded-full pill-pillar mono" id="hdr-version"></span>
                 <span id="hdr-prev-badge" class="text-xs px-2 py-0.5 rounded-full pill-muted">前回不明</span>
               </div>
               <p id="hdr-subtitle" class="text-xs text-[var(--muted-foreground)] truncate mt-0.5"></p>
@@ -654,7 +654,7 @@
       lines.push('');
 
       // 3. 【ライン到達】 (Sorted by Resilience DESC, tie-breaker Quality DESC)
-      lines.push('## 【ライン到達】（監視206銘柄・物差し内／回復力の高い順）');
+      lines.push(`## 【ライン到達】（監視${watchRows.length}銘柄・物差し内／回復力の高い順）`);
       if (!watchHits.length) {
         lines.push('該当なし');
       } else {
@@ -828,7 +828,8 @@
       lines.push('');
 
       // 13. 【全銘柄の距離一覧】 (219 rows with 品質点・回復力!)
-      lines.push('## 【全銘柄の距離一覧】（買い候補・監視・テーマ枠 全219銘柄／距離の近い順）');
+      const list219Count = rows.filter((r) => r.bucket === '買い候補' || r.bucket === '監視' || r.bucket === 'テーマ・投機枠').length;
+      lines.push(`## 【全銘柄の距離一覧】（買い候補・監視・テーマ枠 全${list219Count}銘柄／距離の近い順）`);
       lines.push('| 銘柄 | コード | 現在値 | ライン | 距離% | 品質点 | 回復力 |');
       lines.push('|---|---|---:|---:|---:|---:|---:|');
       const list219 = rows
@@ -947,7 +948,7 @@
 
       const tabs = [
         { id: 'summary', label: '日次サマリー', badge: watchHits.length ? `${watchHits.length}` : null },
-        { id: 'watchlist', label: '全337銘柄', badge: null },
+        { id: 'watchlist', label: `全${MASTER.totalRows}銘柄`, badge: null },
         { id: 'resilience', label: '回復力マップ', badge: null },
         { id: 'lenses', label: '別軸（配当・成長・INPEX）', badge: null },
         { id: 'rotation', label: 'セクターローテーション', badge: null },
@@ -1042,7 +1043,7 @@
             <div class="text-xs text-[var(--muted-foreground)]">監視ライン到達（物差し内）</div>
             <div class="mt-1.5 flex items-baseline gap-2">
               <span class="text-2xl font-bold mono" style="color: ${watchHits.length ? 'var(--error)' : 'var(--foreground)'};">${watchHits.length}</span>
-              <span class="text-xs text-[var(--muted-foreground)]">件 / 206銘柄</span>
+              <span class="text-xs text-[var(--muted-foreground)]">件 / ${watchRows.length}銘柄</span>
             </div>
             <div class="mt-1.5 flex flex-wrap gap-1 text-xs mono">
               <span class="px-1.5 py-0.2 rounded tier-1">T1:${tierBk.t1}</span>
@@ -1078,7 +1079,7 @@
         <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
           <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm font-bold">【ライン到達】監視206銘柄（物差し内・回復力の高い順）</h2>
+              <h2 class="text-sm font-bold">【ライン到達】監視${watchRows.length}銘柄（物差し内・回復力の高い順）</h2>
               <p class="text-xs text-[var(--muted-foreground)] mt-0.5">回復力の高い順（同点は品質点の高い順）。「柱×ティア1〜2」を強調し、品質点と回復力の乖離がある銘柄は理由1行を明示</p>
             </div>
             <span class="text-xs mono px-2 py-0.5 rounded-full pill-hit">${watchHits.length}件到達</span>
@@ -1296,8 +1297,8 @@
     function renderWatchlistTab(rows) {
       const bucketTabs = [
         { id: '買い候補', label: '買い候補 (3)' },
-        { id: '監視', label: '監視・物差し内 (206)' },
-        { id: 'ALL219', label: '全219銘柄 距離順一覧' },
+        { id: '監視', label: `監視・物差し内 (${MASTER.bucketCounts['監視']})` },
+        { id: 'ALL219', label: `全${(MASTER.bucketCounts['買い候補']||0)+(MASTER.bucketCounts['監視']||0)+(MASTER.bucketCounts['テーマ・投機枠']||0)}銘柄 距離順一覧` },
         { id: 'テーマ・投機枠', label: 'テーマ・投機枠 [物差し外] (10)' },
         { id: 'ARK枠', label: 'ARK枠 [物差し外] (98)' },
         { id: 'セクターETF枠', label: 'セクターETF枠 [物差し外] (20)' },
@@ -1581,12 +1582,12 @@
           <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
             <div>
               <h2 class="text-sm font-bold">ティア別 銘柄分布（クリックで監視枠を絞込）</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">物差し内209銘柄（買い候補3＋監視206）と全337銘柄のティア構成</p>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">物差し内${yardstickRows.length}銘柄（買い候補${MASTER.bucketCounts['買い候補']}＋監視${MASTER.bucketCounts['監視']}）と全${MASTER.totalRows}銘柄のティア構成</p>
             </div>
             <div class="space-y-2 text-xs">
               ${tierStats
                 .map((ts) => {
-                  const pct = Math.round((ts.monCnt / 209) * 100);
+                  const pct = Math.round((ts.monCnt / Math.max(1, yardstickRows.length)) * 100);
                   return `
                     <button data-jump-tier="${ts.tier}" class="w-full text-left rounded-lg border border-[var(--border)] p-2.5 cursor-pointer row-hover flex items-center gap-3">
                       <span class="w-20 shrink-0 px-2 py-0.5 rounded text-center tier-${ts.tier} font-semibold mono">T${ts.tier} (${esc(ts.range)})</span>
@@ -1609,7 +1610,7 @@
 
           <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
             <div>
-              <h2 class="text-sm font-bold">品質点 × 回復力 マトリクス（物差し内209銘柄）</h2>
+              <h2 class="text-sm font-bold">品質点 × 回復力 マトリクス（物差し内${yardstickRows.length}銘柄）</h2>
               <p class="text-xs text-[var(--muted-foreground)] mt-0.5">赤＝到達中、黄＝接近中、青＝待機。点線領域は「乖離」（品質80以上×回復力5以下／品質70未満×回復力8以上）</p>
             </div>
             <div class="w-full overflow-x-auto">${scatterSvg}</div>
@@ -2287,7 +2288,7 @@
             </div>
           </div>
           <div>
-            <strong>欠落銘柄:</strong> ${ver.missing.length ? ver.missing.map((m) => `${esc(m.name)}(${esc(m.ticker)})`).join('、') : 'なし（全337銘柄取得済）'}
+            <strong>欠落銘柄:</strong> ${ver.missing.length ? ver.missing.map((m) => `${esc(m.name)}(${esc(m.ticker)})`).join('、') : `なし（全${ver.total}銘柄取得済）`}
           </div>
           <div>
             <strong>日付が異なる／他市場（欧州・香港等）の銘柄:</strong>

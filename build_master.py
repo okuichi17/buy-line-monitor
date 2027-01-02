@@ -7,7 +7,7 @@ import pdfplumber
 
 logging.getLogger('pdfminer').setLevel(logging.ERROR)
 
-PDF_PATH = '/home/antigravity/upload/a6b9f2de-d183-4b74-9da1-300b37502823/買いライン報告と回復力-他AI統合プロンプト-2026-12-30.pdf'
+PDF_PATH = '/home/antigravity/upload/d83891af-3f09-4e37-be30-e88a96d1382a/買いライン報告と回復力-他AI統合プロンプト.pdf'
 OUT_PATH = Path('/home/antigravity/buy-line-monitor/data/master.json')
 
 
@@ -170,11 +170,11 @@ for i, r in enumerate(records, 1):
         'watchOnlyNoLine': line_val is None,
     })
 
-assert len(tickers) == 337, f'Expected 337 tickers, got {len(tickers)}'
+assert len(tickers) == 338, f'Expected 338 tickers, got {len(tickers)}'
 counts = Counter(t['bucket'] for t in tickers)
 assert counts == {
     '買い候補': 3,
-    '監視': 206,
+    '監視': 207,
     'テーマ・投機枠': 10,
     'ARK枠': 98,
     'セクターETF枠': 20,
@@ -185,7 +185,7 @@ unset_actual = {t['ticker'] for t in tickers if t['line'] is None}
 assert unset_actual == unset_expected, f'Unset mismatch: {unset_actual} vs {unset_expected}'
 
 master = {
-    'versionDate': '2026-12-30',
+    'versionDate': '2027-01-02',
     'edition': '買いライン報告＋回復力ランキング統合版',
     'totalRows': len(tickers),
     'bucketCounts': dict(counts),
