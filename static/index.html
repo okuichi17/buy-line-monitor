@@ -195,6 +195,10 @@
       catFilter: 'all',
       policyFilter: 'all',
       tierFilter: 'all', // all | 1..7 | divergent | dilution
+      scoreMin: '',
+      scoreMax: '',
+      resMin: '',
+      resMax: '',
       sortBy: 'dist_asc', // dist_asc | res_desc | score_desc | ticker_asc | id_asc
       showMobileFilters: false,
       rotPeriod: 'w1',
@@ -1308,18 +1312,30 @@
     }
 
     // ---------------------------------------------------------
-    // TAB 2: ALL 337 TICKERS (STRICT BUCKET SEPARATION + RESILIENCE)
+    // TAB 2: ALL TICKERS (STRICT BUCKET SEPARATION + RESILIENCE)
     // ---------------------------------------------------------
-    function renderWatchlistTab(rows) {
-      const bucketTabs = [
-        { id: '買い候補', label: '買い候補 (3)' },
-        { id: '監視', label: `監視・物差し内 (${MASTER.bucketCounts['監視']})` },
-        { id: 'ALL219', label: `全${(MASTER.bucketCounts['買い候補']||0)+(MASTER.bucketCounts['監視']||0)+(MASTER.bucketCounts['テーマ・投機枠']||0)}銘柄 距離順一覧` },
-        { id: 'テーマ・投機枠', label: 'テーマ・投機枠 [物差し外] (10)' },
-        { id: 'ARK枠', label: 'ARK枠 [物差し外] (98)' },
-        { id: 'セクターETF枠', label: 'セクターETF枠 [物差し外] (20)' },
-      ];
+    function normalizeSearchText(s) {
+      return String(s ?? '')
+        .normalize('NFKC')
+        .toLowerCase()
+        .replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+    }
 
+    function hasActiveWatchlistFilters() {
+      return Boolean(
+        UI.search.trim() ||
+        UI.statusFilter !== 'all' ||
+        UI.tierFilter !== 'all' ||
+        UI.catFilter !== 'all' ||
+        UI.policyFilter !== 'all' ||
+        UI.scoreMin !== '' ||
+        UI.scoreMax !== '' ||
+        UI.resMin !== '' ||
+        UI.resMax !== ''
+      );
+    }
+
+    function getFilteredWatchlist(rows) {
       let list = rows.filter((r) => {
         if (UI.bucketFilter === 'ALL219') {
           return r.bucket === '買い候補' || r.bucket === '監視' || r.bucket === 'テーマ・投機枠';
@@ -1327,9 +1343,13 @@
         return r.bucket === UI.bucketFilter;
       });
 
-      const q = UI.search.trim().toLowerCase();
+      const q = normalizeSearchText(UI.search.trim());
       if (q) {
-        list = list.filter((r) => r.name.toLowerCase().includes(q) || r.ticker.toLowerCase().includes(q));
+        const terms = q.split(/\s+/).filter(Boolean);
+        list = list.filter((r) => {
+          const hay = normalizeSearchText(`${r.name} ${r.ticker}`);
+          return terms.every((term) => hay.includes(term));
+        });
       }
       if (UI.statusFilter !== 'all') {
         list = list.filter((r) => r.status === UI.statusFilter);
@@ -1341,14 +1361,35 @@
       } else if (UI.tierFilter !== 'all') {
         list = list.filter((r) => String(r.tier) === UI.tierFilter);
       }
-      if ((UI.bucketFilter === '監視' || UI.bucketFilter === '買い候補' || UI.bucketFilter === 'ALL219') && UI.catFilter !== 'all') {
-        list = list.filter((r) => r.category === UI.catFilter);
+
+      const resMinVal = UI.resMin !== '' && !Number.isNaN(Number(UI.resMin)) ? Number(UI.resMin) : null;
+      const resMaxVal = UI.resMax !== '' && !Number.isNaN(Number(UI.resMax)) ? Number(UI.resMax) : null;
+      if (resMinVal !== null) {
+        list = list.filter((r) => r.resilience !== null && r.resilience !== undefined && r.resilience >= resMinVal);
       }
-      if ((UI.bucketFilter === '監視' || UI.bucketFilter === '買い候補' || UI.bucketFilter === 'ALL219') && UI.policyFilter !== 'all') {
-        list = list.filter((r) => r.policy === UI.policyFilter);
+      if (resMaxVal !== null) {
+        list = list.filter((r) => r.resilience !== null && r.resilience !== undefined && r.resilience <= resMaxVal);
       }
 
-      list = [...list].sort((a, b) => {
+      const showQualityCols = UI.bucketFilter === '買い候補' || UI.bucketFilter === '監視' || UI.bucketFilter === 'ALL219';
+      if (showQualityCols) {
+        const scMinVal = UI.scoreMin !== '' && !Number.isNaN(Number(UI.scoreMin)) ? Number(UI.scoreMin) : null;
+        const scMaxVal = UI.scoreMax !== '' && !Number.isNaN(Number(UI.scoreMax)) ? Number(UI.scoreMax) : null;
+        if (scMinVal !== null) {
+          list = list.filter((r) => r.score !== null && r.score !== undefined && r.score >= scMinVal);
+        }
+        if (scMaxVal !== null) {
+          list = list.filter((r) => r.score !== null && r.score !== undefined && r.score <= scMaxVal);
+        }
+        if (UI.catFilter !== 'all') {
+          list = list.filter((r) => r.category === UI.catFilter);
+        }
+        if (UI.policyFilter !== 'all') {
+          list = list.filter((r) => r.policy === UI.policyFilter);
+        }
+      }
+
+      return [...list].sort((a, b) => {
         if (UI.bucketFilter === 'ALL219' && UI.sortBy === 'dist_asc') {
           if (a.ticker === 'CABA') return 1;
           if (b.ticker === 'CABA') return -1;
@@ -1368,11 +1409,98 @@
         if (UI.sortBy === 'ticker_asc') return a.ticker.localeCompare(b.ticker);
         return a.id - b.id;
       });
+    }
 
+    function renderWatchlistRowsHtml(list, showQualityCols) {
+      if (!list.length) {
+        return `<tr><td colspan="9" class="py-8 text-center text-[var(--muted-foreground)]">条件に一致する銘柄がありません</td></tr>`;
+      }
+      return list
+        .map((r) => {
+          const isPillarHit = r.status === 'hit' && r.isPillarTopTier && !r.outsideYardstick;
+          const nameSuffix = UI.bucketFilter === 'ALL219' && r.bucket === 'テーマ・投機枠' ? '（テーマ枠）' : '';
+          let badge = '<span class="px-1.5 py-0.5 rounded pill-muted">ライン上</span>';
+          if (r.status === 'unset') {
+            badge = `<span class="px-1.5 py-0.5 rounded pill-muted">${r.ticker === 'CABA' ? '未設定(監視のみ)' : '未設定(価格確認)'}</span>`;
+          } else if (r.status === 'missing') {
+            badge = '<span class="px-1.5 py-0.5 rounded pill-hit">取得不可</span>';
+          } else if (r.status === 'hit') {
+            const lbl = r.outsideYardstick ? '検討到達' : '到達';
+            badge = `<span class="px-1.5 py-0.5 rounded pill-hit font-semibold">${lbl} (${esc(r.continuity)})</span>`;
+          } else if (r.status === 'near') {
+            badge = '<span class="px-1.5 py-0.5 rounded pill-near font-semibold">接近中</span>';
+          }
+          const chgColor = r.price.changePct === null ? 'var(--muted-foreground)' : r.price.changePct >= 0 ? 'var(--success)' : 'var(--error)';
+          const distColor = r.status === 'hit' ? 'var(--error)' : r.status === 'near' ? 'var(--warning)' : 'var(--foreground)';
+          return `
+            <tr data-open-ticker="${esc(r.ticker)}" class="border-b border-[var(--border)] cursor-pointer row-hover ${isPillarHit ? 'hit-pillar-row' : ''}">
+              <td class="py-2 px-3">
+                <div class="font-medium flex flex-wrap items-center gap-1.5">
+                  <span>${esc(r.name)}${nameSuffix}</span>
+                  ${r.divergence ? '<span class="px-1 py-0.2 rounded pill-near font-semibold">乖離</span>' : ''}
+                  ${r.dilutionRisk && r.status === 'hit' ? '<span class="px-1 py-0.2 rounded pill-hit font-semibold">希薄化注意</span>' : ''}
+                  ${r.splitInfo ? `<span class="px-1 py-0.2 rounded pill-muted mono">分割${esc(r.splitInfo.ratio)}</span>` : ''}
+                  ${r.proposals.length ? `<span class="px-1 py-0.2 rounded pill-near">提案${r.proposals.length}</span>` : ''}
+                  ${r.price.manual ? '<span class="px-1 py-0.2 rounded pill-ok">手動終値</span>' : ''}
+                </div>
+                <div class="text-[var(--muted-foreground)] mono">${esc(r.ticker)} · ${esc(r.price.date || '日付なし')}</div>
+              </td>
+              <td class="py-2 px-3 text-right mono font-semibold">${fmtClose(r.price.close, r.currency)}</td>
+              <td class="py-2 px-3 text-right mono" style="color:${chgColor};">${r.price.changePct !== null ? fmtPct(r.price.changePct) : '—'}</td>
+              <td class="py-2 px-3 text-right mono">${r.line === null ? '未設定' : fmtMoney(r.line, r.currency)}</td>
+              <td class="py-2 px-3 text-right mono font-semibold" style="color:${distColor};">${r.line === null ? '—' : fmtPct(r.dist)}</td>
+              <td class="py-2 px-3 whitespace-nowrap">${tierBadgeHtml(r.resilience, r.tier)}</td>
+              <td class="py-2 px-3 whitespace-nowrap">${badge}</td>
+              ${
+                showQualityCols
+                  ? `
+                  <td class="py-2 px-3 text-right mono">${r.score ?? '—'}</td>
+                  <td class="py-2 px-3 whitespace-nowrap">
+                    ${r.category ? `<span class="px-1.5 py-0.5 rounded ${r.category === '柱' ? 'pill-pillar' : 'pill-muted'}">${esc(r.category)}</span>` : '—'}
+                    ${r.policy ? `<span class="px-1.5 py-0.5 rounded pill-muted ml-1">${esc(r.policy)}</span>` : ''}
+                  </td>
+                `
+                  : ''
+              }
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function updateWatchlistTableOnly(rows, tickerMap) {
+      const tbody = document.getElementById('wl-tbody');
+      if (!tbody) return;
+      const showQualityCols = UI.bucketFilter === '買い候補' || UI.bucketFilter === '監視' || UI.bucketFilter === 'ALL219';
+      const list = getFilteredWatchlist(rows);
+      tbody.innerHTML = renderWatchlistRowsHtml(list, showQualityCols);
+      const cntEl = document.getElementById('wl-count-num');
+      if (cntEl) cntEl.textContent = String(list.length);
+      const resetBtn = document.getElementById('btn-reset-wl-filters');
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', !hasActiveWatchlistFilters());
+      }
+      tbody.querySelectorAll('[data-open-ticker]').forEach((el) => {
+        el.onclick = () => openModal(el.getAttribute('data-open-ticker'), tickerMap);
+      });
+    }
+
+    function renderWatchlistTab(rows) {
+      const bucketTabs = [
+        { id: '買い候補', label: `買い候補 (${MASTER.bucketCounts['買い候補']})` },
+        { id: '監視', label: `監視・物差し内 (${MASTER.bucketCounts['監視']})` },
+        { id: 'ALL219', label: `全${(MASTER.bucketCounts['買い候補']||0)+(MASTER.bucketCounts['監視']||0)+(MASTER.bucketCounts['テーマ・投機枠']||0)}銘柄 距離順一覧` },
+        { id: 'テーマ・投機枠', label: `テーマ・投機枠 [物差し外] (${MASTER.bucketCounts['テーマ・投機枠']})` },
+        { id: 'ARK枠', label: `ARK枠 [物差し外] (${MASTER.bucketCounts['ARK枠']})` },
+        { id: 'セクターETF枠', label: `セクターETF枠 [物差し外] (${MASTER.bucketCounts['セクターETF枠']})` },
+      ];
+
+      const list = getFilteredWatchlist(rows);
       const isOutside = UI.bucketFilter === 'テーマ・投機枠' || UI.bucketFilter === 'ARK枠' || UI.bucketFilter === 'セクターETF枠';
       const isThemeOrArk = UI.bucketFilter === 'テーマ・投機枠' || UI.bucketFilter === 'ARK枠';
       const isEtf = UI.bucketFilter === 'セクターETF枠';
       const showQualityCols = UI.bucketFilter === '買い候補' || UI.bucketFilter === '監視' || UI.bucketFilter === 'ALL219';
+      const resOpts = Array.from({ length: 11 }, (_, i) => i);
 
       return `
         <!-- Bucket Selector -->
@@ -1409,11 +1537,15 @@
         <!-- Filters Bar -->
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-2.5">
           <div class="flex flex-wrap items-center gap-2">
-            <input id="wl-search" type="search" value="${esc(UI.search)}" placeholder="銘柄名・ティッカー検索..."
-                   class="flex-1 min-w-[170px] text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none" />
+            <input id="wl-search" type="search" value="${esc(UI.search)}" placeholder="銘柄名・コード検索（日本語・かな対応）..."
+                   class="flex-1 min-w-[180px] text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none" />
 
             <button id="btn-toggle-filters" class="sm:hidden text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
               絞込 ${UI.showMobileFilters ? '▲' : '▼'}
+            </button>
+
+            <button id="btn-reset-wl-filters" class="${hasActiveWatchlistFilters() ? '' : 'hidden'} text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              条件リセット
             </button>
 
             <div class="${UI.showMobileFilters ? 'flex' : 'hidden'} sm:flex flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -1467,8 +1599,47 @@
               </select>
             </div>
           </div>
+
+          <!-- Score & Resilience Numeric Range Filters -->
+          <div class="${UI.showMobileFilters ? 'flex' : 'hidden'} sm:flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 border-t border-[var(--border)] text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[var(--muted-foreground)] font-medium">回復力点数:</span>
+              <select id="wl-res-min" aria-label="回復力下限" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] mono">
+                <option value="" ${UI.resMin === '' ? 'selected' : ''}>下限なし</option>
+                ${resOpts.map((n) => `<option value="${n}" ${String(UI.resMin) === String(n) ? 'selected' : ''}>${n}点以上</option>`).join('')}
+              </select>
+              <span class="text-[var(--muted-foreground)]">〜</span>
+              <select id="wl-res-max" aria-label="回復力上限" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] mono">
+                <option value="" ${UI.resMax === '' ? 'selected' : ''}>上限なし</option>
+                ${resOpts.map((n) => `<option value="${n}" ${String(UI.resMax) === String(n) ? 'selected' : ''}>${n}点以下</option>`).join('')}
+              </select>
+              <button data-res-preset="8," class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:opacity-80 cursor-pointer mono">8+</button>
+              <button data-res-preset="7," class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:opacity-80 cursor-pointer mono">7+</button>
+              <button data-res-preset=",4" class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:opacity-80 cursor-pointer mono">≤4</button>
+            </div>
+
+            ${
+              showQualityCols
+                ? `
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[var(--muted-foreground)] font-medium">品質点:</span>
+                  <input id="wl-score-min" type="number" inputmode="numeric" min="0" max="100" value="${esc(UI.scoreMin)}" placeholder="下限(例:80)"
+                         class="w-24 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] mono" />
+                  <span class="text-[var(--muted-foreground)]">〜</span>
+                  <input id="wl-score-max" type="number" inputmode="numeric" min="0" max="100" value="${esc(UI.scoreMax)}" placeholder="上限(例:95)"
+                         class="w-24 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] mono" />
+                  <button data-score-preset="85," class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:opacity-80 cursor-pointer mono">85+</button>
+                  <button data-score-preset="80," class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:opacity-80 cursor-pointer mono">80+</button>
+                  <button data-score-preset="75," class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:opacity-80 cursor-pointer mono">75+</button>
+                  <button data-score-preset=",69" class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:opacity-80 cursor-pointer mono">&lt;70</button>
+                </div>
+              `
+                : ''
+            }
+          </div>
+
           <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
-            <span>表示件数: <strong class="mono text-[var(--foreground)]">${list.length}</strong> 件（行クリックで終値訂正・乖離理由編集・根拠付き変更提案）</span>
+            <span>表示件数: <strong id="wl-count-num" class="mono text-[var(--foreground)]">${list.length}</strong> 件（行クリックで終値訂正・乖離理由編集・根拠付き変更提案）</span>
             ${UI.bucketFilter === 'ALL219' ? '<span>※ARK枠・セクターETF枠は除外、CABAは末尾固定</span>' : ''}
           </div>
         </div>
@@ -1489,62 +1660,8 @@
                   ${showQualityCols ? '<th class="py-2 px-3 font-medium text-right">品質</th><th class="py-2 px-3 font-medium">分類・政策</th>' : ''}
                 </tr>
               </thead>
-              <tbody>
-                ${
-                  list.length
-                    ? list
-                        .map((r) => {
-                          const isPillarHit = r.status === 'hit' && r.isPillarTopTier && !r.outsideYardstick;
-                          const nameSuffix = UI.bucketFilter === 'ALL219' && r.bucket === 'テーマ・投機枠' ? '（テーマ枠）' : '';
-                          let badge = '<span class="px-1.5 py-0.5 rounded pill-muted">ライン上</span>';
-                          if (r.status === 'unset') {
-                            badge = `<span class="px-1.5 py-0.5 rounded pill-muted">${r.ticker === 'CABA' ? '未設定(監視のみ)' : '未設定(価格確認)'}</span>`;
-                          } else if (r.status === 'missing') {
-                            badge = '<span class="px-1.5 py-0.5 rounded pill-hit">取得不可</span>';
-                          } else if (r.status === 'hit') {
-                            const lbl = r.outsideYardstick ? '検討到達' : '到達';
-                            badge = `<span class="px-1.5 py-0.5 rounded pill-hit font-semibold">${lbl} (${esc(r.continuity)})</span>`;
-                          } else if (r.status === 'near') {
-                            badge = '<span class="px-1.5 py-0.5 rounded pill-near font-semibold">接近中</span>';
-                          }
-                          const chgColor = r.price.changePct === null ? 'var(--muted-foreground)' : r.price.changePct >= 0 ? 'var(--success)' : 'var(--error)';
-                          const distColor = r.status === 'hit' ? 'var(--error)' : r.status === 'near' ? 'var(--warning)' : 'var(--foreground)';
-                          return `
-                            <tr data-open-ticker="${esc(r.ticker)}" class="border-b border-[var(--border)] cursor-pointer row-hover ${isPillarHit ? 'hit-pillar-row' : ''}">
-                              <td class="py-2 px-3">
-                                <div class="font-medium flex flex-wrap items-center gap-1.5">
-                                  <span>${esc(r.name)}${nameSuffix}</span>
-                                  ${r.divergence ? '<span class="px-1 py-0.2 rounded pill-near font-semibold">乖離</span>' : ''}
-                                  ${r.dilutionRisk && r.status === 'hit' ? '<span class="px-1 py-0.2 rounded pill-hit font-semibold">希薄化注意</span>' : ''}
-                                  ${r.splitInfo ? `<span class="px-1 py-0.2 rounded pill-muted mono">分割${esc(r.splitInfo.ratio)}</span>` : ''}
-                                  ${r.proposals.length ? `<span class="px-1 py-0.2 rounded pill-near">提案${r.proposals.length}</span>` : ''}
-                                  ${r.price.manual ? '<span class="px-1 py-0.2 rounded pill-ok">手動終値</span>' : ''}
-                                </div>
-                                <div class="text-[var(--muted-foreground)] mono">${esc(r.ticker)} · ${esc(r.price.date || '日付なし')}</div>
-                              </td>
-                              <td class="py-2 px-3 text-right mono font-semibold">${fmtClose(r.price.close, r.currency)}</td>
-                              <td class="py-2 px-3 text-right mono" style="color:${chgColor};">${r.price.changePct !== null ? fmtPct(r.price.changePct) : '—'}</td>
-                              <td class="py-2 px-3 text-right mono">${r.line === null ? '未設定' : fmtMoney(r.line, r.currency)}</td>
-                              <td class="py-2 px-3 text-right mono font-semibold" style="color:${distColor};">${r.line === null ? '—' : fmtPct(r.dist)}</td>
-                              <td class="py-2 px-3 whitespace-nowrap">${tierBadgeHtml(r.resilience, r.tier)}</td>
-                              <td class="py-2 px-3 whitespace-nowrap">${badge}</td>
-                              ${
-                                showQualityCols
-                                  ? `
-                                  <td class="py-2 px-3 text-right mono">${r.score ?? '—'}</td>
-                                  <td class="py-2 px-3 whitespace-nowrap">
-                                    ${r.category ? `<span class="px-1.5 py-0.5 rounded ${r.category === '柱' ? 'pill-pillar' : 'pill-muted'}">${esc(r.category)}</span>` : '—'}
-                                    ${r.policy ? `<span class="px-1.5 py-0.5 rounded pill-muted ml-1">${esc(r.policy)}</span>` : ''}
-                                  </td>
-                                `
-                                  : ''
-                              }
-                            </tr>
-                          `;
-                        })
-                        .join('')
-                    : `<tr><td colspan="9" class="py-8 text-center text-[var(--muted-foreground)]">条件に一致する銘柄がありません</td></tr>`
-                }
+              <tbody id="wl-tbody">
+                ${renderWatchlistRowsHtml(list, showQualityCols)}
               </tbody>
             </table>
           </div>
@@ -2582,7 +2699,7 @@
         copyText(generateDailyReport(rows, tickerMap), '統合日次報告（全14節）をクリップボードにコピーしました');
       };
 
-      // Watchlist controls
+      // Watchlist controls (IME-safe: only re-renders tbody/count without remounting focused inputs)
       document.querySelectorAll('[data-bucket]').forEach((btn) => {
         btn.onclick = () => {
           UI.bucketFilter = btn.getAttribute('data-bucket');
@@ -2591,28 +2708,87 @@
       });
       const wlSearch = document.getElementById('wl-search');
       if (wlSearch) {
-        wlSearch.oninput = (e) => {
+        let isComposing = false;
+        wlSearch.addEventListener('compositionstart', () => { isComposing = true; });
+        wlSearch.addEventListener('compositionend', (e) => {
+          isComposing = false;
           UI.search = e.target.value;
-          const pos = e.target.selectionStart;
-          render();
-          const el = document.getElementById('wl-search');
-          if (el) {
-            el.focus();
-            el.setSelectionRange(pos, pos);
-          }
-        };
+          updateWatchlistTableOnly(rows, tickerMap);
+        });
+        wlSearch.addEventListener('input', (e) => {
+          if (isComposing || e.isComposing) return;
+          UI.search = e.target.value;
+          updateWatchlistTableOnly(rows, tickerMap);
+        });
       }
       const toggleFilters = document.getElementById('btn-toggle-filters');
       if (toggleFilters) toggleFilters.onclick = () => { UI.showMobileFilters = !UI.showMobileFilters; render(); };
+
+      const resetWlBtn = document.getElementById('btn-reset-wl-filters');
+      if (resetWlBtn) {
+        resetWlBtn.onclick = () => {
+          UI.search = '';
+          UI.statusFilter = 'all';
+          UI.tierFilter = 'all';
+          UI.catFilter = 'all';
+          UI.policyFilter = 'all';
+          UI.scoreMin = '';
+          UI.scoreMax = '';
+          UI.resMin = '';
+          UI.resMax = '';
+          render();
+        };
+      }
+
       const bindSel = (id, key) => {
         const el = document.getElementById(id);
-        if (el) el.onchange = (e) => { UI[key] = e.target.value; render(); };
+        if (el) el.onchange = (e) => { UI[key] = e.target.value; updateWatchlistTableOnly(rows, tickerMap); };
       };
       bindSel('wl-status', 'statusFilter');
       bindSel('wl-tier', 'tierFilter');
       bindSel('wl-cat', 'catFilter');
       bindSel('wl-policy', 'policyFilter');
       bindSel('wl-sort', 'sortBy');
+      bindSel('wl-res-min', 'resMin');
+      bindSel('wl-res-max', 'resMax');
+
+      const bindNumInput = (id, key) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.oninput = (e) => {
+            UI[key] = e.target.value.trim();
+            updateWatchlistTableOnly(rows, tickerMap);
+          };
+        }
+      };
+      bindNumInput('wl-score-min', 'scoreMin');
+      bindNumInput('wl-score-max', 'scoreMax');
+
+      document.querySelectorAll('[data-res-preset]').forEach((btn) => {
+        btn.onclick = () => {
+          const [mn, mx] = btn.getAttribute('data-res-preset').split(',');
+          UI.resMin = mn || '';
+          UI.resMax = mx || '';
+          const minEl = document.getElementById('wl-res-min');
+          const maxEl = document.getElementById('wl-res-max');
+          if (minEl) minEl.value = UI.resMin;
+          if (maxEl) maxEl.value = UI.resMax;
+          updateWatchlistTableOnly(rows, tickerMap);
+        };
+      });
+
+      document.querySelectorAll('[data-score-preset]').forEach((btn) => {
+        btn.onclick = () => {
+          const [mn, mx] = btn.getAttribute('data-score-preset').split(',');
+          UI.scoreMin = mn || '';
+          UI.scoreMax = mx || '';
+          const minEl = document.getElementById('wl-score-min');
+          const maxEl = document.getElementById('wl-score-max');
+          if (minEl) minEl.value = UI.scoreMin;
+          if (maxEl) maxEl.value = UI.scoreMax;
+          updateWatchlistTableOnly(rows, tickerMap);
+        };
+      });
 
       // Divergence inline reason editors
       document.querySelectorAll('[data-div-reason]').forEach((inp) => {
